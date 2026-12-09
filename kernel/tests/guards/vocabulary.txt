@@ -1,0 +1,43 @@
+# Words that must never appear in kernel code, identifiers, strings or
+# comments (charter §8). Each word also matches its extensions: "loan" catches
+# "loans" and "loan_amount". The kernel knows no law; this knowledge belongs in
+# library packages. One word per line, case-insensitive.
+
+# Parties and roles
+borrower
+lender
+guarantor
+guaranty
+mortgagor
+mortgagee
+landlord
+tenant
+lessor
+lessee
+licensor
+licensee
+plaintiff
+defendant
+servicer
+lawyer
+attorney
+counsel
+
+# Instruments and concepts
+loan
+mortgage
+promissory
+collateral
+lien
+escrow
+indemnif
+covenant
+foreclos
+underwrit
+appraisal
+
+# Programs and agencies
+freddie
+fannie
+sbl
+multifamily

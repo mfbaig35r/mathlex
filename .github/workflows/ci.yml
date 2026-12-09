@@ -89,4 +89,7 @@ jobs:
           version: ${{ env.UV_VERSION }}
           enable-cache: true
       - run: uv sync --locked --all-packages
+      # The guards themselves, then 100% branch coverage of the kernel package
+      # (ADR 0001). Budget counts land in the job summary.
       - run: uv run --no-sync pytest kernel/tests/guards
+      - run: uv run --no-sync pytest kernel/tests --cov=mathlex_kernel --cov-branch --cov-report=term-missing

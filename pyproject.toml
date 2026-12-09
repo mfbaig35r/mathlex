@@ -58,9 +58,10 @@ ignore = [
 
 [tool.ruff.lint.per-file-ignores]
 "**/tests/**" = ["S101"]  # assert is the point of a test
+"kernel/tests/guards/**" = ["S603", "S607"]  # the guards call git with a fixed argv
 
 [tool.ruff.lint.isort]
-known-first-party = ["mathlex_kernel", "mathlex"]
+known-first-party = ["mathlex_kernel", "mathlex", "guards"]
 
 [tool.ruff.format]
 docstring-code-format = true
@@ -75,6 +76,7 @@ files = ["kernel/src", "kernel/tests", "platform/src", "platform/tests"]
 [tool.pytest.ini_options]
 testpaths = ["kernel/tests", "platform/tests"]
 addopts = "-q --strict-markers --strict-config --import-mode=importlib"
+pythonpath = ["kernel/tests"]
 xfail_strict = true
 filterwarnings = ["error"]
 
@@ -84,3 +86,5 @@ source = ["mathlex_kernel"]
 
 [tool.coverage.report]
 show_missing = true
+fail_under = 100
+exclude_also = ['if __name__ == "__main__":']
