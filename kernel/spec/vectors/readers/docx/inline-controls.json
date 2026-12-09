@@ -1,0 +1,72 @@
+{
+  "document": {
+    "reader": "docx",
+    "parts": [
+      {
+        "name": "body",
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Dear Northwind Holdings LLC, untagged end",
+            "runs": [
+              {
+                "text": "Dear Northwind Holdings LLC, untagged end"
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "ABC",
+            "runs": [
+              {
+                "text": "ABC"
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "link smart custom 7",
+            "runs": [
+              {
+                "text": "link smart custom 7"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "anchors": [
+      {
+        "name": "tag:party_a",
+        "path": [
+          "body",
+          "p",
+          0
+        ],
+        "start": 5,
+        "end": 27
+      },
+      {
+        "name": "tag:inner",
+        "path": [
+          "body",
+          "p",
+          1
+        ],
+        "start": 1,
+        "end": 2
+      },
+      {
+        "name": "tag:outer",
+        "path": [
+          "body",
+          "p",
+          1
+        ],
+        "start": 0,
+        "end": 3
+      }
+    ],
+    "sheets": []
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "document": {
+    "reader": "docx",
+    "parts": [
+      {
+        "name": "body",
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "plainboldnot bolditalicnot italiccapsno capsarial 11hansi 10.5arial 11 again",
+            "runs": [
+              {
+                "text": "plain"
+              },
+              {
+                "text": "bold",
+                "bold": true
+              },
+              {
+                "text": "not bold",
+                "bold": false
+              },
+              {
+                "text": "italic",
+                "italic": true
+              },
+              {
+                "text": "not italic",
+                "italic": false
+              },
+              {
+                "text": "caps",
+                "caps": true
+              },
+              {
+                "text": "no caps",
+                "caps": false
+              },
+              {
+                "text": "arial 11",
+                "font": "Arial",
+                "size": "11"
+              },
+              {
+                "text": "hansi 10.5",
+                "font": "Calibri",
+                "size": "10.5"
+              },
+              {
+                "text": "arial 11 again",
+                "font": "Arial",
+                "size": "11"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "anchors": [],
+    "sheets": []
+  }
+}

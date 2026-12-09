@@ -1,0 +1,136 @@
+{
+  "document": {
+    "reader": "docx",
+    "parts": [
+      {
+        "name": "body",
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Text more",
+            "runs": [
+              {
+                "text": "Text more"
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "",
+            "runs": []
+          },
+          {
+            "kind": "p",
+            "text": "Second section",
+            "runs": [
+              {
+                "text": "Second section"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "header:1",
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Second header part",
+            "runs": [
+              {
+                "text": "Second header part"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "footer:1",
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Footer1",
+            "runs": [
+              {
+                "text": "Footer1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "header:2",
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "First header part",
+            "runs": [
+              {
+                "text": "First header part"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "footnotes",
+        "blocks": [
+          {
+            "kind": "section",
+            "anchor": "footnote:1",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": " The note.",
+                "runs": [
+                  {
+                    "text": " The note."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "endnotes",
+        "blocks": [
+          {
+            "kind": "section",
+            "anchor": "endnote:1",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "End note.",
+                "runs": [
+                  {
+                    "text": "End note."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "anchors": [
+      {
+        "name": "footnote:1",
+        "path": [
+          "footnotes",
+          "section",
+          0
+        ]
+      },
+      {
+        "name": "endnote:1",
+        "path": [
+          "endnotes",
+          "section",
+          0
+        ]
+      }
+    ],
+    "sheets": []
+  }
+}

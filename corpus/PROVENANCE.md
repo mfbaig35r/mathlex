@@ -10,3 +10,4 @@ The first column is the path from the repository root. Keep the table sorted.
 
 | Path | Kind | Source |
 |---|---|---|
+| `corpus/public/freddie-mac/loan_agreement_sbl.docx` | public | Freddie Mac Multifamily, `https://mf.freddiemac.com/docs/loan_agreement_sbl.docx`, downloaded 2026-12-09; sha256 `2c8b0937a35985e26897f0aa188a35ef2c7b08268dc3880683a532c10b036b60`. The published SBL Loan Agreement form, used as a real Word document for the docx reader. |

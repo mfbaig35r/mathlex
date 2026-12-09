@@ -40,9 +40,12 @@ BUDGETS: dict[str, int] = {
     "readers/html": 600,
 }
 
-#: The one part of ``core`` a reader may import: the abstract document model
-#: it produces. Readers never import the checks (ADR 0001).
-READER_IMPORTABLE_CORE = frozenset({f"{PACKAGE}.core.model"})
+#: The parts of ``core`` a reader may import: the abstract document model it
+#: produces, and canonical hashing so it can address embedded object bytes.
+#: Readers never import the checks (ADR 0001).
+READER_IMPORTABLE_CORE = frozenset(
+    {f"{PACKAGE}.core.model", f"{PACKAGE}.core.canonical"}
+)
 
 #: Modules whose presence in the kernel means it is no longer pure.
 IMPURE_MODULES = frozenset(

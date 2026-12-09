@@ -1,0 +1,39 @@
+{
+  "document": {
+    "reader": "docx",
+    "parts": [
+      {
+        "name": "body",
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Logo: ￼ and ￼",
+            "runs": [
+              {
+                "text": "Logo: ￼ and ￼"
+              }
+            ],
+            "objects": [
+              "sha256:f731c2528f4184b386555de339aeb78f1f0908532be04e6bfe1ec790f5f50da9",
+              "sha256:9c498f7ce2dc5417fae8a2a767221c59c6a7d18447334958c79eb3138d584438"
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "￼",
+            "runs": [
+              {
+                "text": "￼"
+              }
+            ],
+            "objects": [
+              "sha256:f731c2528f4184b386555de339aeb78f1f0908532be04e6bfe1ec790f5f50da9"
+            ]
+          }
+        ]
+      }
+    ],
+    "anchors": [],
+    "sheets": []
+  }
+}

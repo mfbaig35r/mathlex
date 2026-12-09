@@ -1,0 +1,50 @@
+{
+  "document": {
+    "reader": "docx",
+    "parts": [
+      {
+        "name": "body",
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Page 3 of 9",
+            "runs": [
+              {
+                "text": "Page 3 of 9"
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "BeforeAfter",
+            "runs": [
+              {
+                "text": "BeforeAfter"
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "outer inner tail",
+            "runs": [
+              {
+                "text": "outer inner tail"
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "ok",
+            "runs": [
+              {
+                "text": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "anchors": [],
+    "sheets": []
+  }
+}

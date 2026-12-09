@@ -1,0 +1,161 @@
+{
+  "document": {
+    "reader": "docx",
+    "parts": [
+      {
+        "name": "body",
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "before",
+            "runs": [
+              {
+                "text": "before"
+              }
+            ]
+          },
+          {
+            "kind": "section",
+            "anchor": "tag:riders",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Rider one",
+                "runs": [
+                  {
+                    "text": "Rider one"
+                  }
+                ]
+              },
+              {
+                "kind": "section",
+                "anchor": "tag:rider_a",
+                "blocks": [
+                  {
+                    "kind": "p",
+                    "text": "Nested",
+                    "runs": [
+                      {
+                        "text": "Nested"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "table",
+                "rows": [
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "cell",
+                            "runs": [
+                              {
+                                "text": "cell"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "Rider two",
+                "runs": [
+                  {
+                    "text": "Rider two"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "spliced one",
+            "runs": [
+              {
+                "text": "spliced one"
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "spliced two",
+            "runs": [
+              {
+                "text": "spliced two"
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "x",
+                        "runs": [
+                          {
+                            "text": "x"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "wrapped",
+            "runs": [
+              {
+                "text": "wrapped"
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "after",
+            "runs": [
+              {
+                "text": "after"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "anchors": [
+      {
+        "name": "tag:riders",
+        "path": [
+          "body",
+          "section",
+          0
+        ]
+      },
+      {
+        "name": "tag:rider_a",
+        "path": [
+          "body",
+          "section",
+          0,
+          "section",
+          0
+        ]
+      }
+    ],
+    "sheets": []
+  }
+}

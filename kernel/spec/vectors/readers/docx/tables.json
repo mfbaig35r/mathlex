@@ -1,0 +1,201 @@
+{
+  "document": {
+    "reader": "docx",
+    "parts": [
+      {
+        "name": "body",
+        "blocks": [
+          {
+            "kind": "table",
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "r0c0",
+                        "runs": [
+                          {
+                            "text": "r0c0"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "r0c1",
+                        "runs": [
+                          {
+                            "text": "r0c1"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "r1c0",
+                        "runs": [
+                          {
+                            "text": "r1c0"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "r2c0",
+                        "runs": [
+                          {
+                            "text": "r2c0"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "r3c0",
+                        "runs": [
+                          {
+                            "text": "r3c0"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "table",
+                        "rows": [
+                          {
+                            "cells": [
+                              {
+                                "blocks": [
+                                  {
+                                    "kind": "p",
+                                    "text": "nested",
+                                    "runs": [
+                                      {
+                                        "text": "nested"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "p",
+                        "text": "after nested",
+                        "runs": [
+                          {
+                            "text": "after nested"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "r4c0",
+                        "runs": [
+                          {
+                            "text": "r4c0"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "r5c0",
+                        "runs": [
+                          {
+                            "text": "r5c0"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "after table",
+            "runs": [
+              {
+                "text": "after table"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "anchors": [
+      {
+        "name": "tag:repeat_rows",
+        "path": [
+          "body",
+          "table",
+          0,
+          "row",
+          1
+        ]
+      },
+      {
+        "name": "tag:cell_ctl",
+        "path": [
+          "body",
+          "table",
+          0,
+          "row",
+          3,
+          "cell",
+          0
+        ]
+      }
+    ],
+    "sheets": []
+  }
+}

@@ -12,6 +12,7 @@ is a bug. The specification changes in the same PR as the code.
 | [bundle.md](bundle.md) | bundle layout and verification: blobs, roster, references, library closure, approvals | `vectors/bundle/` |
 | [model.md](model.md) | the abstract document model: parts, blocks, canonical text, runs, anchors, paths, sheets, JSON form | `vectors/model/` |
 | [readers/text.md](readers/text.md) | the text reader: UTF-8 plain text and Markdown | `vectors/readers/text/` |
+| [readers/docx.md](readers/docx.md) | the docx reader: parts, blocks, controls as anchors, fields, pictures, text boxes, refusals | `vectors/readers/docx/` |
 
 Vector files are JSON. Each holds a list of named cases. A case gives an
 input and either the expected output or the error code the kernel must raise.

@@ -1,0 +1,64 @@
+{
+  "document": {
+    "reader": "docx",
+    "parts": [
+      {
+        "name": "body",
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Hello, world!",
+            "runs": [
+              {
+                "text": "Hello, world!"
+              }
+            ],
+            "style": "Body",
+            "indent": "720"
+          },
+          {
+            "kind": "p",
+            "text": "abcd",
+            "runs": [
+              {
+                "text": "a"
+              },
+              {
+                "text": "bc",
+                "bold": true
+              },
+              {
+                "text": "d"
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "tab\tbr\ncr\n‑­\t",
+            "runs": [
+              {
+                "text": "tab\tbr\ncr\n‑­\t"
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "",
+            "runs": []
+          },
+          {
+            "kind": "p",
+            "text": "  spaces kept  ",
+            "runs": [
+              {
+                "text": "  spaces kept  "
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "anchors": [],
+    "sheets": []
+  }
+}
