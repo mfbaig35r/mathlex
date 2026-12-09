@@ -1,0 +1,252 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mathlex:schemas:common:1",
+  "title": "Mathlex shared definitions, version 1",
+  "description": "Definitions every other Mathlex schema references. Not an instance schema.",
+  "$defs": {
+    "hash": {
+      "description": "A content address: sha256: and 64 lowercase hex digits (kernel/spec/canonical-json.md section 4).",
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "dotted_name": {
+      "description": "A namespaced name: packages, claim kinds, rules, operations (core.money.usd, us.freddie-mac.sbl).",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]*(\\.[a-z][a-z0-9_-]*)*$"
+    },
+    "semver": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "type_ref": {
+      "description": "A document type or document-set type at an exact version: <dotted name>@<semver>.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]*(\\.[a-z][a-z0-9_-]*)*@(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "document_id": {
+      "description": "A document's id within its bundle.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]*$"
+    },
+    "claim_id": {
+      "description": "A claim's id within its document (riders.tax_credit).",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+    },
+    "claim_ref": {
+      "description": "A reference to a claim: <claim id> in this document, <document id>:<claim id> in another, or *:<claim id> in every document of the set.",
+      "type": "string",
+      "pattern": "^(\\*:|[a-z][a-z0-9_-]*:)?[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+    },
+    "decimal": {
+      "description": "An exact decimal number carried as a string.",
+      "type": "string",
+      "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+    },
+    "date": {
+      "description": "An ISO 8601 calendar date.",
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "timestamp": {
+      "description": "An ISO 8601 instant in UTC, to the second.",
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "media_type": {
+      "type": "string",
+      "pattern": "^[a-z0-9!#$&^_.+-]+/[a-z0-9!#$&^_.+-]+$"
+    },
+    "scalar": {
+      "description": "A claim value or option: text, a flag, or a safe integer. Decimals are strings.",
+      "type": ["string", "boolean", "integer"]
+    },
+    "normalization": {
+      "description": "The closed list of normalizations (ADR 0006).",
+      "enum": ["whitespace", "quotes", "dashes", "case_fold", "line_breaks"]
+    },
+    "path": {
+      "description": "A block path in the abstract document model (architecture section 5), or a sheet and cell for tabular sources.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": ["string", "integer"] }
+    },
+    "anchor": {
+      "description": "A named place the format marks: a content-control tag, an HTML id, a bookmark.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["anchor"],
+      "properties": { "anchor": { "type": "string", "minLength": 1 } }
+    },
+    "block": {
+      "description": "A whole block, cell or embedded object, by path.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path"],
+      "properties": { "path": { "$ref": "#/$defs/path" } }
+    },
+    "span": {
+      "description": "A character range within a block's canonical text.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "start", "end"],
+      "properties": {
+        "path": { "$ref": "#/$defs/path" },
+        "start": { "type": "integer", "minimum": 0 },
+        "end": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "location": {
+      "description": "Where a claim is in a document: exactly one of anchor, span or block.",
+      "oneOf": [
+        { "$ref": "#/$defs/anchor" },
+        { "$ref": "#/$defs/span" },
+        { "$ref": "#/$defs/block" }
+      ]
+    },
+    "source_locator": {
+      "description": "Where evidence is in a source: a span of text, or a whole block or cell.",
+      "oneOf": [
+        { "$ref": "#/$defs/span" },
+        { "$ref": "#/$defs/block" }
+      ]
+    },
+    "expression": {
+      "description": "A derivation-language expression (ADR 0005): a leaf or an operation.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["quote"],
+          "properties": { "quote": { "const": true } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["claim"],
+          "properties": { "claim": { "$ref": "#/$defs/claim_ref" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["number"],
+          "properties": { "number": { "$ref": "#/$defs/decimal" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["text"],
+          "properties": { "text": { "type": "string" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["bool"],
+          "properties": { "bool": { "type": "boolean" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["date"],
+          "properties": { "date": { "$ref": "#/$defs/date" } }
+        },
+        { "$ref": "#/$defs/operation" }
+      ]
+    },
+    "operation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "args"],
+      "properties": {
+        "op": { "$ref": "#/$defs/dotted_name" },
+        "args": { "type": "array", "items": { "$ref": "#/$defs/expression" } },
+        "opts": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/scalar" }
+        }
+      }
+    },
+    "evidence_value": {
+      "description": "A span in a source whose quote, after normalizations and an optional derivation, gives the value.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "locator", "quote"],
+      "properties": {
+        "source": { "$ref": "#/$defs/hash" },
+        "locator": { "$ref": "#/$defs/source_locator" },
+        "quote": { "type": "string" },
+        "normalize": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/normalization" }
+        },
+        "derivation": { "$ref": "#/$defs/expression" }
+      }
+    },
+    "evidence_derived": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["derivation"],
+      "properties": { "derivation": { "$ref": "#/$defs/expression" } }
+    },
+    "evidence_decided": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["signoff"],
+      "properties": { "signoff": { "$ref": "#/$defs/hash" } }
+    },
+    "evidence_assumed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["assumption"],
+      "properties": { "assumption": { "$ref": "#/$defs/hash" } }
+    },
+    "evidence_attested": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["attestation"],
+      "properties": { "attestation": { "$ref": "#/$defs/hash" } }
+    },
+    "evidence_copied": {
+      "description": "A block whose canonical form must equal the source block's.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "locator"],
+      "properties": {
+        "source": { "$ref": "#/$defs/hash" },
+        "locator": { "$ref": "#/$defs/block" }
+      }
+    },
+    "evidence_embedded": {
+      "description": "An embedded object whose bytes must equal the source object's.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "object"],
+      "properties": {
+        "source": { "$ref": "#/$defs/hash" },
+        "object": { "$ref": "#/$defs/block" }
+      }
+    },
+    "evidence": {
+      "oneOf": [
+        { "$ref": "#/$defs/evidence_value" },
+        { "$ref": "#/$defs/evidence_derived" },
+        { "$ref": "#/$defs/evidence_decided" },
+        { "$ref": "#/$defs/evidence_assumed" },
+        { "$ref": "#/$defs/evidence_attested" },
+        { "$ref": "#/$defs/evidence_copied" },
+        { "$ref": "#/$defs/evidence_embedded" }
+      ]
+    },
+    "claim_type": {
+      "enum": ["value", "derived", "decided", "assumed", "attested", "copied", "embedded"]
+    },
+    "check_level": {
+      "enum": ["Matched", "Attested", "Assumed", "Open"]
+    },
+    "error_class": {
+      "description": "The kind of defect (requirements, Evaluation). bundle is for failures before any claim is checked.",
+      "enum": ["value_vs_source", "spec_or_mapping", "form_text", "presentation", "stale_source", "bundle"]
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{"assumption":"1","at":"2026-12-09T15:00:00Z","by":"associate@example.com","covers":{"documents":["nda"],"sources":["sha256:0e4a5f256033f2d5be802ae22413e233c9db42db634108e5ed3d2aac557285a8","sha256:3fb4a72845159772d7c56bfd2a5a9bf9352cde5a8306e11f839da5fc2bc0e2b3"]},"name":"core.source_currency","role":"associate","statement":"These sources are the current versions."}

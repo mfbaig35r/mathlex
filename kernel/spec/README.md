@@ -8,6 +8,8 @@ is a bug. The specification changes in the same PR as the code.
 | Document | Covers | Vectors |
 |---|---|---|
 | [canonical-json.md](canonical-json.md) | canonical JSON encoding and content addresses | `vectors/canonical/` |
+| [json-schema-subset.md](json-schema-subset.md) | the JSON Schema subset the kernel validates with | (exercised by `vectors/bundle/`) |
+| [bundle.md](bundle.md) | bundle layout and verification: blobs, roster, references, library closure, approvals | `vectors/bundle/` |
 
 Vector files are JSON. Each holds a list of named cases. A case gives an
 input and either the expected output or the error code the kernel must raise.

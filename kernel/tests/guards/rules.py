@@ -68,7 +68,8 @@ IMPURE_MODULES = frozenset(
 IMPURE_ATTRIBUTES = frozenset({"environ", "getenv", "putenv", "now", "utcnow", "today"})
 
 #: Attribute names that touch the file system. Allowed only in the bundle
-#: module, which is where the kernel reads the bundle it was given.
+#: module, which is where the kernel reads the bundle it was given. Path.replace
+#: is not listed because str.replace shares the name; rename covers the intent.
 FILE_ATTRIBUTES = frozenset(
     {
         "open",
@@ -81,7 +82,6 @@ FILE_ATTRIBUTES = frozenset(
         "rmdir",
         "touch",
         "rename",
-        "replace",
         "listdir",
         "scandir",
         "walk",

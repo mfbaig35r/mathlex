@@ -1,0 +1,10 @@
+{
+  "approved": [
+    "core",
+    "example"
+  ],
+  "failures": [],
+  "loads": true,
+  "rehearsal": false,
+  "unrostered": []
+}

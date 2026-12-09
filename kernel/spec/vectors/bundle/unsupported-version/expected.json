@@ -1,0 +1,9 @@
+{
+  "approved": [],
+  "failures": [
+    "core.bundle.unsupported_version"
+  ],
+  "loads": false,
+  "rehearsal": null,
+  "unrostered": []
+}

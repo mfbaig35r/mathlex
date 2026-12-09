@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mathlex:schemas:manifest:1",
+  "title": "Mathlex library package manifest, version 1",
+  "description": "The hashed manifest of one library package version (architecture section 7). A bundle lists each package it uses by this manifest's content address, and approvals are sign-offs over that address. M1 needs only identity and imports; the package's content (kinds, types, forms, rules) joins the manifest in M3, before any version is published.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["manifest", "package", "version", "imports"],
+  "properties": {
+    "manifest": { "const": "1" },
+    "package": { "$ref": "urn:mathlex:schemas:common:1#/$defs/dotted_name" },
+    "version": { "$ref": "urn:mathlex:schemas:common:1#/$defs/semver" },
+    "imports": {
+      "description": "Every package this one imports, at an exact version and manifest. The bundle must list each one (library closure).",
+      "type": "array",
+      "items": { "$ref": "#/$defs/import" }
+    },
+    "owners": {
+      "description": "Optional. When present, only these people in these roles may approve the package, and they must also be on the trust root's approver roster (ADR 0011: a package may narrow its approvers, never widen them).",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/owner" }
+    }
+  },
+  "$defs": {
+    "import": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["package", "version", "manifest"],
+      "properties": {
+        "package": { "$ref": "urn:mathlex:schemas:common:1#/$defs/dotted_name" },
+        "version": { "$ref": "urn:mathlex:schemas:common:1#/$defs/semver" },
+        "manifest": { "$ref": "urn:mathlex:schemas:common:1#/$defs/hash" }
+      }
+    },
+    "owner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["by", "role"],
+      "properties": {
+        "by": { "type": "string", "minLength": 1 },
+        "role": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mathlex:schemas:bundle:1",
+  "title": "Mathlex bundle, version 1",
+  "description": "bundle.json: everything one check needs, addressed by content hash (architecture section 2). Blobs travel beside it, named by their hashes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["mathlex_bundle", "purpose", "as_of", "documents", "library", "sources", "trust_root"],
+  "properties": {
+    "mathlex_bundle": { "const": "1" },
+    "purpose": {
+      "description": "draft computes the status; final makes a draft status a failure.",
+      "enum": ["draft", "final"]
+    },
+    "as_of": {
+      "description": "The date sign-offs and assumptions are judged against. An input, never the clock.",
+      "$ref": "urn:mathlex:schemas:common:1#/$defs/date"
+    },
+    "documents": {
+      "description": "Document ids must be unique within the bundle; the models and the kernel enforce it.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/document" }
+    },
+    "set_type": {
+      "description": "The document-set type, when the documents are checked together.",
+      "$ref": "urn:mathlex:schemas:common:1#/$defs/type_ref"
+    },
+    "library": {
+      "description": "Every package the bundle uses, with its imports resolved to exact versions. The producer resolves the closure; the kernel verifies it.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/package" }
+    },
+    "sources": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/source" }
+    },
+    "signoffs": { "type": "array", "items": { "$ref": "urn:mathlex:schemas:common:1#/$defs/hash" } },
+    "assumptions": { "type": "array", "items": { "$ref": "urn:mathlex:schemas:common:1#/$defs/hash" } },
+    "attestations": { "type": "array", "items": { "$ref": "urn:mathlex:schemas:common:1#/$defs/hash" } },
+    "revocations": { "type": "array", "items": { "$ref": "urn:mathlex:schemas:common:1#/$defs/hash" } },
+    "trust_root": {
+      "description": "The one record the kernel believes (ADR 0013).",
+      "$ref": "urn:mathlex:schemas:common:1#/$defs/hash"
+    }
+  },
+  "$defs": {
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "file", "media_type", "ir", "type"],
+      "properties": {
+        "id": { "$ref": "urn:mathlex:schemas:common:1#/$defs/document_id" },
+        "file": { "$ref": "urn:mathlex:schemas:common:1#/$defs/hash" },
+        "media_type": { "$ref": "urn:mathlex:schemas:common:1#/$defs/media_type" },
+        "ir": { "$ref": "urn:mathlex:schemas:common:1#/$defs/hash" },
+        "type": { "$ref": "urn:mathlex:schemas:common:1#/$defs/type_ref" }
+      }
+    },
+    "package": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["package", "version", "manifest"],
+      "properties": {
+        "package": { "$ref": "urn:mathlex:schemas:common:1#/$defs/dotted_name" },
+        "version": { "$ref": "urn:mathlex:schemas:common:1#/$defs/semver" },
+        "manifest": { "$ref": "urn:mathlex:schemas:common:1#/$defs/hash" }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hash", "class", "media_type"],
+      "properties": {
+        "hash": { "$ref": "urn:mathlex:schemas:common:1#/$defs/hash" },
+        "class": {
+          "description": "What kind of source this is, in the library's vocabulary (commitment_letter, rent_roll).",
+          "$ref": "urn:mathlex:schemas:common:1#/$defs/dotted_name"
+        },
+        "media_type": { "$ref": "urn:mathlex:schemas:common:1#/$defs/media_type" }
+      }
+    }
+  }
+}

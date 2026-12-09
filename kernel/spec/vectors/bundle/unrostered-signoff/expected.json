@@ -1,0 +1,14 @@
+{
+  "approved": [
+    "core",
+    "example"
+  ],
+  "failures": [
+    "core.bundle.unrostered_record"
+  ],
+  "loads": true,
+  "rehearsal": false,
+  "unrostered": [
+    "sha256:f861197962973d57da585ec19900f7b0b6ddc8a9495ce9f90913cf928c2bd146"
+  ]
+}

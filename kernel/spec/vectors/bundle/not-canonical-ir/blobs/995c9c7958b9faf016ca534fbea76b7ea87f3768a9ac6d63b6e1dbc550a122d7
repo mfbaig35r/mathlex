@@ -1,0 +1,74 @@
+{
+  "ir": "1",
+  "document_type": "example.nda@0.1.0",
+  "producer": {
+    "name": "example-drafter",
+    "version": "1.9.0"
+  },
+  "claims": [
+    {
+      "id": "party_a",
+      "type": "value",
+      "kind": "core.party.name",
+      "at": {
+        "path": [
+          "body",
+          "p",
+          2
+        ],
+        "start": 8,
+        "end": 30
+      },
+      "value": "Northwind Holdings LLC",
+      "evidence": {
+        "source": "sha256:0e4a5f256033f2d5be802ae22413e233c9db42db634108e5ed3d2aac557285a8",
+        "locator": {
+          "path": [
+            "body",
+            "p",
+            2
+          ],
+          "start": 9,
+          "end": 31
+        },
+        "quote": "Northwind Holdings LLC"
+      }
+    },
+    {
+      "id": "governing_law",
+      "type": "decided",
+      "kind": "core.option",
+      "at": {
+        "path": [
+          "body",
+          "p",
+          5
+        ],
+        "start": 0,
+        "end": 8
+      },
+      "value": "New York",
+      "evidence": {
+        "signoff": "sha256:f861197962973d57da585ec19900f7b0b6ddc8a9495ce9f90913cf928c2bd146"
+      }
+    },
+    {
+      "id": "mutual",
+      "type": "assumed",
+      "kind": "core.flag",
+      "at": {
+        "path": [
+          "body",
+          "p",
+          0
+        ],
+        "start": 0,
+        "end": 6
+      },
+      "value": true,
+      "evidence": {
+        "assumption": "sha256:3904aedc592b4bbb9b188014b486557d15e6a526642364d760cf4c923f474d4d"
+      }
+    }
+  ]
+}

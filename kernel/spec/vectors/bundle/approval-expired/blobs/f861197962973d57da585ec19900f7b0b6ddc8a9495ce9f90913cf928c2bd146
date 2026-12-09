@@ -1,0 +1,1 @@
+{"at":"2026-12-09T15:00:00Z","bound":{"sources":["sha256:0e4a5f256033f2d5be802ae22413e233c9db42db634108e5ed3d2aac557285a8"],"type":"example.nda@0.1.0"},"by":"reviewer@example.com","covers":{"claim":"governing_law","document":"nda","kind":"claim","value":"New York"},"role":"approver","signoff":"1"}

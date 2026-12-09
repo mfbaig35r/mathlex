@@ -1,0 +1,9 @@
+{
+  "approved": [],
+  "failures": [
+    "core.bundle.schema"
+  ],
+  "loads": false,
+  "rehearsal": null,
+  "unrostered": []
+}

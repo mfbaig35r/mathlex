@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mathlex:schemas:records:1",
+  "title": "Mathlex records, version 1",
+  "description": "Immutable, hashed records of human and model judgment (architecture section 9, ADR 0008): sign-offs, assumptions, attestations and revocations. An instance is exactly one of them.",
+  "oneOf": [
+    { "$ref": "#/$defs/signoff" },
+    { "$ref": "#/$defs/assumption" },
+    { "$ref": "#/$defs/attestation" },
+    { "$ref": "#/$defs/revocation" }
+  ],
+  "$defs": {
+    "signoff": {
+      "description": "A named person's dated approval of something exact, bound to the hashes it approved.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["signoff", "by", "role", "at", "covers", "bound"],
+      "properties": {
+        "signoff": { "const": "1" },
+        "by": { "type": "string", "minLength": 1 },
+        "role": { "type": "string", "minLength": 1 },
+        "at": { "$ref": "urn:mathlex:schemas:common:1#/$defs/timestamp" },
+        "covers": { "$ref": "#/$defs/coverage" },
+        "bound": { "$ref": "#/$defs/bound" },
+        "valid_until": { "$ref": "urn:mathlex:schemas:common:1#/$defs/date" },
+        "note": { "type": "string" }
+      }
+    },
+    "coverage": {
+      "description": "What exactly a sign-off approves.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "document", "claim", "value"],
+          "properties": {
+            "kind": { "const": "claim" },
+            "document": { "$ref": "urn:mathlex:schemas:common:1#/$defs/document_id" },
+            "claim": { "$ref": "urn:mathlex:schemas:common:1#/$defs/claim_id" },
+            "value": { "$ref": "urn:mathlex:schemas:common:1#/$defs/scalar" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "document", "at", "text"],
+          "properties": {
+            "kind": { "const": "deviation" },
+            "document": { "$ref": "urn:mathlex:schemas:common:1#/$defs/document_id" },
+            "at": { "$ref": "urn:mathlex:schemas:common:1#/$defs/location" },
+            "text": { "description": "The document's text at that place, which differs from the approved form.", "type": "string" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "document", "goal"],
+          "properties": {
+            "kind": { "const": "open_item" },
+            "document": { "$ref": "urn:mathlex:schemas:common:1#/$defs/document_id" },
+            "goal": { "description": "The goal-list item accepted for a final. The claim becomes Assumed (HR-4).", "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "package", "version", "manifest"],
+          "properties": {
+            "kind": { "const": "package" },
+            "package": { "$ref": "urn:mathlex:schemas:common:1#/$defs/dotted_name" },
+            "version": { "$ref": "urn:mathlex:schemas:common:1#/$defs/semver" },
+            "manifest": { "$ref": "urn:mathlex:schemas:common:1#/$defs/hash" }
+          }
+        }
+      ]
+    },
+    "bound": {
+      "description": "The hashes the sign-off was given. It is in force only while every one of them is the one in the bundle.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": { "$ref": "urn:mathlex:schemas:common:1#/$defs/type_ref" },
+        "document": { "description": "The document file's hash.", "$ref": "urn:mathlex:schemas:common:1#/$defs/hash" },
+        "ir": { "$ref": "urn:mathlex:schemas:common:1#/$defs/hash" },
+        "sources": { "type": "array", "items": { "$ref": "urn:mathlex:schemas:common:1#/$defs/hash" } },
+        "library": { "description": "Package manifest hashes.", "type": "array", "items": { "$ref": "urn:mathlex:schemas:common:1#/$defs/hash" } }
+      }
+    },
+    "assumption": {
+      "description": "A named input the kernel accepts without checking. The first is source currency (HR-8).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["assumption", "name", "by", "role", "at", "statement", "covers"],
+      "properties": {
+        "assumption": { "const": "1" },
+        "name": { "description": "Which assumption this is, from the library (core.source_currency).", "$ref": "urn:mathlex:schemas:common:1#/$defs/dotted_name" },
+        "by": { "type": "string", "minLength": 1 },
+        "role": { "type": "string", "minLength": 1 },
+        "at": { "$ref": "urn:mathlex:schemas:common:1#/$defs/timestamp" },
+        "statement": { "description": "What is being assumed, in words.", "type": "string", "minLength": 1 },
+        "covers": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "documents": { "type": "array", "items": { "$ref": "urn:mathlex:schemas:common:1#/$defs/document_id" } },
+            "sources": { "type": "array", "items": { "$ref": "urn:mathlex:schemas:common:1#/$defs/hash" } }
+          }
+        },
+        "valid_until": { "$ref": "urn:mathlex:schemas:common:1#/$defs/date" },
+        "note": { "type": "string" }
+      }
+    },
+    "attestation": {
+      "description": "A model's answer to one narrow question, with the verbatim quote the kernel confirms (MV-3, MV-5).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["attestation", "model", "template", "at", "covers", "source", "locator", "question", "answer", "quote"],
+      "properties": {
+        "attestation": { "const": "1" },
+        "model": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "version"],
+          "properties": {
+            "name": { "type": "string", "minLength": 1 },
+            "version": { "type": "string", "minLength": 1 }
+          }
+        },
+        "template": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "version"],
+          "properties": {
+            "id": { "$ref": "urn:mathlex:schemas:common:1#/$defs/dotted_name" },
+            "version": { "$ref": "urn:mathlex:schemas:common:1#/$defs/semver" }
+          }
+        },
+        "at": { "$ref": "urn:mathlex:schemas:common:1#/$defs/timestamp" },
+        "covers": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["document", "claim"],
+          "properties": {
+            "document": { "$ref": "urn:mathlex:schemas:common:1#/$defs/document_id" },
+            "claim": { "$ref": "urn:mathlex:schemas:common:1#/$defs/claim_id" }
+          }
+        },
+        "source": { "$ref": "urn:mathlex:schemas:common:1#/$defs/hash" },
+        "locator": { "$ref": "urn:mathlex:schemas:common:1#/$defs/span" },
+        "question": { "type": "string", "minLength": 1 },
+        "answer": { "$ref": "urn:mathlex:schemas:common:1#/$defs/scalar" },
+        "quote": { "type": "string", "minLength": 1 }
+      }
+    },
+    "revocation": {
+      "description": "Withdraws an earlier record. Nothing is ever edited.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["revocation", "by", "role", "at", "revokes", "reason"],
+      "properties": {
+        "revocation": { "const": "1" },
+        "by": { "type": "string", "minLength": 1 },
+        "role": { "type": "string", "minLength": 1 },
+        "at": { "$ref": "urn:mathlex:schemas:common:1#/$defs/timestamp" },
+        "revokes": { "$ref": "urn:mathlex:schemas:common:1#/$defs/hash" },
+        "reason": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

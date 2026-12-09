@@ -11,6 +11,7 @@ validate here, and the kernel accepts nothing else (ADR 0003, ADR 0012).
 | `bundle.v1.json` | `bundle.json`, everything one check needs (architecture §2) | `"mathlex_bundle": "1"` |
 | `records.v1.json` | sign-off, assumption, attestation, revocation (architecture §9) | `"signoff"`, `"assumption"`, `"attestation"`, `"revocation": "1"` |
 | `trust-root.v1.json` | the one record the kernel believes (ADR 0013) | `"trust_root": "1"` |
+| `manifest.v1.json` | a library package manifest: identity and imports (M1 minimum; content joins in M3) | `"manifest": "1"` |
 | `verdict.v1.json` | the kernel's output for one bundle (architecture §4) | `"verdict": "1"` |
 
 Schemas are identified by URN (`urn:mathlex:schemas:<name>:<version>`) and
@@ -26,6 +27,8 @@ Rules every schema follows:
 - A version field names the object and its major version. A kernel lists the
   versions it accepts and refuses others. Changing a schema in a way an
   existing valid instance would fail is a new version.
+
+The kernel carries byte-identical copies at `kernel/src/mathlex_kernel/schemas/` and validates every bundle against them with its own subset validator (`kernel/spec/json-schema-subset.md`); a guard keeps the copies in sync.
 
 The Pydantic models in `platform/src/mathlex/ir/` mirror these schemas. A
 test proves they agree in both directions: every field here is a model field

@@ -52,7 +52,9 @@ a bundle. Any practice area can be expressed as library content.
 
 ## 2. Bundle
 
-A bundle is `bundle.json` plus blobs named by SHA-256. It can hold **a set of
+A bundle is a directory: `bundle.json` plus `blobs/<hex>`, one file per blob
+named by the 64 hex digits of its address (`kernel/spec/bundle.md`). JSON blobs
+are stored as canonical bytes, so one value has one address. It can hold **a set of
 documents**, because real checks often span several: the agreement, the note
 and the guaranty in a closing set must agree; 56 property agreements must name
 the same borrower.

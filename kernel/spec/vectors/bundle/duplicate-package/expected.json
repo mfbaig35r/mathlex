@@ -1,0 +1,9 @@
+{
+  "approved": [],
+  "failures": [
+    "core.bundle.library_closure"
+  ],
+  "loads": false,
+  "rehearsal": null,
+  "unrostered": []
+}

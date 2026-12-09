@@ -1,0 +1,9 @@
+{
+  "approved": [],
+  "failures": [
+    "core.bundle.hash_mismatch"
+  ],
+  "loads": false,
+  "rehearsal": null,
+  "unrostered": []
+}
