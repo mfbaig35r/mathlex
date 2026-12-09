@@ -1,0 +1,23 @@
+# Never in git: client material and local scratch (CLAUDE.md, hard rules)
+incoming/
+*.client.*
+scratch/
+
+# Secrets
+.env
+.env.*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# OS
+.DS_Store
+Thumbs.db

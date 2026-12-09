@@ -1,0 +1,65 @@
+# 0009. Producers, and the first one
+
+Status: Accepted (2026-12-09, Fahad Baig)
+
+## Context
+
+Mathlex needs a real producer to prove itself against before it widens. The
+first producer is a drafting system Fahad built, which lives in a private
+repository in a separate organisation. It tags every claim's location in the
+rendered document with a content control, keeps its decision answers and
+approvals in authenticated tables, and today checks drafts by regenerating them
+with its own engine. It is referred to here only as **the first producer**.
+Its name, its organisation and its clients never appear in this repository.
+
+## Decision
+
+- Mathlex has **no built-in producer**. Its published schemas (IR, bundle,
+  verdict, records, trust root) and a small **producer SDK** (`mathlex.ir`:
+  models, bundle writer, library closure resolver, rehearsal trust root) are
+  the whole interface. Mathlex never imports a producer.
+- **The first producer's adapter lives in its own repository**, which depends
+  on Mathlex and never the other way round:
+  - **template package → library package**: fields become claim kinds and the
+    schema, mappings and rules become named derivations and rules, the tagged
+    template becomes the form and holes, and draft marking becomes an
+    allowance. A public-form template compiles into a package for the shared
+    library (such as `us.freddie-mac.sbl`). A client template compiles into a
+    private firm package.
+  - **plan → IR**: slots become claims anchored by their tags, origins become
+    locators and quotes, transforms become derivations, and decision answers
+    become `decided` claims with sign-offs.
+  - **validate**: builds the bundle, calls the kernel in-process and stores
+    the verdict as run output.
+- **Finals:** once the M2 gate passes, the first producer requires a
+  Final-eligible verdict before it makes a final (decision D3).
+- **Corpus:** the first producer generates synthetic drafts on public-form
+  templates (Cedar Hollow on the Freddie Mac SBL form, Juniper Ridge on Fannie
+  Mae 6001.NR, the 56-property rehearsal portfolio). A script in its
+  repository exports their bundles into `mathlex/corpus/`. No client template,
+  deal or document is ever used.
+- **Other producers** (architecture §11): human drafts and public negotiated
+  agreements through elaborators (M5); other drafting systems, bespoke
+  documents and playbook reviews (M6); models in MCP hosts (M4); migrations
+  (M10).
+
+## Consequences
+
+- The first producer keeps its own validate checks as a fast self-check, not
+  as evidence.
+- Its PRs follow its own repository's rules.
+- The generality of the IR is tested from M5 onwards by producers that are not
+  the first. Until then, a first-producer-shaped assumption creeping into the
+  IR is the main design risk, so every IR change is reviewed against
+  architecture §11. To test it earlier than M5, the **M1 demonstration
+  document type is deliberately not real-estate finance and not anchored by
+  content controls**: a plain-text agreement checked against a short playbook
+  of rules, located by path and span. If the IR cannot express it cleanly, the
+  IR is wrong before the first producer ever uses it.
+- In M2, **the first producer is the authority** for its own trust roots
+  (ADR 0013): its authenticated decision answers and approvals go on the
+  roster. The ledger takes over in M4.
+- Over MCP (ADR 0014), **the model is the elaborator**: it proposes claims and
+  the kernel checks them. That is the M5 untrusted-elaborator case arriving
+  earlier through a different door, and it is why the IR must be writable by
+  something that is not the first producer.
