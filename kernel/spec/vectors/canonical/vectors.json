@@ -1,0 +1,196 @@
+{
+  "spec": "canonical-json.md",
+  "cases": [
+    {
+      "name": "empty object",
+      "input": "{}",
+      "canonical": "{}",
+      "sha256": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "name": "empty array",
+      "input": "[]",
+      "canonical": "[]",
+      "sha256": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "name": "empty string",
+      "input": "\"\"",
+      "canonical": "\"\"",
+      "sha256": "sha256:12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126"
+    },
+    {
+      "name": "literals",
+      "input": "[true, false, null]",
+      "canonical": "[true,false,null]",
+      "sha256": "sha256:4d0f18de2133118249c26acc481838d4f6bb6bc1de882d99abbd19ae9397e8df"
+    },
+    {
+      "name": "whitespace removed",
+      "input": " {\n  \"a\" : 1 ,\n  \"b\" : [ 1 , 2 ]\n}\n",
+      "canonical": "{\"a\":1,\"b\":[1,2]}",
+      "sha256": "sha256:8baa73198470c7bb4c3ce142a8fd651affc0310d878bb9bd159e37a573fb4874"
+    },
+    {
+      "name": "nested key order",
+      "input": "{\"b\":1,\"a\":{\"d\":2,\"c\":3},\"c\":[{\"z\":0,\"y\":0}]}",
+      "canonical": "{\"a\":{\"c\":3,\"d\":2},\"b\":1,\"c\":[{\"y\":0,\"z\":0}]}",
+      "sha256": "sha256:afbb5a97673a64c5aae6148cec40ba60eb0472b33c1516b087f13d63c62211d7"
+    },
+    {
+      "name": "array order preserved",
+      "input": "[3,1,2,\"b\",\"a\"]",
+      "canonical": "[3,1,2,\"b\",\"a\"]",
+      "sha256": "sha256:50300122e6fdfef79ecb31e0447247453c80bc9fd0c146af68c052638f73572c"
+    },
+    {
+      "name": "key order by UTF-16 code units, not code points",
+      "input": "{\"！\":\"fullwidth exclamation U+FF01\",\"😂\":\"U+1F602, surrogates D83D DE02\",\"\":\"private use U+E000\"}",
+      "canonical": "{\"😂\":\"U+1F602, surrogates D83D DE02\",\"\":\"private use U+E000\",\"！\":\"fullwidth exclamation U+FF01\"}",
+      "sha256": "sha256:29cf8c7235c1d4fbbae70bfff04fb7a4307415d4b0178f7446bc38f8b041197f"
+    },
+    {
+      "name": "key order from RFC 8785 section 3.2.3",
+      "input": "{\"€\":\"Euro Sign\",\"\\r\":\"Carriage Return\",\"דּ\":\"Hebrew Letter Dalet With Dagesh\",\"1\":\"One\",\"😀\":\"Emoji: Grinning Face\",\"\":\"Control\",\"ö\":\"Latin Small Letter O With Diaeresis\"}",
+      "canonical": "{\"\\r\":\"Carriage Return\",\"1\":\"One\",\"\":\"Control\",\"ö\":\"Latin Small Letter O With Diaeresis\",\"€\":\"Euro Sign\",\"😀\":\"Emoji: Grinning Face\",\"דּ\":\"Hebrew Letter Dalet With Dagesh\"}",
+      "sha256": "sha256:5e321556d22018a9656991a9e94f77ec175fa193e52a2429d312f8419ec8b08c"
+    },
+    {
+      "name": "shorter key before its extensions",
+      "input": "{\"ab\":1,\"a\":2,\"abc\":3,\"\":4}",
+      "canonical": "{\"\":4,\"a\":2,\"ab\":1,\"abc\":3}",
+      "sha256": "sha256:c0e051538c71da584d1a20143689ac8785b26c3bd150e8b5c1844f631e2683a4"
+    },
+    {
+      "name": "short escapes",
+      "input": "\"quote \\\" backslash \\\\ backspace \\b tab \\t newline \\n formfeed \\f return \\r\"",
+      "canonical": "\"quote \\\" backslash \\\\ backspace \\b tab \\t newline \\n formfeed \\f return \\r\"",
+      "sha256": "sha256:79f3f02dfc2343fd87d1a1af1de5fdb71d7547777f817123171b8667bebfc0c0"
+    },
+    {
+      "name": "other control characters as lowercase \\u escapes",
+      "input": "\"\\u0000\\u0001\\u001F\\u000B\"",
+      "canonical": "\"\\u0000\\u0001\\u001f\\u000b\"",
+      "sha256": "sha256:ed1f7d55744f5e1a97e7abf6d1d6a92976a2800a73f69ab566201f78d05c142a"
+    },
+    {
+      "name": "solidus and DEL are literal",
+      "input": "\"a\\/b \\u007f\"",
+      "canonical": "\"a/b \"",
+      "sha256": "sha256:74cfcdb7e7ef3c53ab36ed156ccdbe231d7915542f2214926f2a247cb702e83e"
+    },
+    {
+      "name": "non-ASCII is literal UTF-8, not escaped",
+      "input": "\"caf\\u00e9 \\u20ac \\ud83d\\ude02 \\u65e5\\u672c\"",
+      "canonical": "\"café € 😂 日本\"",
+      "sha256": "sha256:40c09c1d6e464670a480aee7f6eac134644d277c967b764fea6aad577da993b2"
+    },
+    {
+      "name": "no Unicode normalization: precomposed e-acute",
+      "input": "\"café\"",
+      "canonical": "\"café\"",
+      "sha256": "sha256:28380feb8724d669bc8d4cf5b5a5bb1adbdc61b81ebd06f3fabc567b4f3b0fc5"
+    },
+    {
+      "name": "no Unicode normalization: decomposed e-acute",
+      "input": "\"café\"",
+      "canonical": "\"café\"",
+      "sha256": "sha256:c7d7e72b8ad0dd91beb4044a4bb17c6c8a9672cc620c4c76e6584f3525d400d1"
+    },
+    {
+      "name": "integers",
+      "input": "[0, -0, 1, -1, 42, -1000000]",
+      "canonical": "[0,0,1,-1,42,-1000000]",
+      "sha256": "sha256:77ac24e18008d7500b1ae1f12a8a9fe759b2e179be92560d361c95485f60acb1"
+    },
+    {
+      "name": "safe integer boundary",
+      "input": "[9007199254740991, -9007199254740991]",
+      "canonical": "[9007199254740991,-9007199254740991]",
+      "sha256": "sha256:84bad60c1793654a7cdca854230af90af531ecc8f7656e2c7b2bd91890017b37"
+    },
+    {
+      "name": "decimals travel as strings",
+      "input": "{\"amount\":\"1250000.00\",\"rate\":\"0.0525\",\"as_of\":\"2026-12-09\"}",
+      "canonical": "{\"amount\":\"1250000.00\",\"as_of\":\"2026-12-09\",\"rate\":\"0.0525\"}",
+      "sha256": "sha256:e5e6f444d089c78812b1f72f7cd58e789db678f8edb7eb9b169f4069bee6145a"
+    },
+    {
+      "name": "booleans are not integers",
+      "input": "{\"flag\":true,\"count\":1}",
+      "canonical": "{\"count\":1,\"flag\":true}",
+      "sha256": "sha256:4e6974ed18e1043acf09dfa8648e7a169bd9d4048d3c67740768609a75ef542c"
+    },
+    {
+      "name": "a record as a producer might send it",
+      "input": "{\n  \"signoff\": \"1\",\n  \"by\": \"reviewer@example.com\",\n  \"role\": \"approver\",\n  \"at\": \"2026-12-09T15:04:00Z\",\n  \"covers\": {\"document\": \"agreement\", \"claim\": \"riders.tax_credit\", \"value\": false},\n  \"bound\": {\"type\": \"example.agreement@0.4.0\", \"sources\": [\"sha256:c3e1\"]}\n}",
+      "canonical": "{\"at\":\"2026-12-09T15:04:00Z\",\"bound\":{\"sources\":[\"sha256:c3e1\"],\"type\":\"example.agreement@0.4.0\"},\"by\":\"reviewer@example.com\",\"covers\":{\"claim\":\"riders.tax_credit\",\"document\":\"agreement\",\"value\":false},\"role\":\"approver\",\"signoff\":\"1\"}",
+      "sha256": "sha256:53d77de132db04314c359bb8ad2050d8d94b91a7d20f654109f0cd1225482ca1"
+    },
+    {
+      "name": "fraction rejected",
+      "input": "1.5",
+      "error": "number"
+    },
+    {
+      "name": "integral float rejected",
+      "input": "{\"a\": 1.0}",
+      "error": "number"
+    },
+    {
+      "name": "exponent form rejected",
+      "input": "[1e2]",
+      "error": "number"
+    },
+    {
+      "name": "integer above the safe range rejected",
+      "input": "9007199254740992",
+      "error": "number"
+    },
+    {
+      "name": "integer below the safe range rejected",
+      "input": "-9007199254740992",
+      "error": "number"
+    },
+    {
+      "name": "NaN rejected",
+      "input": "NaN",
+      "error": "syntax"
+    },
+    {
+      "name": "Infinity rejected",
+      "input": "[-Infinity]",
+      "error": "syntax"
+    },
+    {
+      "name": "malformed JSON rejected",
+      "input": "{\"a\": 1,}",
+      "error": "syntax"
+    },
+    {
+      "name": "empty input rejected",
+      "input": "",
+      "error": "syntax"
+    },
+    {
+      "name": "duplicate key rejected",
+      "input": "{\"a\": 1, \"b\": 2, \"a\": 3}",
+      "error": "duplicate_key"
+    },
+    {
+      "name": "duplicate key in nested object rejected",
+      "input": "{\"outer\": {\"k\": 1, \"k\": 1}}",
+      "error": "duplicate_key"
+    },
+    {
+      "name": "lone surrogate in string rejected",
+      "input": "\"\\ud800\"",
+      "error": "string"
+    },
+    {
+      "name": "lone surrogate in key rejected",
+      "input": "{\"\\udc00\": 1}",
+      "error": "string"
+    }
+  ]
+}
