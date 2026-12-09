@@ -1,0 +1,86 @@
+[project]
+name = "mathlex-workspace"
+version = "0.0.0"
+description = "Workspace root for Mathlex. Not a package."
+requires-python = ">=3.13"
+
+[tool.uv]
+package = false
+# The lock file is written by this uv line; CI installs the same version.
+# Locally: `uvx uv@0.13.13 sync` works with any installed uv.
+required-version = ">=0.13"
+
+[tool.uv.workspace]
+members = ["kernel", "platform"]
+
+[tool.uv.sources]
+mathlex-kernel = { workspace = true }
+
+[dependency-groups]
+dev = [
+  "mypy>=1.14",
+  "pip-audit>=2.7",
+  "pytest>=8.3",
+  "pytest-cov>=6.0",
+  "ruff>=0.9",
+]
+
+# ---------------------------------------------------------------------------
+# Shared tool configuration. Each workspace member inherits these settings.
+# ---------------------------------------------------------------------------
+
+[tool.ruff]
+line-length = 88
+target-version = "py313"
+src = ["kernel/src", "platform/src"]
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+select = [
+  "E", "W",    # pycodestyle
+  "F",         # pyflakes
+  "I",         # isort
+  "UP",        # pyupgrade
+  "B",         # bugbear
+  "N",         # pep8-naming
+  "S",         # bandit
+  "C4",        # comprehensions
+  "SIM",       # simplify
+  "PT",        # pytest style
+  "RUF",       # ruff's own
+  "PLC", "PLE", "PLW",  # pylint: convention, error, warning
+  "T20",       # no print
+  "ERA",       # no commented-out code
+]
+ignore = [
+  "E501",      # line length is ruff format's job
+]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S101"]  # assert is the point of a test
+
+[tool.ruff.lint.isort]
+known-first-party = ["mathlex_kernel", "mathlex"]
+
+[tool.ruff.format]
+docstring-code-format = true
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+warn_unreachable = true
+pretty = true
+files = ["kernel/src", "kernel/tests", "platform/src", "platform/tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["kernel/tests", "platform/tests"]
+addopts = "-q --strict-markers --strict-config --import-mode=importlib"
+xfail_strict = true
+filterwarnings = ["error"]
+
+[tool.coverage.run]
+branch = true
+source = ["mathlex_kernel"]
+
+[tool.coverage.report]
+show_missing = true

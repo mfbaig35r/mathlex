@@ -1,0 +1,21 @@
+[project]
+name = "mathlex-kernel"
+version = "0.0.1"
+description = "The trusted Mathlex kernel: check(bundle) -> verdict. Standard library only."
+readme = "README.md"
+requires-python = ">=3.13"
+license = "LicenseRef-Proprietary"
+authors = [{ name = "Fahad Baig" }]
+# The kernel has NO runtime dependencies, by rule (ADR 0001). CI fails on any
+# import outside the standard library. Do not add anything here.
+dependencies = []
+
+[project.scripts]
+mathlex-check = "mathlex_kernel.__main__:main"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mathlex_kernel"]

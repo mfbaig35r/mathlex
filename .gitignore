@@ -7,6 +7,9 @@ scratch/
 .env
 .env.*
 
+# Generated in CI by the dependency audit job
+requirements-audit.txt
+
 # Python
 __pycache__/
 *.py[cod]
