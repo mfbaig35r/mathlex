@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mathlex:schemas:trust-root:1",
+  "title": "Mathlex trust root, version 1",
+  "description": "The one record per bundle the kernel believes without checking its provenance (ADR 0013): which records count, who may approve which library namespace, and which authority says so.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["trust_root", "authority", "issued_at", "records", "approvers"],
+  "properties": {
+    "trust_root": { "const": "1" },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id"],
+      "properties": {
+        "kind": {
+          "description": "rehearsal marks every verdict rehearsal; such a verdict can never make a real final.",
+          "enum": ["ledger", "producer", "rehearsal"]
+        },
+        "id": { "type": "string", "minLength": 1 }
+      }
+    },
+    "issued_at": { "$ref": "urn:mathlex:schemas:common:1#/$defs/timestamp" },
+    "records": {
+      "description": "The record roster: hashes of the sign-offs, assumptions, attestations and revocations the bundle may rely on.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "urn:mathlex:schemas:common:1#/$defs/hash" }
+    },
+    "approvers": {
+      "description": "The approver roster: who, in which role, may approve packages in which namespace.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/approver" }
+    },
+    "seal": {
+      "description": "An opaque value the authority uses to recognise its own roots. The kernel carries it; it does not check it.",
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "approver": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["namespace", "by", "role"],
+      "properties": {
+        "namespace": {
+          "description": "An exact package name (core), a namespace (us.*, firm.example.*), or * for every package.",
+          "type": "string",
+          "pattern": "^([a-z][a-z0-9_-]*(\\.[a-z][a-z0-9_-]*)*(\\.\\*)?|\\*)$"
+        },
+        "by": { "type": "string", "minLength": 1 },
+        "role": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

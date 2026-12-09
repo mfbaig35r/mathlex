@@ -18,11 +18,13 @@ mathlex-kernel = { workspace = true }
 
 [dependency-groups]
 dev = [
+  "jsonschema>=4.23",
   "mypy>=1.14",
   "pip-audit>=2.7",
   "pytest>=8.3",
   "pytest-cov>=6.0",
   "ruff>=0.9",
+  "types-jsonschema>=4.23",
 ]
 
 # ---------------------------------------------------------------------------
@@ -75,7 +77,11 @@ files = ["kernel/src", "kernel/tests", "platform/src", "platform/tests"]
 
 [tool.pytest.ini_options]
 testpaths = ["kernel/tests", "platform/tests"]
-addopts = "-q --strict-markers --strict-config --import-mode=importlib"
+# Default (prepend) import mode on purpose: importlib mode derives module names
+# from the repository root, which turns the platform/ directory into a dummy
+# "platform" package in sys.modules and shadows the standard-library module.
+# Test modules therefore need unique basenames across the workspace.
+addopts = "-q --strict-markers --strict-config"
 pythonpath = ["kernel/tests"]
 xfail_strict = true
 filterwarnings = ["error"]

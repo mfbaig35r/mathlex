@@ -95,7 +95,8 @@ the same borrower.
 
 `ir.json`, one per document, validated by `schemas/ir.v1.json`. The IR is the
 Mathlex equivalent of Lean's core terms: small, typed, and independent of who
-produced it.
+produced it. The schema is binding; the example below illustrates it. Every
+claim's evidence sits under one `evidence` key, whatever its type.
 
 ```json
 {
@@ -118,7 +119,7 @@ produced it.
 
     { "id": "repair_deposit", "type": "derived", "kind": "core.money.usd",
       "at": { "anchor": "tag:priority_repairs_deposit" }, "value": "$62,500.00",
-      "derivation": { "op": "core.money", "args": [ { "op": "core.mul", "args": [ { "claim": "priority_repairs_total" }, { "number": "1.25" } ] } ] } },
+      "evidence": { "derivation": { "op": "core.money", "args": [ { "op": "core.mul", "args": [ { "claim": "priority_repairs_total" }, { "number": "1.25" } ] } ] } } },
 
     { "id": "riders.tax_credit", "type": "decided", "kind": "core.flag",
       "at": { "anchor": "tag:riders.tax_credit" }, "value": false,
