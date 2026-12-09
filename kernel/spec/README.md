@@ -10,6 +10,8 @@ is a bug. The specification changes in the same PR as the code.
 | [canonical-json.md](canonical-json.md) | canonical JSON encoding and content addresses | `vectors/canonical/` |
 | [json-schema-subset.md](json-schema-subset.md) | the JSON Schema subset the kernel validates with | (exercised by `vectors/bundle/`) |
 | [bundle.md](bundle.md) | bundle layout and verification: blobs, roster, references, library closure, approvals | `vectors/bundle/` |
+| [model.md](model.md) | the abstract document model: parts, blocks, canonical text, runs, anchors, paths, sheets, JSON form | `vectors/model/` |
+| [readers/text.md](readers/text.md) | the text reader: UTF-8 plain text and Markdown | `vectors/readers/text/` |
 
 Vector files are JSON. Each holds a list of named cases. A case gives an
 input and either the expected output or the error code the kernel must raise.

@@ -1,0 +1,71 @@
+{
+  "spec": "model.md",
+  "document": {
+    "reader": "test",
+    "parts": [
+      {
+        "name": "body",
+        "blocks": [
+          { "kind": "p", "text": "Title", "runs": [ { "text": "Title" } ], "style": "h1" },
+          { "kind": "p", "text": "First\tline\nsecond line", "runs": [ { "text": "First\tline\n" }, { "text": "second line", "bold": true } ] },
+          {
+            "kind": "table",
+            "rows": [
+              { "cells": [ { "blocks": [ { "kind": "p", "text": "r0c0", "runs": [ { "text": "r0c0" } ] } ] }, { "blocks": [] } ] },
+              { "cells": [ { "blocks": [ { "kind": "p", "text": "r1c0 a", "runs": [ { "text": "r1c0 a" } ] }, { "kind": "p", "text": "r1c0 b", "runs": [ { "text": "r1c0 b" } ] } ] } ] }
+            ]
+          },
+          { "kind": "p", "text": "After the table", "runs": [ { "text": "After the table" } ], "label": "Section 1.05", "indent": "36" },
+          {
+            "kind": "section",
+            "anchor": "tag:riders",
+            "blocks": [
+              { "kind": "p", "text": "Rider A", "runs": [ { "text": "Rider A" } ] },
+              { "kind": "table", "rows": [] },
+              { "kind": "p", "text": "Picture: ￼", "runs": [ { "text": "Picture: ￼" } ], "objects": [ "sha256:1111111111111111111111111111111111111111111111111111111111111111" ] }
+            ]
+          }
+        ]
+      },
+      { "name": "header:1", "blocks": [ { "kind": "p", "text": "Header", "runs": [ { "text": "Header", "font": "Arial", "size": "9", "caps": true } ] } ] }
+    ],
+    "anchors": [
+      { "name": "h:Title", "path": [ "body", "p", 0 ] },
+      { "name": "tag:riders", "path": [ "body", "section", 0 ] },
+      { "name": "tag:second", "path": [ "body", "p", 1 ], "start": 11, "end": 22 }
+    ],
+    "sheets": [
+      { "name": "Terms", "cells": { "A1": { "value": "Term" }, "B1": { "value": "3" }, "C1": { "value": "36", "formula": "=B1*12" }, "D1": { "value": null }, "E1": { "value": true } } }
+    ]
+  },
+  "cases": [
+    { "path": [ "body" ], "kind": "part" },
+    { "path": [ "header:1" ], "kind": "part" },
+    { "path": [ "body", "p", 0 ], "kind": "p", "text": "Title" },
+    { "path": [ "body", "p", 1 ], "kind": "p", "text": "First\tline\nsecond line" },
+    { "path": [ "body", "p", 2 ], "kind": "p", "text": "After the table" },
+    { "path": [ "body", "p", 3 ], "error": true },
+    { "path": [ "body", "table", 0 ], "kind": "table" },
+    { "path": [ "body", "table", 1 ], "error": true },
+    { "path": [ "body", "table", 0, "row", 0 ], "kind": "row" },
+    { "path": [ "body", "table", 0, "row", 0, "cell", 1 ], "kind": "cell" },
+    { "path": [ "body", "table", 0, "row", 0, "cell", 0, "p", 0 ], "kind": "p", "text": "r0c0" },
+    { "path": [ "body", "table", 0, "row", 1, "cell", 0, "p", 1 ], "kind": "p", "text": "r1c0 b" },
+    { "path": [ "body", "table", 0, "row", 1, "cell", 1 ], "error": true },
+    { "path": [ "body", "table", 0, "p", 0 ], "error": true },
+    { "path": [ "body", "table", 0, "row", 0, "p", 0 ], "error": true },
+    { "path": [ "body", "section", 0 ], "kind": "section" },
+    { "path": [ "body", "section", 0, "p", 1 ], "kind": "p", "text": "Picture: ￼" },
+    { "path": [ "body", "section", 0, "table", 0 ], "kind": "table" },
+    { "path": [ "body", "section", 0, "table", 0, "row", 0 ], "error": true },
+    { "path": [ "header:1", "p", 0 ], "kind": "p", "text": "Header" },
+    { "path": [ "footer:1" ], "error": true },
+    { "path": [ "body", "p" ], "error": true },
+    { "path": [ "body", "p", -1 ], "error": true },
+    { "path": [ "body", 0, "p" ], "error": true },
+    { "path": [ "body", "p", "0" ], "error": true },
+    { "path": [ "body", "p", 0, "p", 0 ], "error": true },
+    { "path": [], "error": true },
+    { "path": [ 0 ], "error": true }
+  ]
+}

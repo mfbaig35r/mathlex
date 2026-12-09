@@ -1,0 +1,383 @@
+"""The abstract document model (architecture section 5; ``kernel/spec/model.md``).
+
+Every reader produces this and the core knows nothing else. A document is a
+list of parts; a part is a tree of blocks; a paragraph has canonical text and
+runs; anchors name places; tabular sources are sheets of raw cells.
+
+The model is plain frozen dataclasses. :func:`to_json` and :func:`from_json`
+give it one JSON form, which the vectors use so both kernels can be compared.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import cast
+
+from mathlex_kernel.core.canonical import Json
+
+#: The character that stands for an embedded object in canonical text.
+OBJECT_MARK = "\ufffc"
+
+PathElement = str | int
+Path = tuple[PathElement, ...]
+
+
+class ReaderError(ValueError):
+    """A reader refused its input. ``code`` names the rule in the reader's specification."""
+
+    def __init__(self, code: str, message: str) -> None:
+        super().__init__(f"{code}: {message}")
+        self.code = code
+
+
+@dataclass(frozen=True)
+class Run:
+    """A stretch of a paragraph's text with one set of resolved presentation properties."""
+
+    text: str
+    font: str | None = None
+    size: str | None = None
+    bold: bool | None = None
+    italic: bool | None = None
+    caps: bool | None = None
+
+
+@dataclass(frozen=True)
+class Paragraph:
+    """Canonical text plus the runs that make it up. The runs' texts concatenate to ``text``."""
+
+    text: str
+    runs: tuple[Run, ...]
+    style: str | None = None
+    label: str | None = None
+    indent: str | None = None
+    objects: tuple[str, ...] = ()
+
+    def __post_init__(self) -> None:
+        if "".join(run.text for run in self.runs) != self.text:
+            raise ValueError("a paragraph's runs must concatenate to its text")
+        if self.text.count(OBJECT_MARK) != len(self.objects):
+            raise ValueError("a paragraph has one object hash per object mark")
+
+
+@dataclass(frozen=True)
+class Cell:
+    blocks: tuple[Block, ...]
+
+
+@dataclass(frozen=True)
+class Row:
+    cells: tuple[Cell, ...]
+
+
+@dataclass(frozen=True)
+class Table:
+    rows: tuple[Row, ...]
+
+
+@dataclass(frozen=True)
+class Section:
+    """A container with an anchor: a content control around blocks, an HTML element with an id."""
+
+    anchor: str
+    blocks: tuple[Block, ...]
+
+
+Block = Paragraph | Table | Section
+
+
+@dataclass(frozen=True)
+class Part:
+    name: str
+    blocks: tuple[Block, ...]
+
+
+@dataclass(frozen=True)
+class Anchor:
+    """A named place: a whole block (path only) or a span inside a paragraph (path, start, end)."""
+
+    name: str
+    path: Path
+    start: int | None = None
+    end: int | None = None
+
+    def __post_init__(self) -> None:
+        if (self.start is None) != (self.end is None):
+            raise ValueError("an anchor has both start and end, or neither")
+
+
+@dataclass(frozen=True)
+class CellValue:
+    """A raw cell: text, flag or number as a decimal string; a formula's cached value is marked."""
+
+    value: str | bool | None
+    formula: str | None = None
+
+
+@dataclass(frozen=True)
+class Sheet:
+    name: str
+    cells: dict[str, CellValue]
+
+
+@dataclass(frozen=True)
+class Document:
+    reader: str
+    parts: tuple[Part, ...]
+    anchors: tuple[Anchor, ...] = ()
+    sheets: tuple[Sheet, ...] = ()
+
+    def part(self, name: str) -> Part:
+        for part in self.parts:
+            if part.name == name:
+                return part
+        raise LookupError(f"no part {name!r}")
+
+    def anchor(self, name: str) -> Anchor:
+        for anchor in self.anchors:
+            if anchor.name == name:
+                return anchor
+        raise LookupError(f"no anchor {name!r}")
+
+    def sheet(self, name: str) -> Sheet:
+        for sheet in self.sheets:
+            if sheet.name == name:
+                return sheet
+        raise LookupError(f"no sheet {name!r}")
+
+
+Node = Part | Block | Row | Cell
+
+KIND: dict[type, str] = {Paragraph: "p", Table: "table", Section: "section"}
+
+
+def locate(document: Document, path: Path) -> Node:
+    """The node a path names (model.md section 3), or ``LookupError``."""
+    if not path or not isinstance(path[0], str) or len(path) % 2 == 0:
+        raise LookupError(f"malformed path {list(path)!r}")
+    node: Node = document.part(path[0])
+    for kind, index in zip(path[1::2], path[2::2], strict=True):
+        if not isinstance(kind, str) or not isinstance(index, int):
+            raise LookupError(f"malformed path {list(path)!r}")
+        candidates: tuple[Node, ...]
+        if isinstance(node, Part | Section | Cell):
+            candidates = tuple(b for b in node.blocks if KIND[type(b)] == kind)
+        elif isinstance(node, Table) and kind == "row":
+            candidates = node.rows
+        elif isinstance(node, Row) and kind == "cell":
+            candidates = node.cells
+        else:
+            raise LookupError(f"{list(path)!r}: nothing of kind {kind!r} here")
+        if not 0 <= index < len(candidates):
+            raise LookupError(f"{list(path)!r}: no {kind!r} number {index}")
+        node = candidates[index]
+    return node
+
+
+# --------------------------------------------------------------------------
+# JSON form
+# --------------------------------------------------------------------------
+
+
+def to_json(document: Document) -> Json:
+    """The document in the JSON form of model.md section 5."""
+    return {
+        "reader": document.reader,
+        "parts": [
+            {"name": part.name, "blocks": [_block_json(b) for b in part.blocks]}
+            for part in document.parts
+        ],
+        "anchors": [_anchor_json(anchor) for anchor in document.anchors],
+        "sheets": [
+            {
+                "name": sheet.name,
+                "cells": {
+                    address: _cell_json(cell)
+                    for address, cell in sorted(sheet.cells.items())
+                },
+            }
+            for sheet in document.sheets
+        ],
+    }
+
+
+def _block_json(block: Block) -> dict[str, Json]:
+    if isinstance(block, Paragraph):
+        out: dict[str, Json] = {
+            "kind": "p",
+            "text": block.text,
+            "runs": [
+                _properties({"text": run.text}, run, _RUN_KEYS) for run in block.runs
+            ],
+        }
+        _properties(out, block, ("style", "label", "indent"))
+        if block.objects:
+            out["objects"] = list(block.objects)
+        return out
+    if isinstance(block, Table):
+        return {
+            "kind": "table",
+            "rows": [
+                {
+                    "cells": [
+                        {"blocks": [_block_json(b) for b in cell.blocks]}
+                        for cell in row.cells
+                    ]
+                }
+                for row in block.rows
+            ],
+        }
+    return {
+        "kind": "section",
+        "anchor": block.anchor,
+        "blocks": [_block_json(b) for b in block.blocks],
+    }
+
+
+_RUN_KEYS = ("font", "size", "bold", "italic", "caps")
+
+
+def _properties(
+    out: dict[str, Json], source: object, keys: tuple[str, ...]
+) -> dict[str, Json]:
+    for key in keys:
+        value = getattr(source, key)
+        if value is not None:
+            out[key] = cast(Json, value)
+    return out
+
+
+def _anchor_json(anchor: Anchor) -> dict[str, Json]:
+    out: dict[str, Json] = {"name": anchor.name, "path": list(anchor.path)}
+    if anchor.start is not None:
+        out["start"] = anchor.start
+        out["end"] = anchor.end
+    return out
+
+
+def _cell_json(cell: CellValue) -> dict[str, Json]:
+    out: dict[str, Json] = {"value": cell.value}
+    if cell.formula is not None:
+        out["formula"] = cell.formula
+    return out
+
+
+def from_json(value: Json) -> Document:
+    """A document from its JSON form. Raises ``ValueError`` on a malformed form."""
+    doc = _obj(value, "document")
+    return Document(
+        reader=_str(doc.get("reader"), "reader"),
+        parts=tuple(_part(part) for part in _list(doc.get("parts"), "parts")),
+        anchors=tuple(_anchor(a) for a in _list(doc.get("anchors", []), "anchors")),
+        sheets=tuple(_sheet(s) for s in _list(doc.get("sheets", []), "sheets")),
+    )
+
+
+def _obj(value: Json, what: str) -> dict[str, Json]:
+    if not isinstance(value, dict):
+        raise ValueError(f"model: {what} must be an object")
+    return value
+
+
+def _list(value: Json, what: str) -> list[Json]:
+    if not isinstance(value, list):
+        raise ValueError(f"model: {what} must be an array")
+    return value
+
+
+def _str(value: Json, what: str) -> str:
+    if not isinstance(value, str):
+        raise ValueError(f"model: {what} must be a string")
+    return value
+
+
+def _opt_str(value: Json, what: str) -> str | None:
+    return None if value is None else _str(value, what)
+
+
+def _part(value: Json) -> Part:
+    part = _obj(value, "part")
+    return Part(_str(part.get("name"), "part name"), _blocks(part.get("blocks")))
+
+
+def _blocks(value: Json) -> tuple[Block, ...]:
+    return tuple(_block(b) for b in _list(value, "blocks"))
+
+
+def _block(value: Json) -> Block:
+    block = _obj(value, "block")
+    kind = block.get("kind")
+    if kind == "p":
+        runs = tuple(_run(r) for r in _list(block.get("runs"), "runs"))
+        objects = tuple(
+            _str(o, "object") for o in _list(block.get("objects", []), "objects")
+        )
+        return Paragraph(
+            text=_str(block.get("text"), "text"),
+            runs=runs,
+            style=_opt_str(block.get("style"), "style"),
+            label=_opt_str(block.get("label"), "label"),
+            indent=_opt_str(block.get("indent"), "indent"),
+            objects=objects,
+        )
+    if kind == "table":
+        return Table(
+            tuple(
+                Row(
+                    tuple(
+                        Cell(_blocks(_obj(cell, "cell").get("blocks")))
+                        for cell in _list(_obj(row, "row").get("cells"), "cells")
+                    )
+                )
+                for row in _list(block.get("rows"), "rows")
+            )
+        )
+    if kind == "section":
+        return Section(
+            _str(block.get("anchor"), "section anchor"), _blocks(block.get("blocks"))
+        )
+    raise ValueError(f"model: unknown block kind {kind!r}")
+
+
+def _run(value: Json) -> Run:
+    run = _obj(value, "run")
+    return Run(
+        text=_str(run.get("text"), "run text"),
+        font=_opt_str(run.get("font"), "font"),
+        size=_opt_str(run.get("size"), "size"),
+        bold=_flag(run.get("bold"), "bold"),
+        italic=_flag(run.get("italic"), "italic"),
+        caps=_flag(run.get("caps"), "caps"),
+    )
+
+
+def _flag(value: Json, what: str) -> bool | None:
+    if value is not None and not isinstance(value, bool):
+        raise ValueError(f"model: {what} must be a boolean")
+    return value
+
+
+def _anchor(value: Json) -> Anchor:
+    anchor = _obj(value, "anchor")
+    path = tuple(
+        p if isinstance(p, int) and not isinstance(p, bool) else _str(p, "path element")
+        for p in _list(anchor.get("path"), "anchor path")
+    )
+    start, end = anchor.get("start"), anchor.get("end")
+    if (start is not None and not isinstance(start, int)) or (
+        end is not None and not isinstance(end, int)
+    ):
+        raise ValueError("model: anchor start and end must be integers")
+    return Anchor(_str(anchor.get("name"), "anchor name"), path, start, end)
+
+
+def _sheet(value: Json) -> Sheet:
+    sheet = _obj(value, "sheet")
+    cells: dict[str, CellValue] = {}
+    for address, cell_value in _obj(sheet.get("cells"), "cells").items():
+        cell = _obj(cell_value, "cell")
+        raw = cell.get("value")
+        if raw is not None and not isinstance(raw, str | bool):
+            raise ValueError("model: a cell value is text, a flag or null")
+        cells[address] = CellValue(raw, _opt_str(cell.get("formula"), "formula"))
+    return Sheet(_str(sheet.get("name"), "sheet name"), cells)

@@ -1,0 +1,571 @@
+{
+  "spec": "readers/text.md",
+  "cases": [
+    {
+      "name": "empty input",
+      "input": "",
+      "document": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": []
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "only blank lines",
+      "input": "\n  \n\t\n",
+      "document": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": []
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "one paragraph, one line",
+      "input": "Hello, world.",
+      "document": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Hello, world.",
+                "runs": [
+                  {
+                    "text": "Hello, world."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "paragraphs split on blank lines, lines joined with newline",
+      "input": "First paragraph\nstill the first.\n\nSecond paragraph.\n\n\n\nThird.\n",
+      "document": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "First paragraph\nstill the first.",
+                "runs": [
+                  {
+                    "text": "First paragraph\nstill the first."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "Second paragraph.",
+                "runs": [
+                  {
+                    "text": "Second paragraph."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "Third.",
+                "runs": [
+                  {
+                    "text": "Third."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "CRLF and CR line endings become LF",
+      "input": "a\r\nb\r\n\r\nc\rd",
+      "document": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "a\nb",
+                "runs": [
+                  {
+                    "text": "a\nb"
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "c\nd",
+                "runs": [
+                  {
+                    "text": "c\nd"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "whitespace-only lines are blank; other whitespace is kept",
+      "input": "  indented\tand tabbed  \n \t \nnext",
+      "document": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "  indented\tand tabbed  ",
+                "runs": [
+                  {
+                    "text": "  indented\tand tabbed  "
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "next",
+                "runs": [
+                  {
+                    "text": "next"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "byte-order mark removed",
+      "input": "\ufeffStart",
+      "document": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Start",
+                "runs": [
+                  {
+                    "text": "Start"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "non-ASCII kept as is, no normalization",
+      "input": "caf\u00e9 \u2014 cafe\u0301 \u201cquoted\u201d \u00a0nbsp",
+      "document": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "caf\u00e9 \u2014 cafe\u0301 \u201cquoted\u201d \u00a0nbsp",
+                "runs": [
+                  {
+                    "text": "caf\u00e9 \u2014 cafe\u0301 \u201cquoted\u201d \u00a0nbsp"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "headings become paragraphs with styles and anchors",
+      "input": "# Agreement\n\nSome text.\n\n## Term ##\n\n###### Deep\n\nMore text.",
+      "document": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Agreement",
+                "runs": [
+                  {
+                    "text": "Agreement"
+                  }
+                ],
+                "style": "h1"
+              },
+              {
+                "kind": "p",
+                "text": "Some text.",
+                "runs": [
+                  {
+                    "text": "Some text."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "Term",
+                "runs": [
+                  {
+                    "text": "Term"
+                  }
+                ],
+                "style": "h2"
+              },
+              {
+                "kind": "p",
+                "text": "Deep",
+                "runs": [
+                  {
+                    "text": "Deep"
+                  }
+                ],
+                "style": "h6"
+              },
+              {
+                "kind": "p",
+                "text": "More text.",
+                "runs": [
+                  {
+                    "text": "More text."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [
+          {
+            "name": "h:Agreement",
+            "path": [
+              "body",
+              "p",
+              0
+            ]
+          },
+          {
+            "name": "h:Term",
+            "path": [
+              "body",
+              "p",
+              2
+            ]
+          },
+          {
+            "name": "h:Deep",
+            "path": [
+              "body",
+              "p",
+              3
+            ]
+          }
+        ],
+        "sheets": []
+      }
+    },
+    {
+      "name": "a heading ends the paragraph before it and starts none after it",
+      "input": "line one\n# Heading\nline two\nline three",
+      "document": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "line one",
+                "runs": [
+                  {
+                    "text": "line one"
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "Heading",
+                "runs": [
+                  {
+                    "text": "Heading"
+                  }
+                ],
+                "style": "h1"
+              },
+              {
+                "kind": "p",
+                "text": "line two\nline three",
+                "runs": [
+                  {
+                    "text": "line two\nline three"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [
+          {
+            "name": "h:Heading",
+            "path": [
+              "body",
+              "p",
+              1
+            ]
+          }
+        ],
+        "sheets": []
+      }
+    },
+    {
+      "name": "not headings: seven hashes, no space after hashes, hash inside a line",
+      "input": "####### seven\n#nospace\ntext # with hash",
+      "document": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "####### seven\n#nospace\ntext # with hash",
+                "runs": [
+                  {
+                    "text": "####### seven\n#nospace\ntext # with hash"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "empty heading: bare hash",
+      "input": "#",
+      "document": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "",
+                "runs": [
+                  {
+                    "text": ""
+                  }
+                ],
+                "style": "h1"
+              }
+            ]
+          }
+        ],
+        "anchors": [
+          {
+            "name": "h:",
+            "path": [
+              "body",
+              "p",
+              0
+            ]
+          }
+        ],
+        "sheets": []
+      }
+    },
+    {
+      "name": "empty heading: hashes then closing hashes",
+      "input": "## ##",
+      "document": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "",
+                "runs": [
+                  {
+                    "text": ""
+                  }
+                ],
+                "style": "h2"
+              }
+            ]
+          }
+        ],
+        "anchors": [
+          {
+            "name": "h:",
+            "path": [
+              "body",
+              "p",
+              0
+            ]
+          }
+        ],
+        "sheets": []
+      }
+    },
+    {
+      "name": "two empty headings are duplicate anchors",
+      "input": "#\n\n## ##",
+      "error": "duplicate_anchor"
+    },
+    {
+      "name": "heading with trailing spaces and closing hashes without a space keeps them",
+      "input": "## Title with #hash##   ",
+      "document": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Title with #hash##",
+                "runs": [
+                  {
+                    "text": "Title with #hash##"
+                  }
+                ],
+                "style": "h2"
+              }
+            ]
+          }
+        ],
+        "anchors": [
+          {
+            "name": "h:Title with #hash##",
+            "path": [
+              "body",
+              "p",
+              0
+            ]
+          }
+        ],
+        "sheets": []
+      }
+    },
+    {
+      "name": "markdown emphasis, lists, links and fences are plain text",
+      "input": "- item *one*\n- item [two](http://example.com)\n\n```\ncode\n\nmore code\n```",
+      "document": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "- item *one*\n- item [two](http://example.com)",
+                "runs": [
+                  {
+                    "text": "- item *one*\n- item [two](http://example.com)"
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "```\ncode",
+                "runs": [
+                  {
+                    "text": "```\ncode"
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "more code\n```",
+                "runs": [
+                  {
+                    "text": "more code\n```"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "duplicate heading refused",
+      "input": "# Same\n\ntext\n\n# Same",
+      "error": "duplicate_anchor"
+    },
+    {
+      "name": "invalid UTF-8 refused",
+      "input_hex": "48656c6c6f20ff",
+      "error": "encoding"
+    },
+    {
+      "name": "control character refused",
+      "input": "bell \u0007 here",
+      "error": "control_character"
+    },
+    {
+      "name": "DEL refused",
+      "input": "a\u007fb",
+      "error": "control_character"
+    },
+    {
+      "name": "object replacement character refused",
+      "input": "picture \ufffc",
+      "error": "control_character"
+    },
+    {
+      "name": "form feed refused",
+      "input": "page one\fpage two",
+      "error": "control_character"
+    }
+  ]
+}
