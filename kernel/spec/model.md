@@ -2,7 +2,7 @@
 
 Status: specified 2026-12-09 (M1 PR 1.3). Implements architecture §5 and
 ADR 0004. Reference implementation: `mathlex_kernel.core.model`. Vectors:
-`vectors/model/`.
+`conformance/vectors/model/`.
 
 Every reader turns one file format into this model, and the core kernel
 works on nothing else. Two readers for the same format, in two kernels, must
@@ -124,7 +124,7 @@ canonical JSON when hashed.
 
 ## 6. Vectors
 
-`vectors/model/paths.json` holds one document in the JSON form and a list of
+`conformance/vectors/model/paths.json` holds one document in the JSON form and a list of
 path cases, each either `{"path": […], "kind": "p", "text": "…"}` (or `kind`
 `table`, `section`, `row`, `cell`, `part`, or `sheet_cell` with `value`) or `{"path": […], "error": true}`.
 A kernel passes when resolving each path against the document gives the

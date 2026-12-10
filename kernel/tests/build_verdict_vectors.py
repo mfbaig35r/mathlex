@@ -1,4 +1,4 @@
-"""Builds the verdict vectors in ``kernel/spec/vectors/verdict/`` (``verdict.md`` §7).
+"""Builds the verdict vectors in ``conformance/vectors/verdict/`` (``verdict.md`` §7).
 
 Each case is a complete bundle directory plus ``verdict.json``, the canonical
 verdict the kernel must emit for it. Cases start from one clean mutual NDA,
@@ -22,7 +22,7 @@ from bundle_builder import BundleBuilder
 from mathlex_kernel import check
 from mathlex_kernel.core.canonical import Json
 
-VECTORS = Path(__file__).resolve().parents[1] / "spec" / "vectors" / "verdict"
+VECTORS = Path(__file__).resolve().parents[2] / "conformance" / "vectors" / "verdict"
 
 Obj = dict[str, Json]
 

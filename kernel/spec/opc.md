@@ -2,7 +2,7 @@
 
 Status: specified 2026-12-09 (M1 PR 1.5; moved out of `readers/docx.md` §1).
 Reference implementation: `mathlex_kernel.core.opc`. Exercised by
-`vectors/readers/docx/` and `vectors/readers/xlsx/`.
+`conformance/vectors/readers/docx/` and `conformance/vectors/readers/xlsx/`.
 
 Word and Excel files are Open Packaging Conventions packages: a zip of XML
 parts joined by relationship files. The docx and xlsx readers share one

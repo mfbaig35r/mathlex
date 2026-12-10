@@ -454,7 +454,7 @@ def test_closes_with_covers_every_error_class() -> None:
 
 
 def test_vector_cases_are_documented() -> None:
-    spec = (VECTORS.parents[1] / "verdict.md").read_text("utf-8")
+    spec = (VECTORS.parents[2] / "kernel" / "spec" / "verdict.md").read_text("utf-8")
     for name in CASES:
         assert f"`{name}`" in spec, name
 

@@ -4,7 +4,7 @@ Status: part 1 specified 2026-12-09 (M1 PR 1.6): values, arithmetic, logic,
 text. Part 2 specified 2026-12-09 (M1 PR 1.7): money, numbers, dates,
 choices. Implements
 ADR 0005 and architecture §8. Reference implementation:
-`mathlex_kernel.core.derive`. Vectors: `vectors/prelude/`.
+`mathlex_kernel.core.derive`. Vectors: `conformance/vectors/prelude/`.
 
 Derivations are how the kernel re-computes a claim's value from its evidence
 and from other claims, and how rules are written. The language is **total**:
@@ -172,7 +172,7 @@ parsing.
 
 ## 10. Vectors
 
-`vectors/prelude/part1.json` (sections 3 to 6) and `part2.json` (sections 7
+`conformance/vectors/prelude/part1.json` (sections 3 to 6) and `part2.json` (sections 7
 to 9) hold cases with a `name`, an `expression`, an optional `scope` (`quote`
 text and `claims` as a map of reference to typed value), and either `result`
 (a typed value) or `error` (a code). Error cases may also give `path`, the

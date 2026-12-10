@@ -3,7 +3,7 @@
 Status: specified 2026-12-09 (M2 PR 2.4, pulled forward from M3 by the M2
 plan). Implements architecture §4 step 8 and K-11, in its minimal form; LIB-9
 is the library side. Reference implementation:
-`mathlex_kernel.core.presentation`. Vectors: `vectors/presentation/cases.json`.
+`mathlex_kernel.core.presentation`. Vectors: `conformance/vectors/presentation/cases.json`.
 
 A document type may say how its text must look, not only what it must say.
 The library declares the invariants; the kernel checks what the reader carried.
@@ -59,6 +59,6 @@ formatting is the library's own business.
 
 ## 3. Vectors
 
-`vectors/presentation/cases.json`: each case has a `document` in the model's
+`conformance/vectors/presentation/cases.json`: each case has a `document` in the model's
 JSON form, a `spec`, and `expected` failures as `{code, expected, found,
 path}` with absent fields null, in order.

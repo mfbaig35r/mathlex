@@ -13,8 +13,8 @@ from mathlex_kernel.core.canonical import Json
 
 VECTOR = json.loads(
     (
-        Path(__file__).resolve().parents[1]
-        / "spec"
+        Path(__file__).resolve().parents[2]
+        / "conformance"
         / "vectors"
         / "model"
         / "paths.json"

@@ -2,7 +2,7 @@
 
 Status: specified 2026-12-09 (M1 PR 1.2). Implements architecture §2 and §4
 step 1, ADR 0003 and ADR 0013. Reference implementation:
-`mathlex_kernel.core.bundle`. Vectors: `vectors/bundle/`.
+`mathlex_kernel.core.bundle`. Vectors: `conformance/vectors/bundle/`.
 
 ## 1. Layout
 
@@ -107,7 +107,7 @@ equal the sign-off's.
 
 ## 6. Vectors
 
-`vectors/bundle/<case>/` is a bundle directory plus `expected.json`:
+`conformance/vectors/bundle/<case>/` is a bundle directory plus `expected.json`:
 
 ```json
 { "loads": true, "rehearsal": false, "failures": ["core.bundle.unrostered_record"],

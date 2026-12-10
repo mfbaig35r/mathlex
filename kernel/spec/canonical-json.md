@@ -2,7 +2,7 @@
 
 Status: specified 2026-12-09 (M0 PR 0.4). Implements ADR 0003.
 Reference implementation: `mathlex_kernel.core.canonical`.
-Vectors: `vectors/canonical/vectors.json`.
+Vectors: `conformance/vectors/canonical/vectors.json`.
 
 Every hashed object in Mathlex (IR, bundle, verdict, records, library
 manifests) is encoded as canonical JSON, and its **content address** is the
@@ -75,7 +75,7 @@ address({"a": 1})  =  "sha256:" + hex(sha256(b'{"a":1}'))
 
 ## 5. Vectors
 
-`vectors/canonical/vectors.json` holds a list of cases. Each case has a
+`conformance/vectors/canonical/vectors.json` holds a list of cases. Each case has a
 `name` and an `input`, which is JSON **text** (a string, exactly as a
 producer might send it). A valid case gives `canonical`, the expected
 canonical text, and `sha256`, its content address. A rejected case gives

@@ -2,7 +2,7 @@
 
 Status: specified 2026-12-09 (M1 PR 1.3). Budget: 150 lines (ADR 0001).
 Reference implementation: `mathlex_kernel.readers.text`. Vectors:
-`vectors/readers/text/vectors.json`.
+`conformance/vectors/readers/text/vectors.json`.
 
 Reads UTF-8 plain text and Markdown into the document model (`model.md`). It
 is the simplest reader, and the one the M1 corpus and the demonstration
@@ -51,7 +51,7 @@ No sheets. The reader name is `text`.
 
 ## 5. Vectors
 
-`vectors/readers/text/vectors.json` has cases with a `name`, an `input`
+`conformance/vectors/readers/text/vectors.json` has cases with a `name`, an `input`
 (a string, encoded as UTF-8 to make the bytes) or `input_hex` (raw bytes), and
 either `document` in the model's JSON form or `error` naming a code from §1
 or §3.

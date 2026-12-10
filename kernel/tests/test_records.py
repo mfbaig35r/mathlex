@@ -16,8 +16,8 @@ from mathlex_kernel.readers import text
 
 VECTORS = json.loads(
     (
-        Path(__file__).resolve().parents[1]
-        / "spec"
+        Path(__file__).resolve().parents[2]
+        / "conformance"
         / "vectors"
         / "records"
         / "cases.json"

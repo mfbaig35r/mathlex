@@ -11,7 +11,7 @@ import pytest
 
 from mathlex_kernel.core import canonical
 
-VECTORS = Path(__file__).resolve().parents[1] / "spec" / "vectors" / "canonical"
+VECTORS = Path(__file__).resolve().parents[2] / "conformance" / "vectors" / "canonical"
 CASES: list[dict[str, Any]] = json.loads((VECTORS / "vectors.json").read_text("utf-8"))[
     "cases"
 ]

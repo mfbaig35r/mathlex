@@ -2,7 +2,7 @@
 
 Status: specified 2026-12-09 (M1 PR 1.9). Implements architecture §6 and
 ADR 0007. Reference implementation: `mathlex_kernel.core.forms`. Vectors:
-`vectors/forms/cases.json`.
+`conformance/vectors/forms/cases.json`.
 
 Most of a negotiated agreement is the agreed form, not claims. The kernel
 requires the document's canonical text **outside the holes** to equal the
@@ -92,7 +92,7 @@ expected and found texts, a hole mark is shown as `{…}`.
 
 ## 4. Vectors
 
-`vectors/forms/cases.json` gives `document` and `form` in the model's JSON
+`conformance/vectors/forms/cases.json` gives `document` and `form` in the model's JSON
 form (`model.md` §5), the `spec`, `locations` (claim id → IR `at`), `values`
 (claim id → value) and `expected`: the failures as `{code, expected, found,
 path}` with absent fields null, in order. A kernel passes when the failures

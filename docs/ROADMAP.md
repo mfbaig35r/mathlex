@@ -43,10 +43,10 @@ piece of work should know which one it serves:
 
 Two deliverables follow from the tracks and are not yet in any milestone:
 
-- **The conformance suite as its own artefact.** The vectors exist but are
-  filed as the Python kernel's tests. Move them under `conformance/` with a
-  README written for someone building a second kernel from the specifications
-  alone, before D1 and well before M8.
+- **The conformance suite as its own artefact.** Done in M2 PR 2.8:
+  `conformance/` holds the vectors by specification, a README for a second
+  kernel's author, and `run.py`, which runs any kernel command over every
+  bundle and compares verdict bytes.
 - **A target for M5 before it starts.** On the public negotiated agreements
   in the M5 corpus, the acceptable Open rate for a model-proposed IR is agreed
   with the supervising lawyers first, so elaboration is done when it is useful

@@ -1,4 +1,4 @@
-"""Builds the xlsx reader vectors in ``kernel/spec/vectors/readers/xlsx/`` (xlsx.md §7)."""
+"""Builds the xlsx reader vectors in ``conformance/vectors/readers/xlsx/`` (xlsx.md §7)."""
 
 from __future__ import annotations
 
@@ -13,7 +13,9 @@ from xlsx_builder import XlsxBuilder, c, f, inline, row
 from mathlex_kernel.core import model
 from mathlex_kernel.readers import xlsx
 
-VECTORS = Path(__file__).resolve().parents[1] / "spec" / "vectors" / "readers" / "xlsx"
+VECTORS = (
+    Path(__file__).resolve().parents[2] / "conformance" / "vectors" / "readers" / "xlsx"
+)
 
 
 def _values(b: XlsxBuilder) -> None:

@@ -1,4 +1,4 @@
-"""Builds the bundle vectors in ``kernel/spec/vectors/bundle/`` (``bundle.md`` §6).
+"""Builds the bundle vectors in ``conformance/vectors/bundle/`` (``bundle.md`` §6).
 
 Each case starts from one clean, fully approved bundle and changes exactly one
 thing. Run as a script to regenerate; ``test_bundle.py`` fails if the
@@ -20,7 +20,7 @@ from bundle_builder import PREFIX, BundleBuilder
 
 from mathlex_kernel.core.canonical import Json
 
-VECTORS = Path(__file__).resolve().parents[1] / "spec" / "vectors" / "bundle"
+VECTORS = Path(__file__).resolve().parents[2] / "conformance" / "vectors" / "bundle"
 
 Obj = dict[str, Json]
 

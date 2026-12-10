@@ -14,7 +14,7 @@ from mathlex_kernel.core import derive, prelude
 from mathlex_kernel.core.canonical import Json
 
 VECTOR_FILES = sorted(
-    (Path(__file__).resolve().parents[1] / "spec" / "vectors" / "prelude").glob(
+    (Path(__file__).resolve().parents[2] / "conformance" / "vectors" / "prelude").glob(
         "part*.json"
     )
 )

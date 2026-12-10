@@ -2,7 +2,7 @@
 
 Status: specified 2026-12-09 (M1 PR 1.5). Budget: 300 lines (ADR 0001).
 Reference implementation: `mathlex_kernel.readers.xlsx`. Vectors:
-`vectors/readers/xlsx/`.
+`conformance/vectors/readers/xlsx/`.
 
 Reads Excel workbooks into sheets of raw cells (`model.md` §1). It reads what
 the file **stores**, never what Excel would **display**: no number formats,
@@ -74,7 +74,7 @@ cells by address and its epoch. The reader name is `xlsx`.
 
 ## 7. Vectors
 
-`vectors/readers/xlsx/<case>.xlsx` with `<case>.json` holding either
+`conformance/vectors/readers/xlsx/<case>.xlsx` with `<case>.json` holding either
 `document` (model JSON form) or `error` (a code). Built by
 `kernel/tests/build_xlsx_vectors.py` from SpreadsheetML fragments with fixed
 zip timestamps; a test fails if the committed files differ from a fresh

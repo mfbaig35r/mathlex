@@ -3,7 +3,7 @@
 Status: specified 2026-12-09 (M1 PR 1.4, the M1 subset). Budget: 900 lines
 (ADR 0001; numbering and style resolution are M3 and are expected to need a
 raise). Reference implementation: `mathlex_kernel.readers.docx`. Vectors:
-`vectors/readers/docx/`.
+`conformance/vectors/readers/docx/`.
 
 Reads Word documents (WordprocessingML in an OPC zip) into the document
 model (`model.md`). Readers are most of the trusted code, so this one takes
@@ -129,7 +129,7 @@ counts as form text. (M2 PR 2.3, from the template survey.)
 
 ## 8. Vectors
 
-`vectors/readers/docx/<case>.docx` with `<case>.json` holding either
+`conformance/vectors/readers/docx/<case>.docx` with `<case>.json` holding either
 `document` (model JSON form) or `error` (a code). The packages are built by
 `kernel/tests/build_docx_vectors.py` from WordprocessingML fragments with
 fixed zip timestamps, and a test fails if the committed files differ from a

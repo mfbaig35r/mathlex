@@ -1,4 +1,4 @@
-"""Builds the docx reader vectors in ``kernel/spec/vectors/readers/docx/`` (docx.md §8).
+"""Builds the docx reader vectors in ``conformance/vectors/readers/docx/`` (docx.md §8).
 
 Each case is a small package built from WordprocessingML fragments. The
 expected document is produced by the reference reader and reviewed by hand;
@@ -35,7 +35,9 @@ from docx_builder import (
 from mathlex_kernel.core import model
 from mathlex_kernel.readers import docx
 
-VECTORS = Path(__file__).resolve().parents[1] / "spec" / "vectors" / "readers" / "docx"
+VECTORS = (
+    Path(__file__).resolve().parents[2] / "conformance" / "vectors" / "readers" / "docx"
+)
 PNG = b"\x89PNG\r\n\x1a\n" + b"\x00" * 16
 
 

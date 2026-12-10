@@ -3,7 +3,7 @@
 Status: specified 2026-12-09 (M1 PR 1.11). Implements architecture §9,
 ADR 0008 and ADR 0013, HR-1, HR-2, HR-4, HR-8, MV-3 and MV-6. Reference
 implementation: `mathlex_kernel.core.records`. Vectors:
-`vectors/records/cases.json`.
+`conformance/vectors/records/cases.json`.
 
 Records are immutable and hashed. Whether one is **in force** is computed by
 the kernel from the bundle, never stored. The bundle stage (`bundle.md` §2.6)
@@ -90,7 +90,7 @@ id; the verdict then makes that item Assumed with the sign-off as evidence.
 
 ## 8. Vectors
 
-`vectors/records/cases.json`: each case gives `as_of`, `documents` (id →
+`conformance/vectors/records/cases.json`: each case gives `as_of`, `documents` (id →
 type, file, ir), `sources`, `manifests`, an optional `policy`, `records` by
 name (addresses are derived from the names by the harness, and names appear
 in `revokes` fields), and `expected`: per record, `in_force` and the sorted

@@ -2,7 +2,7 @@
 
 Status: specified 2026-12-09 (M1 PR 1.8). Implements architecture §4 steps 3
 and 4, ADR 0003 and ADR 0006. Reference implementation:
-`mathlex_kernel.core.claims`. Vectors: `vectors/claims/cases.json`.
+`mathlex_kernel.core.claims`. Vectors: `conformance/vectors/claims/cases.json`.
 
 For every claim in a document's IR the kernel does two things: it checks that
 the document **shows** the claim's value where the claim says it is (K-9),
@@ -94,7 +94,7 @@ such values justify each other and nothing else.
 
 ## 5. Vectors
 
-`vectors/claims/cases.json` holds cases built on plain-text documents read
+`conformance/vectors/claims/cases.json` holds cases built on plain-text documents read
 by the text reader, so a kernel needs only `readers/text.md` to run them.
 Each case has `document` (text), `sources` (name to text), `claims` (IR
 claims, with `evidence.source` naming a source), optional `others` (other

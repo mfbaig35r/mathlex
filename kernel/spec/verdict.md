@@ -3,7 +3,7 @@
 Status: specified 2026-12-09 (M1 PR 1.12). Implements architecture §4 steps
 2, 9 and 10, K-12, K-15, HR-3, HR-4, HR-5, HR-8, HR-9, MV-6, EV-1 and EV-5.
 Reference implementation: `mathlex_kernel.core.verdict`. Vectors:
-`vectors/verdict/`. Output schema: `urn:mathlex:schemas:verdict:1`.
+`conformance/vectors/verdict/`. Output schema: `urn:mathlex:schemas:verdict:1`.
 
 `check(bundle directory)` is the kernel's one entry point. It runs the
 earlier stages in order and emits one verdict, in canonical JSON, with no
@@ -133,7 +133,7 @@ failures and the purpose failure.
 
 ## 8. Vectors
 
-`vectors/verdict/<case>/` is a bundle directory plus `verdict.json`, the
+`conformance/vectors/verdict/<case>/` is a bundle directory plus `verdict.json`, the
 exact canonical bytes the kernel must emit. The cases start from one clean
 plain-text mutual NDA checked against a two-package library and change one
 thing each:

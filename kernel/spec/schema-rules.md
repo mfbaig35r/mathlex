@@ -2,7 +2,7 @@
 
 Status: specified 2026-12-09 (M1 PR 1.10). Implements architecture §4 steps 6
 and 7 and §7, K-4 and K-12. Reference implementation:
-`mathlex_kernel.core.rules`. Vectors: `vectors/rules/cases.json`.
+`mathlex_kernel.core.rules`. Vectors: `conformance/vectors/rules/cases.json`.
 
 The library describes each document type with a **schema**: the claims a
 document of that type has, their kinds, which are required and which may
@@ -66,7 +66,7 @@ document saying something the type forbids.
 
 ## 4. Vectors
 
-`vectors/rules/cases.json`: each case has `claims` (IR claims, minimal: id,
+`conformance/vectors/rules/cases.json`: each case has `claims` (IR claims, minimal: id,
 kind, value), optional `others` (other documents' claims), a `schema`, and
 `expected` failures as `{code, claim, rule, expected, found}` with absent
 fields null, in order. A kernel passes when the failures match exactly.
