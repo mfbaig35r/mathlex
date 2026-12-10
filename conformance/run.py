@@ -10,6 +10,7 @@ language. See ``conformance/README.md``.
 from __future__ import annotations
 
 import argparse
+import os
 import shlex
 import subprocess
 import sys
@@ -63,7 +64,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--kernel",
         required=True,
-        help="the kernel command; it gets one argument, the bundle directory",
+        help="the kernel command (split like a shell; on Windows backslashes are kept); "
+        "it gets one argument, the bundle directory",
     )
     parser.add_argument(
         "--expected",
@@ -79,7 +81,9 @@ def main(argv: list[str] | None = None) -> int:
     if not found:
         sys.stderr.write(f"{args.root} holds no bundle with a {args.expected}\n")
         return 2
-    problems = run(shlex.split(args.kernel), args.root, args.expected)
+    problems = run(
+        shlex.split(args.kernel, posix=os.name != "nt"), args.root, args.expected
+    )
     for line in problems:
         sys.stdout.write(f"DIFF {line}\n")
     sys.stdout.write(f"{len(found) - len(problems)} of {len(found)} verdicts match\n")

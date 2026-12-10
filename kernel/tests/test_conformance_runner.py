@@ -10,7 +10,8 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 RUNNER = REPO / "conformance" / "run.py"
 VERDICTS = REPO / "conformance" / "vectors" / "verdict"
-KERNEL = f"{sys.executable} -m mathlex_kernel"
+#: Forward slashes so the command splits the same way on every operating system.
+KERNEL = f"{Path(sys.executable).as_posix()} -m mathlex_kernel"
 
 
 def _run(*args: str) -> tuple[int, str, str]:
@@ -24,8 +25,8 @@ def _run(*args: str) -> tuple[int, str, str]:
 
 
 def test_the_reference_kernel_passes_every_verdict_vector() -> None:
-    code, out, _ = _run("--kernel", KERNEL, str(VERDICTS))
-    assert code == 0, out
+    code, out, err = _run("--kernel", KERNEL, str(VERDICTS))
+    assert code == 0, (out, err)
     assert out.endswith("verdicts match\n")
     assert "DIFF" not in out
     assert out.split(" of ")[0] == str(len(list(VERDICTS.iterdir())))
@@ -37,8 +38,8 @@ def test_a_changed_expectation_is_reported_with_its_offset(tmp_path: Path) -> No
     expected = case / "verdict.json"
     data = expected.read_bytes()
     expected.write_bytes(data[:10] + b"X" + data[11:])
-    code, out, _ = _run("--kernel", KERNEL, str(tmp_path))
-    assert code == 1
+    code, out, err = _run("--kernel", KERNEL, str(tmp_path))
+    assert code == 1, err
     assert "DIFF clean: verdict differs at byte 10" in out
     assert out.endswith("0 of 1 verdicts match\n")
 
@@ -46,8 +47,8 @@ def test_a_changed_expectation_is_reported_with_its_offset(tmp_path: Path) -> No
 def test_a_kernel_that_fails_is_reported(tmp_path: Path) -> None:
     shutil.copytree(VERDICTS / "clean", tmp_path / "clean")
     (tmp_path / "clean" / "bundle.json").write_bytes(b"{")
-    code, out, _ = _run("--kernel", KERNEL, str(tmp_path))
-    assert code == 1
+    code, out, err = _run("--kernel", KERNEL, str(tmp_path))
+    assert code == 1, err
     assert "kernel exited 1" in out
 
 
