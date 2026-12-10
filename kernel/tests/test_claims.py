@@ -45,7 +45,10 @@ def _run_case(case: dict[str, Any]) -> list[claims.Outcome]:
     for name, others in case.get("others", {}).items():
         irs[name] = {"claims": [{"id": o["id"], "value": o["value"]} for o in others]}
     scope = claims.scope_values(irs, "doc")
-    return claims.check_document(irs["doc"], document, sources, scope)
+    structural = frozenset(case.get("structural", []))
+    return claims.check_document(
+        irs["doc"], document, sources, scope, structural=structural
+    )
 
 
 @pytest.mark.parametrize("case", CASES, ids=[c["name"] for c in CASES])

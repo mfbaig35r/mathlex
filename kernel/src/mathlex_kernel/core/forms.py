@@ -219,11 +219,11 @@ def _document_masks(
     for anchor_name, claim_id in spec.holes.items():
         if _under(form, anchor_name, skipped):
             continue  # A hole inside a skipped section or row is expected on neither side.
-        if claim_id not in locations:
+        if locations.get(claim_id) is None:
             failures.append(
                 _fail(
                     "hole",
-                    f"hole {anchor_name!r} has no claim {claim_id!r} in the IR",
+                    f"hole {anchor_name!r} has no located claim {claim_id!r} in the IR",
                     expected=claim_id,
                 )
             )

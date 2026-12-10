@@ -39,7 +39,8 @@ JSON):
   claim id. When that claim's value is `false`, the section or row is absent
   from the document and the form's section or row is skipped, with every hole
   inside it; otherwise it is compared like any other text. Only anchored
-  sections and rows are optional in M1.
+  sections and rows are optional in M1. The governing claim is usually shown
+  nowhere, so it may be unlocated (`at: null`, `claims.md` §1).
 - `repeated_rows`: form row anchors (a row-level content control) marking a
   template row the document may repeat.
 
@@ -66,8 +67,8 @@ form's rows after the template.
 
 Holes in the form come from `holes` and `repeated_rows` anchors; holes in the
 document come from the located claims (`claims.md` §1). A hole whose anchor is
-missing on either side, or whose claim is missing from the IR or not where the
-IR says, is `core.form.hole`. A hole inside a skipped section or row is
+missing on either side, or whose claim is missing from the IR, unlocated, or
+not where the IR says, is `core.form.hole`. A hole inside a skipped section or row is
 expected on neither side: the document has no such place, and the IR need not
 carry a claim for it. An optional section whose governing claim has no
 value is `core.form.option`.

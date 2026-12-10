@@ -25,6 +25,12 @@ A claim's `at` is an anchor name or a path, with an optional span.
   cell as empty); a table's rows joined with `\n`, each row its cells joined
   with `\t`; a section, cell or part's blocks joined with `\n`.
 
+A claim's `at` may be `null` only when the document type's form names the
+claim as governing an optional section or row (`forms.md` §1): such a claim
+is a fact the document shows nowhere, such as whether a rider is attached,
+and its value is checked by its evidence alone. Any other claim with `at:
+null` is `core.claim.location`.
+
 A location that resolves to nothing is `core.claim.location`
 (`spec_or_mapping`). Otherwise the shown text must equal the claim's value
 **as its kind renders it**: the renderer is supplied by the library; the
@@ -100,6 +106,7 @@ such values justify each other and nothing else.
 by the text reader, so a kernel needs only `readers/text.md` to run them.
 Each case has `document` (text), `sources` (name to text), `claims` (IR
 claims, with `evidence.source` naming a source), optional `others` (other
-documents' claims for `doc:id` and `*:id`), and `expected`: per claim, the
+documents' claims for `doc:id` and `*:id`), optional `structural` (the claim
+ids the form would let govern a section or row), and `expected`: per claim, the
 sorted failure codes, `depends_on`, `normalizations` and `cap`. A kernel
 passes when every outcome matches.

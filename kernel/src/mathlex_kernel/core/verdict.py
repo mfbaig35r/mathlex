@@ -321,7 +321,14 @@ def _document(run: Run, entry: Obj) -> Obj:
         for outcome in outcomes:
             outcome.failures.append(unread)
     else:
-        outcomes = claims.check_document(ir, document, run.sources, scope)
+        structural = frozenset(
+            typedef.spec.optional_sections.values()
+            if typedef is not None and typedef.spec is not None
+            else ()
+        )
+        outcomes = claims.check_document(
+            ir, document, run.sources, scope, structural=structural
+        )
 
     if typedef is not None:
         for package in _closure(run.verified.manifests, typedef.package):

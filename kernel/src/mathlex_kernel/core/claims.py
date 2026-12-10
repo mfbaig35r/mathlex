@@ -110,8 +110,10 @@ def check_document(
     sources: Mapping[str, model.Document],
     scope: Mapping[str, Value],
     renderer: KindRenderer = default_renderer,
+    structural: frozenset[str] = frozenset(),
 ) -> list[Outcome]:
-    """Locate and check every claim of one document. Never raises."""
+    """Locate and check every claim of one document. Never raises. ``structural`` names
+    the claims the type's form lets govern a section or row; only they may be unlocated."""
     claims = cast(list[Obj], ir["claims"])
     cycles = _cycles(claims)
     outcomes = []
@@ -122,7 +124,7 @@ def check_document(
             kind=cast(str, claim["kind"]),
             value=cast(Scalar | None, claim.get("value")),
         )
-        _check_shown(claim, document, renderer, outcome)
+        _check_shown(claim, document, renderer, outcome, structural)
         evidence = cast(Obj, claim["evidence"])
         if outcome.type == "value":
             _check_value(evidence, sources, scope, outcome)
@@ -190,8 +192,24 @@ def _text_at(document: model.Document, at: Obj) -> str:
 
 
 def _check_shown(
-    claim: Obj, document: model.Document, renderer: KindRenderer, outcome: Outcome
+    claim: Obj,
+    document: model.Document,
+    renderer: KindRenderer,
+    outcome: Outcome,
+    structural: frozenset[str],
 ) -> None:
+    if claim["at"] is None:
+        if outcome.claim not in structural:
+            outcome.failures.append(
+                _fail(
+                    "location",
+                    "spec_or_mapping",
+                    outcome,
+                    "the claim has no location, and the type's form names no section or row "
+                    "it governs",
+                )
+            )
+        return
     try:
         outcome.shown = _text_at(document, cast(Obj, claim["at"]))
     except LookupError as missing:

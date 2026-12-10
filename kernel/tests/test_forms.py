@@ -129,3 +129,17 @@ def test_repeated_row_anchor_outside_a_table_is_ignored() -> None:
     )
     locations: dict[str, dict[str, Json]] = {"party_a": {"anchor": "tag:party_a"}}
     assert forms.check_form(form, form, spec, locations, {}) == []
+
+
+def test_a_hole_whose_claim_is_unlocated_is_reported() -> None:
+    """A governing flag may be unlocated; a hole's claim may not."""
+    case = next(c for c in CASES if c["name"] == "anchored document walks hole to hole")
+    document = model.from_json(_resolve(case["document"]))
+    form = model.from_json(_resolve(case["form"]))
+    spec = forms.FormSpec.from_json(_resolve(case["spec"]))
+    locations = {**case["locations"], "party_a": None}
+    failures = forms.check_form(document, form, spec, locations, case["values"])
+    assert any(
+        f.code == "core.form.hole" and "no located claim 'party_a'" in f.message
+        for f in failures
+    )

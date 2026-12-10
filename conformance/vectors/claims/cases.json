@@ -1236,6 +1236,56 @@
           "cap": null
         }
       }
+    },
+    {
+      "name": "an unlocated claim is allowed only when it governs a section or row",
+      "document": "# Agreement\n\nBetween Northwind Holdings LLC and Contoso Ltd.",
+      "sources": {},
+      "structural": [
+        "has_rider"
+      ],
+      "claims": [
+        {
+          "id": "has_rider",
+          "type": "derived",
+          "kind": "core.flag",
+          "at": null,
+          "value": false,
+          "evidence": {
+            "derivation": {
+              "bool": false
+            }
+          }
+        },
+        {
+          "id": "stray",
+          "type": "derived",
+          "kind": "core.flag",
+          "at": null,
+          "value": true,
+          "evidence": {
+            "derivation": {
+              "bool": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "has_rider": {
+          "failures": [],
+          "depends_on": [],
+          "normalizations": [],
+          "cap": null
+        },
+        "stray": {
+          "failures": [
+            "core.claim.location"
+          ],
+          "depends_on": [],
+          "normalizations": [],
+          "cap": null
+        }
+      }
     }
   ]
 }
