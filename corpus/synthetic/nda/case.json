@@ -8,13 +8,13 @@
       "file": "nda.txt",
       "media_type": "text/plain",
       "type": "example.nda@0.1.0",
-      "ir": "ir.json"
+      "ir": "nda_ir.json"
     }
   ],
   "sources": [
     {
-      "name": "term_sheet",
-      "file": "term_sheet.txt",
+      "name": "nda_term_sheet",
+      "file": "nda_term_sheet.txt",
       "class": "term_sheet",
       "media_type": "text/plain"
     }

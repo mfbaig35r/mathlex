@@ -1,6 +1,6 @@
 # Mutual Nondisclosure Agreement
 
-This Agreement is between Northwind Holdings LLC and Contoso Ltd.
+This Agreement is between Northwind Holdings LLC and Contoso Ltd..
 
 The confidentiality term is 3 years.
 

@@ -1,0 +1,33 @@
+{
+  "currency": {
+    "assumption": "1",
+    "name": "core.source_currency",
+    "by": "associate@example.com",
+    "role": "associate",
+    "at": "2026-12-09T15:00:00Z",
+    "statement": "The sources named are the current versions.",
+    "covers": {
+      "documents": [
+        "lease"
+      ],
+      "sources": [
+        "@file:term_sheet",
+        "@file:rent_roll",
+        "@file:prior_lease"
+      ]
+    }
+  },
+  "riders": {
+    "assumption": "1",
+    "name": "example.riders_agreed",
+    "by": "reviewer@example.com",
+    "role": "approver",
+    "at": "2026-12-09T15:00:00Z",
+    "statement": "The parties agreed whether riders attach.",
+    "covers": {
+      "documents": [
+        "lease"
+      ]
+    }
+  }
+}

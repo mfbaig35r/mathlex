@@ -1,0 +1,116 @@
+{
+  "claims": {
+    "property_name": {
+      "kind": "core.text",
+      "required": true
+    },
+    "tenant": {
+      "kind": "core.party.name",
+      "required": true
+    },
+    "rent": {
+      "kind": "core.money.usd",
+      "required": true
+    },
+    "term_months": {
+      "kind": "core.integer",
+      "required": true
+    },
+    "start_date": {
+      "kind": "core.text",
+      "required": true
+    },
+    "end_date": {
+      "kind": "core.text",
+      "required": true
+    },
+    "has_riders": {
+      "kind": "core.flag",
+      "required": true
+    },
+    "unit[].name": {
+      "kind": "core.text",
+      "repeat": {
+        "min": 1,
+        "max": 56
+      }
+    },
+    "unit[].rent": {
+      "kind": "core.money.usd",
+      "repeat": {
+        "min": 1,
+        "max": 56
+      }
+    },
+    "notice_block": {
+      "kind": "core.text",
+      "required": true
+    },
+    "site_plan": {
+      "kind": "core.object",
+      "required": true
+    },
+    "governing_law": {
+      "kind": "core.text",
+      "required": true
+    },
+    "total_rent": {
+      "kind": "core.money.usd",
+      "required": true
+    },
+    "loop_a": {
+      "kind": "core.text"
+    },
+    "loop_b": {
+      "kind": "core.text"
+    }
+  },
+  "rules": [
+    {
+      "id": "example.term-at-most-five-years",
+      "holds": {
+        "op": "core.le",
+        "args": [
+          {
+            "claim": "term_months"
+          },
+          {
+            "number": "60"
+          }
+        ]
+      },
+      "explain": "The term is at most sixty months."
+    },
+    {
+      "id": "example.governing-law-from-the-list",
+      "holds": {
+        "op": "core.or",
+        "args": [
+          {
+            "op": "core.eq",
+            "args": [
+              {
+                "claim": "governing_law"
+              },
+              {
+                "text": "New York"
+              }
+            ]
+          },
+          {
+            "op": "core.eq",
+            "args": [
+              {
+                "claim": "governing_law"
+              },
+              {
+                "text": "Delaware"
+              }
+            ]
+          }
+        ]
+      },
+      "explain": "Governing law is New York or Delaware."
+    }
+  ]
+}

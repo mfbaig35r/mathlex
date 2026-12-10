@@ -1,0 +1,485 @@
+{
+  "ir": "1",
+  "document_type": "example.lease_summary@0.1.0",
+  "producer": {
+    "name": "mathlex-corpus",
+    "version": "0.0.1"
+  },
+  "claims": [
+    {
+      "id": "property_name",
+      "type": "value",
+      "kind": "core.text",
+      "at": {
+        "path": [
+          "body",
+          "p",
+          0
+        ],
+        "start": 15,
+        "end": 38
+      },
+      "value": "Cedar Hollow Apartments",
+      "evidence": {
+        "source": "@file:term_sheet",
+        "locator": {
+          "path": [
+            "body",
+            "p",
+            1
+          ],
+          "start": 10,
+          "end": 33
+        },
+        "quote": "Cedar Hollow Apartments"
+      }
+    },
+    {
+      "id": "tenant",
+      "type": "value",
+      "kind": "core.party.name",
+      "at": {
+        "path": [
+          "body",
+          "p",
+          1
+        ],
+        "start": 8,
+        "end": 32
+      },
+      "value": "Juniper Ridge Markets LLC",
+      "evidence": {
+        "source": "@file:term_sheet",
+        "locator": {
+          "path": [
+            "body",
+            "p",
+            2
+          ],
+          "start": 8,
+          "end": 32
+        },
+        "quote": "Juniper Ridge Market LLC"
+      }
+    },
+    {
+      "id": "rent",
+      "type": "value",
+      "kind": "core.money.usd",
+      "at": {
+        "path": [
+          "body",
+          "p",
+          2
+        ],
+        "start": 14,
+        "end": 23
+      },
+      "value": "$1,450.00",
+      "evidence": {
+        "source": "@file:rent_roll",
+        "locator": {
+          "path": [
+            "sheet",
+            "Rent Roll",
+            "B2"
+          ]
+        },
+        "quote": "1450",
+        "derivation": {
+          "op": "core.money",
+          "args": [
+            {
+              "quote": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "term_months",
+      "type": "value",
+      "kind": "core.integer",
+      "at": {
+        "path": [
+          "body",
+          "p",
+          3
+        ],
+        "start": 6,
+        "end": 8
+      },
+      "value": 24,
+      "evidence": {
+        "source": "@file:rent_roll",
+        "locator": {
+          "path": [
+            "sheet",
+            "Rent Roll",
+            "E1"
+          ]
+        },
+        "quote": "24"
+      }
+    },
+    {
+      "id": "start_date",
+      "type": "value",
+      "kind": "core.text",
+      "at": {
+        "path": [
+          "body",
+          "p",
+          3
+        ],
+        "start": 22,
+        "end": 37
+      },
+      "value": "January 1, 2027",
+      "evidence": {
+        "source": "@file:term_sheet",
+        "locator": {
+          "path": [
+            "body",
+            "p",
+            3
+          ],
+          "start": 14,
+          "end": 22
+        },
+        "quote": "1/1/2027",
+        "derivation": {
+          "op": "core.date_format",
+          "args": [
+            {
+              "op": "core.parse_date",
+              "args": [
+                {
+                  "quote": true
+                }
+              ],
+              "opts": {
+                "pattern": "us"
+              }
+            }
+          ],
+          "opts": {
+            "pattern": "long"
+          }
+        }
+      }
+    },
+    {
+      "id": "end_date",
+      "type": "derived",
+      "kind": "core.text",
+      "at": {
+        "path": [
+          "body",
+          "p",
+          3
+        ],
+        "start": 41,
+        "end": 56
+      },
+      "value": "January 1, 2029",
+      "evidence": {
+        "derivation": {
+          "op": "core.date_format",
+          "args": [
+            {
+              "op": "core.add_months",
+              "args": [
+                {
+                  "op": "core.parse_date",
+                  "args": [
+                    {
+                      "claim": "start_date"
+                    }
+                  ],
+                  "opts": {
+                    "pattern": "long"
+                  }
+                },
+                {
+                  "claim": "term_months"
+                }
+              ]
+            }
+          ],
+          "opts": {
+            "pattern": "long"
+          }
+        }
+      }
+    },
+    {
+      "id": "has_riders",
+      "type": "assumed",
+      "kind": "core.flag",
+      "at": {
+        "path": [
+          "body",
+          "p",
+          4
+        ],
+        "start": 17,
+        "end": 21
+      },
+      "value": true,
+      "evidence": {
+        "assumption": "@record:riders"
+      }
+    },
+    {
+      "id": "unit[0].name",
+      "type": "value",
+      "kind": "core.text",
+      "at": {
+        "path": [
+          "body",
+          "table",
+          0,
+          "row",
+          1,
+          "cell",
+          0,
+          "p",
+          0
+        ],
+        "start": 0,
+        "end": 2
+      },
+      "value": "1A",
+      "evidence": {
+        "source": "@file:rent_roll",
+        "locator": {
+          "path": [
+            "sheet",
+            "Rent Roll",
+            "A2"
+          ]
+        },
+        "quote": "1A"
+      }
+    },
+    {
+      "id": "unit[0].rent",
+      "type": "value",
+      "kind": "core.money.usd",
+      "at": {
+        "path": [
+          "body",
+          "table",
+          0,
+          "row",
+          1,
+          "cell",
+          1,
+          "p",
+          0
+        ],
+        "start": 0,
+        "end": 9
+      },
+      "value": "$1,450.00",
+      "evidence": {
+        "source": "@file:rent_roll",
+        "locator": {
+          "path": [
+            "sheet",
+            "Rent Roll",
+            "B2"
+          ]
+        },
+        "quote": "1450",
+        "derivation": {
+          "op": "core.money",
+          "args": [
+            {
+              "quote": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "unit[1].name",
+      "type": "value",
+      "kind": "core.text",
+      "at": {
+        "path": [
+          "body",
+          "table",
+          0,
+          "row",
+          2,
+          "cell",
+          0,
+          "p",
+          0
+        ],
+        "start": 0,
+        "end": 2
+      },
+      "value": "2B",
+      "evidence": {
+        "source": "@file:rent_roll",
+        "locator": {
+          "path": [
+            "sheet",
+            "Rent Roll",
+            "A3"
+          ]
+        },
+        "quote": "2B"
+      }
+    },
+    {
+      "id": "unit[1].rent",
+      "type": "value",
+      "kind": "core.money.usd",
+      "at": {
+        "path": [
+          "body",
+          "table",
+          0,
+          "row",
+          2,
+          "cell",
+          1,
+          "p",
+          0
+        ],
+        "start": 0,
+        "end": 9
+      },
+      "value": "$1,500.00",
+      "evidence": {
+        "source": "@file:rent_roll",
+        "locator": {
+          "path": [
+            "sheet",
+            "Rent Roll",
+            "B3"
+          ]
+        },
+        "quote": "1500",
+        "derivation": {
+          "op": "core.money",
+          "args": [
+            {
+              "quote": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "notice_block",
+      "type": "copied",
+      "kind": "core.text",
+      "at": {
+        "path": [
+          "body",
+          "p",
+          5
+        ]
+      },
+      "evidence": {
+        "source": "@file:prior_lease",
+        "locator": {
+          "path": [
+            "body",
+            "p",
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "site_plan",
+      "type": "embedded",
+      "kind": "core.object",
+      "at": {
+        "path": [
+          "body",
+          "p",
+          6
+        ]
+      },
+      "evidence": {
+        "source": "@file:prior_lease",
+        "object": {
+          "path": [
+            "body",
+            "p",
+            2
+          ]
+        }
+      }
+    },
+    {
+      "id": "governing_law",
+      "type": "value",
+      "kind": "core.text",
+      "at": {
+        "path": [
+          "body",
+          "p",
+          8
+        ],
+        "start": 15,
+        "end": 23
+      },
+      "value": "New York",
+      "evidence": {
+        "source": "@file:term_sheet",
+        "locator": {
+          "path": [
+            "body",
+            "p",
+            4
+          ],
+          "start": 15,
+          "end": 23
+        },
+        "quote": "New York"
+      }
+    },
+    {
+      "id": "total_rent",
+      "type": "value",
+      "kind": "core.money.usd",
+      "at": {
+        "path": [
+          "body",
+          "p",
+          7
+        ],
+        "start": 20,
+        "end": 29
+      },
+      "value": "$2,950.00",
+      "evidence": {
+        "source": "@file:rent_roll",
+        "locator": {
+          "path": [
+            "sheet",
+            "Rent Roll",
+            "B4"
+          ]
+        },
+        "quote": "2950",
+        "derivation": {
+          "op": "core.money",
+          "args": [
+            {
+              "quote": true
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

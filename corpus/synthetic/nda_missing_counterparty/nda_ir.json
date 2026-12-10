@@ -1,0 +1,156 @@
+{
+  "ir": "1",
+  "document_type": "example.nda@0.1.0",
+  "producer": {
+    "name": "mathlex-corpus",
+    "version": "0.0.1"
+  },
+  "claims": [
+    {
+      "id": "title",
+      "type": "decided",
+      "kind": "core.text",
+      "at": {
+        "path": [
+          "body",
+          "p",
+          0
+        ]
+      },
+      "value": "Mutual Nondisclosure Agreement",
+      "evidence": {
+        "signoff": "@record:nda_title"
+      }
+    },
+    {
+      "id": "party_a",
+      "type": "value",
+      "kind": "core.party.name",
+      "at": {
+        "path": [
+          "body",
+          "p",
+          1
+        ],
+        "start": 26,
+        "end": 48
+      },
+      "value": "Northwind Holdings LLC",
+      "evidence": {
+        "source": "@file:nda_term_sheet",
+        "locator": {
+          "path": [
+            "body",
+            "p",
+            1
+          ],
+          "start": 9,
+          "end": 31
+        },
+        "quote": "Northwind Holdings LLC"
+      }
+    },
+    {
+      "id": "term_years",
+      "type": "value",
+      "kind": "core.integer",
+      "at": {
+        "path": [
+          "body",
+          "p",
+          2
+        ],
+        "start": 28,
+        "end": 29
+      },
+      "value": 3,
+      "evidence": {
+        "source": "@file:nda_term_sheet",
+        "locator": {
+          "path": [
+            "body",
+            "p",
+            3
+          ],
+          "start": 6,
+          "end": 7
+        },
+        "quote": "3"
+      }
+    },
+    {
+      "id": "governing_law",
+      "type": "value",
+      "kind": "core.text",
+      "at": {
+        "path": [
+          "body",
+          "p",
+          3
+        ],
+        "start": 15,
+        "end": 23
+      },
+      "value": "New York",
+      "evidence": {
+        "source": "@file:nda_term_sheet",
+        "locator": {
+          "path": [
+            "body",
+            "p",
+            4
+          ],
+          "start": 15,
+          "end": 23
+        },
+        "quote": "New York"
+      }
+    },
+    {
+      "id": "non_solicit_scope",
+      "type": "attested",
+      "kind": "core.text",
+      "at": {
+        "path": [
+          "body",
+          "p",
+          4
+        ],
+        "start": 23,
+        "end": 40
+      },
+      "value": "the other's staff",
+      "evidence": {
+        "attestation": "@record:nda_non_solicit"
+      }
+    },
+    {
+      "id": "party_a_signature",
+      "type": "value",
+      "kind": "core.party.name",
+      "at": {
+        "path": [
+          "body",
+          "p",
+          5
+        ],
+        "start": 11,
+        "end": 33
+      },
+      "value": "Northwind Holdings LLC",
+      "evidence": {
+        "source": "@file:nda_term_sheet",
+        "locator": {
+          "path": [
+            "body",
+            "p",
+            1
+          ],
+          "start": 9,
+          "end": 31
+        },
+        "quote": "Northwind Holdings LLC"
+      }
+    }
+  ]
+}

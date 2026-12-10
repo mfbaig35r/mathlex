@@ -26,6 +26,9 @@
     },
     "non_solicit_scope": {
       "kind": "core.text"
+    },
+    "term_months": {
+      "kind": "core.integer"
     }
   },
   "rules": [

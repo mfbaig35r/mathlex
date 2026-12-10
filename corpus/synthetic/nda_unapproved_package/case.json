@@ -1,0 +1,26 @@
+{
+  "as_of": "2026-12-09",
+  "purpose": "draft",
+  "set_type": null,
+  "documents": [
+    {
+      "id": "nda",
+      "file": "nda.txt",
+      "media_type": "text/plain",
+      "type": "example.nda@0.1.0",
+      "ir": "nda_ir.json"
+    }
+  ],
+  "sources": [
+    {
+      "name": "nda_term_sheet",
+      "file": "nda_term_sheet.txt",
+      "class": "term_sheet",
+      "media_type": "text/plain"
+    }
+  ],
+  "records": "records.json",
+  "unapproved": [
+    "example"
+  ]
+}

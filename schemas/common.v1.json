@@ -29,14 +29,14 @@
       "pattern": "^[a-z][a-z0-9_-]*$"
     },
     "claim_id": {
-      "description": "A claim's id within its document (riders.tax_credit).",
+      "description": "A claim's id within its document (riders.tax_credit). A repeating claim carries an index segment: unit[0].rent is the first instance of the type's unit[].rent.",
       "type": "string",
-      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+      "pattern": "^[a-z][a-z0-9_]*(\\[(0|[1-9][0-9]*)\\])?(\\.[a-z][a-z0-9_]*(\\[(0|[1-9][0-9]*)\\])?)*$"
     },
     "claim_ref": {
       "description": "A reference to a claim: <claim id> in this document, <document id>:<claim id> in another, or *:<claim id> in every document of the set.",
       "type": "string",
-      "pattern": "^(\\*:|[a-z][a-z0-9_-]*:)?[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+      "pattern": "^(\\*:|[a-z][a-z0-9_-]*:)?[a-z][a-z0-9_]*(\\[(0|[1-9][0-9]*)\\])?(\\.[a-z][a-z0-9_]*(\\[(0|[1-9][0-9]*)\\])?)*$"
     },
     "decimal": {
       "description": "An exact decimal number carried as a string.",

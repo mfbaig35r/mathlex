@@ -19,7 +19,7 @@
       },
       "value": "Mutual Nondisclosure Agreement",
       "evidence": {
-        "signoff": "@record:title"
+        "signoff": "@record:first_nda_title"
       }
     },
     {
@@ -37,7 +37,7 @@
       },
       "value": "Northwind Holdings LLC",
       "evidence": {
-        "source": "@file:term_sheet",
+        "source": "@file:first_nda_term_sheet",
         "locator": {
           "path": [
             "body",
@@ -65,7 +65,7 @@
       },
       "value": "Contoso Ltd.",
       "evidence": {
-        "source": "@file:term_sheet",
+        "source": "@file:first_nda_term_sheet",
         "locator": {
           "path": [
             "body",
@@ -93,7 +93,7 @@
       },
       "value": 3,
       "evidence": {
-        "source": "@file:term_sheet",
+        "source": "@file:first_nda_term_sheet",
         "locator": {
           "path": [
             "body",
@@ -121,7 +121,7 @@
       },
       "value": "New York",
       "evidence": {
-        "source": "@file:term_sheet",
+        "source": "@file:first_nda_term_sheet",
         "locator": {
           "path": [
             "body",
@@ -149,7 +149,7 @@
       },
       "value": "the other's staff",
       "evidence": {
-        "attestation": "@record:non_solicit"
+        "attestation": "@record:first_nda_non_solicit"
       }
     },
     {
@@ -167,7 +167,7 @@
       },
       "value": "Northwind Holdings LLC",
       "evidence": {
-        "source": "@file:term_sheet",
+        "source": "@file:first_nda_term_sheet",
         "locator": {
           "path": [
             "body",

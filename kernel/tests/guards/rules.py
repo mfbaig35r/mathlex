@@ -442,7 +442,11 @@ def listed_in_provenance(text: str) -> set[str]:
 
 
 def provenance(repo: Path) -> list[Violation]:
-    """Every tracked file under corpus/ is listed in corpus/PROVENANCE.md."""
+    """Every tracked file under corpus/ is listed in corpus/PROVENANCE.md.
+
+    A row whose path ends in ``/`` lists a whole folder: every file beneath it
+    shares that kind and source (a generated case, for instance).
+    """
     manifest = repo / PROVENANCE_FILE
     corpus = [
         f
@@ -454,6 +458,7 @@ def provenance(repo: Path) -> list[Violation]:
     if not manifest.exists():
         return [Violation(PROVENANCE_FILE, 0, "missing, but corpus/ has files")]
     listed = listed_in_provenance(manifest.read_text("utf-8"))
+    folders = tuple(entry for entry in listed if entry.endswith("/"))
     return [
         Violation(
             _relative(f, repo),
@@ -462,4 +467,5 @@ def provenance(repo: Path) -> list[Violation]:
         )
         for f in corpus
         if _relative(f, repo) not in listed
+        and not _relative(f, repo).startswith(folders)
     ]

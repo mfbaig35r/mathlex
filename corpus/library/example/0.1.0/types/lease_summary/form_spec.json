@@ -1,0 +1,32 @@
+{
+  "holes": {
+    "tag:property_name": "property_name",
+    "tag:tenant": "tenant",
+    "tag:rent": "rent",
+    "tag:term": "term_months",
+    "tag:start": "start_date",
+    "tag:end": "end_date",
+    "tag:has_riders": "has_riders",
+    "tag:unit": "unit[0].name",
+    "tag:unit_rent": "unit[0].rent",
+    "tag:notice_block": "notice_block",
+    "tag:site_plan": "site_plan",
+    "tag:total": "total_rent",
+    "tag:law": "governing_law"
+  },
+  "normalize": [
+    "quotes",
+    "whitespace"
+  ],
+  "draft_marking": [
+    {
+      "text": "DRAFT"
+    }
+  ],
+  "optional_sections": {
+    "tag:riders": "has_riders"
+  },
+  "repeated_rows": [
+    "tag:unit_row"
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "first_nda_title": {
+    "signoff": "1",
+    "by": "reviewer@example.com",
+    "role": "approver",
+    "at": "2026-12-09T15:00:00Z",
+    "covers": {
+      "kind": "claim",
+      "document": "nda",
+      "claim": "title",
+      "value": "Mutual Nondisclosure Agreement"
+    },
+    "bound": {
+      "type": "example.nda@0.1.0"
+    },
+    "note": "Agreed title for the mutual form."
+  },
+  "first_nda_non_solicit": {
+    "attestation": "1",
+    "model": {
+      "name": "example-model",
+      "version": "2026-06"
+    },
+    "template": {
+      "id": "example.non_solicit_scope",
+      "version": "1.0.0"
+    },
+    "at": "2026-12-09T15:00:00Z",
+    "covers": {
+      "document": "nda",
+      "claim": "non_solicit_scope"
+    },
+    "source": "@file:nda",
+    "locator": {
+      "path": [
+        "body",
+        "p",
+        4
+      ],
+      "start": 0,
+      "end": 57
+    },
+    "question": "Whose staff may neither party hire?",
+    "answer": "the other's staff",
+    "quote": "may hire the other's staff"
+  },
+  "first_nda_currency": {
+    "assumption": "1",
+    "name": "core.source_currency",
+    "by": "associate@example.com",
+    "role": "associate",
+    "at": "2026-12-09T15:00:00Z",
+    "statement": "The sources named are the current versions.",
+    "covers": {
+      "documents": [
+        "nda"
+      ],
+      "sources": [
+        "@file:first_nda_term_sheet"
+      ]
+    }
+  },
+  "second_nda_title": {
+    "signoff": "1",
+    "by": "reviewer@example.com",
+    "role": "approver",
+    "at": "2026-12-09T15:00:00Z",
+    "covers": {
+      "kind": "claim",
+      "document": "other",
+      "claim": "title",
+      "value": "Mutual Nondisclosure Agreement"
+    },
+    "bound": {
+      "type": "example.nda@0.1.0"
+    },
+    "note": "Agreed title for the mutual form."
+  },
+  "second_nda_non_solicit": {
+    "attestation": "1",
+    "model": {
+      "name": "example-model",
+      "version": "2026-06"
+    },
+    "template": {
+      "id": "example.non_solicit_scope",
+      "version": "1.0.0"
+    },
+    "at": "2026-12-09T15:00:00Z",
+    "covers": {
+      "document": "other",
+      "claim": "non_solicit_scope"
+    },
+    "source": "@file:other",
+    "locator": {
+      "path": [
+        "body",
+        "p",
+        4
+      ],
+      "start": 0,
+      "end": 57
+    },
+    "question": "Whose staff may neither party hire?",
+    "answer": "the other's staff",
+    "quote": "may hire the other's staff"
+  },
+  "second_nda_currency": {
+    "assumption": "1",
+    "name": "core.source_currency",
+    "by": "associate@example.com",
+    "role": "associate",
+    "at": "2026-12-09T15:00:00Z",
+    "statement": "The sources named are the current versions.",
+    "covers": {
+      "documents": [
+        "other"
+      ],
+      "sources": [
+        "@file:second_nda_term_sheet"
+      ]
+    }
+  }
+}

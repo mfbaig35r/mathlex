@@ -12,6 +12,19 @@
     {
       "name": "example.nda",
       "definition": "types/nda/definition.json"
+    },
+    {
+      "name": "example.lease_summary",
+      "definition": "types/lease_summary/definition.json",
+      "form": "types/lease_summary/form.docx",
+      "form_media_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "form_spec": "types/lease_summary/form_spec.json"
+    }
+  ],
+  "sets": [
+    {
+      "name": "example.closing_set",
+      "definition": "sets/closing_set/definition.json"
     }
   ]
 }
