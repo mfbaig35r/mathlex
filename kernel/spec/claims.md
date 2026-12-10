@@ -1,0 +1,103 @@
+# Claim checks
+
+Status: specified 2026-12-09 (M1 PR 1.8). Implements architecture §4 steps 3
+and 4, ADR 0003 and ADR 0006. Reference implementation:
+`mathlex_kernel.core.claims`. Vectors: `vectors/claims/cases.json`.
+
+For every claim in a document's IR the kernel does two things: it checks that
+the document **shows** the claim's value where the claim says it is (K-9),
+and it checks the claim's **evidence** by type (K-3). The result for each
+claim is an outcome: what was shown, the failures found, the claims it
+depends on, the normalizations used, and any cap on its check level. Check
+levels themselves are assigned later (the verdict), from these outcomes.
+
+## 1. Location and what the document shows
+
+A claim's `at` is an anchor name or a path, with an optional span.
+
+- An **anchor** resolves through the document's anchors to a path, and to a
+  span when the anchor has one.
+- A **path** resolves as `model.md` §3 says: to a node, or to a sheet cell.
+- A **span** must lie within a paragraph's canonical text (`0 ≤ start ≤ end
+  ≤ length`); the shown text is that slice.
+- Without a span, the shown text of a node is: a paragraph's text; a sheet
+  cell's value rendered (text as itself, a flag as `true`/`false`, an empty
+  cell as empty); a table's rows joined with `\n`, each row its cells joined
+  with `\t`; a section, cell or part's blocks joined with `\n`.
+
+A location that resolves to nothing is `core.claim.location`
+(`spec_or_mapping`). Otherwise the shown text must equal the claim's value
+**as its kind renders it**: the renderer is supplied by the library; the
+default renders text as itself, a flag as `true`/`false`, an integer as its
+digits. A mismatch is `core.claim.shown` (`spec_or_mapping`) with the
+expected and found texts. Claims with no value (`copied`, `embedded`) are only
+located.
+
+## 2. Normalizations
+
+The closed list of ADR 0006, applied in this fixed order to **both** texts
+being compared, and only when the claim lists them:
+
+| Id | Effect |
+|---|---|
+| `line_breaks` | `\n` becomes a space |
+| `dashes` | U+2011 and U+2013 become `-`; U+00AD is removed |
+| `quotes` | U+2018, U+2019, U+201A, U+201B become `'`; U+201C, U+201D, U+201E, U+201F become `"` |
+| `whitespace` | runs of space, tab and U+00A0 become one space; leading and trailing spaces are removed |
+| `case_fold` | upper-case letters in the closed case range (`prelude.md` §6) become lower-case; nothing else changes |
+
+## 3. Evidence by type
+
+**`value`.** The source must be a readable document in the bundle, else
+`core.claim.source` (`value_vs_source`). The locator (a span or a block, or a
+sheet cell) is resolved in the source as in §1; a locator that resolves to
+nothing is also `core.claim.source`. If the locator is a sheet cell with a
+formula, the outcome is **capped at Assumed** (K-13) and checking continues.
+The text found must equal the claim's `quote` under the claim's
+normalizations, else `core.claim.quote` with the quote expected and the text
+found. Then:
+
+- with no derivation, the quote must equal the value's default rendering
+  under the same normalizations, else `core.claim.value`;
+- with a derivation, it runs with the quote in scope (§4); the result,
+  rendered, must equal the value's default rendering, else `core.claim.value`.
+  A derivation that does not check or evaluate is `core.claim.derivation`
+  (`spec_or_mapping`) with the derivation error's message.
+
+**`derived`.** The derivation runs with no quote; the rendered result must
+equal the value's default rendering, else `core.claim.value`; a derivation
+error is `core.claim.derivation`.
+
+**`decided`, `assumed`, `attested`.** Only located and compared (§1). Their
+records are checked at the records stage.
+
+**`copied`.** The node at `at` and the node at the source `locator` must have
+the same **structure**: paragraph texts and object hashes, table shape, and
+nesting, ignoring run properties. Else `core.claim.copied`.
+
+**`embedded`.** The paragraph at `at` and the source paragraph at `object`
+must each hold exactly one embedded object, and the two hashes must be equal.
+Else `core.claim.embedded`, with the hashes expected and found.
+
+## 4. Scope and dependencies
+
+A derivation sees every claim value in the bundle as a typed value (text as
+text, a flag as a bool, an integer as a number): its own document's claims by
+id, every document's claims as `doc:id`, and `*:id` as the list of that id's
+values across the set, in document order. Values are the IR's declared
+values; each is checked on its own, so no evaluation order is needed.
+
+A claim's **dependencies** are the claim references in its derivation,
+sorted. A derived claim whose derivation reaches itself through other
+derivations in the same document is `core.claim.cycle` (`spec_or_mapping`):
+such values justify each other and nothing else.
+
+## 5. Vectors
+
+`vectors/claims/cases.json` holds cases built on plain-text documents read
+by the text reader, so a kernel needs only `readers/text.md` to run them.
+Each case has `document` (text), `sources` (name to text), `claims` (IR
+claims, with `evidence.source` naming a source), optional `others` (other
+documents' claims for `doc:id` and `*:id`), and `expected`: per claim, the
+sorted failure codes, `depends_on`, `normalizations` and `cap`. A kernel
+passes when every outcome matches.

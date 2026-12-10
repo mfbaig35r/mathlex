@@ -1,0 +1,1241 @@
+{
+  "spec": "claims.md",
+  "cases": [
+    {
+      "name": "value claim matched exactly",
+      "document": "# Agreement\n\nBetween Northwind Holdings LLC and Contoso Ltd.",
+      "sources": {
+        "term_sheet": "Party A: Northwind Holdings LLC\nParty B: Contoso Ltd"
+      },
+      "claims": [
+        {
+          "id": "party_a",
+          "type": "value",
+          "kind": "core.party.name",
+          "at": {
+            "path": [
+              "body",
+              "p",
+              1
+            ],
+            "start": 8,
+            "end": 30
+          },
+          "value": "Northwind Holdings LLC",
+          "evidence": {
+            "source": "term_sheet",
+            "locator": {
+              "path": [
+                "body",
+                "p",
+                0
+              ],
+              "start": 9,
+              "end": 31
+            },
+            "quote": "Northwind Holdings LLC"
+          }
+        }
+      ],
+      "expected": {
+        "party_a": {
+          "failures": [],
+          "depends_on": [],
+          "normalizations": [],
+          "cap": null
+        }
+      }
+    },
+    {
+      "name": "value claim located by heading anchor",
+      "document": "# Agreement\n\ntext",
+      "sources": {
+        "s": "Agreement"
+      },
+      "claims": [
+        {
+          "id": "title",
+          "type": "value",
+          "kind": "core.text",
+          "at": {
+            "anchor": "h:Agreement"
+          },
+          "value": "Agreement",
+          "evidence": {
+            "source": "s",
+            "locator": {
+              "path": [
+                "body",
+                "p",
+                0
+              ]
+            },
+            "quote": "Agreement"
+          }
+        }
+      ],
+      "expected": {
+        "title": {
+          "failures": [],
+          "depends_on": [],
+          "normalizations": [],
+          "cap": null
+        }
+      }
+    },
+    {
+      "name": "document shows something else",
+      "document": "Amount: $4,250,000.00",
+      "sources": {
+        "s": "4250000"
+      },
+      "claims": [
+        {
+          "id": "amount",
+          "type": "value",
+          "kind": "core.money.usd",
+          "at": {
+            "path": [
+              "body",
+              "p",
+              0
+            ],
+            "start": 8,
+            "end": 21
+          },
+          "value": "$4,250,000.01",
+          "evidence": {
+            "source": "s",
+            "locator": {
+              "path": [
+                "body",
+                "p",
+                0
+              ]
+            },
+            "quote": "4250000",
+            "derivation": {
+              "op": "core.money",
+              "args": [
+                {
+                  "quote": true
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "expected": {
+        "amount": {
+          "failures": [
+            "core.claim.shown",
+            "core.claim.value"
+          ],
+          "depends_on": [],
+          "normalizations": [],
+          "cap": null
+        }
+      }
+    },
+    {
+      "name": "quote derived to the value",
+      "document": "Amount: $4,250,000.00",
+      "sources": {
+        "s": "4250000"
+      },
+      "claims": [
+        {
+          "id": "amount",
+          "type": "value",
+          "kind": "core.money.usd",
+          "at": {
+            "path": [
+              "body",
+              "p",
+              0
+            ],
+            "start": 8,
+            "end": 21
+          },
+          "value": "$4,250,000.00",
+          "evidence": {
+            "source": "s",
+            "locator": {
+              "path": [
+                "body",
+                "p",
+                0
+              ]
+            },
+            "quote": "4250000",
+            "derivation": {
+              "op": "core.money",
+              "args": [
+                {
+                  "quote": true
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "expected": {
+        "amount": {
+          "failures": [],
+          "depends_on": [],
+          "normalizations": [],
+          "cap": null
+        }
+      }
+    },
+    {
+      "name": "quote not at the locator",
+      "document": "Northwind",
+      "sources": {
+        "s": "Contoso"
+      },
+      "claims": [
+        {
+          "id": "p",
+          "type": "value",
+          "kind": "core.text",
+          "at": {
+            "path": [
+              "body",
+              "p",
+              0
+            ]
+          },
+          "value": "Northwind",
+          "evidence": {
+            "source": "s",
+            "locator": {
+              "path": [
+                "body",
+                "p",
+                0
+              ]
+            },
+            "quote": "Northwind"
+          }
+        }
+      ],
+      "expected": {
+        "p": {
+          "failures": [
+            "core.claim.quote"
+          ],
+          "depends_on": [],
+          "normalizations": [],
+          "cap": null
+        }
+      }
+    },
+    {
+      "name": "quote matched under whitespace and quotes normalizations",
+      "document": "Say \"hello\" now",
+      "sources": {
+        "s": "Say  \u201chello\u201d\tnow"
+      },
+      "claims": [
+        {
+          "id": "p",
+          "type": "value",
+          "kind": "core.text",
+          "at": {
+            "path": [
+              "body",
+              "p",
+              0
+            ]
+          },
+          "value": "Say \"hello\" now",
+          "evidence": {
+            "source": "s",
+            "locator": {
+              "path": [
+                "body",
+                "p",
+                0
+              ]
+            },
+            "quote": "Say \"hello\" now",
+            "normalize": [
+              "whitespace",
+              "quotes"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "p": {
+          "failures": [],
+          "depends_on": [],
+          "normalizations": [
+            "whitespace",
+            "quotes"
+          ],
+          "cap": null
+        }
+      }
+    },
+    {
+      "name": "normalizations are not applied unless declared",
+      "document": "Say \"hello\" now",
+      "sources": {
+        "s": "Say  \u201chello\u201d\tnow"
+      },
+      "claims": [
+        {
+          "id": "p",
+          "type": "value",
+          "kind": "core.text",
+          "at": {
+            "path": [
+              "body",
+              "p",
+              0
+            ]
+          },
+          "value": "Say \"hello\" now",
+          "evidence": {
+            "source": "s",
+            "locator": {
+              "path": [
+                "body",
+                "p",
+                0
+              ]
+            },
+            "quote": "Say \"hello\" now"
+          }
+        }
+      ],
+      "expected": {
+        "p": {
+          "failures": [
+            "core.claim.quote"
+          ],
+          "depends_on": [],
+          "normalizations": [],
+          "cap": null
+        }
+      }
+    },
+    {
+      "name": "case fold, dashes and line breaks",
+      "document": "NON-BREAKING hyphen",
+      "sources": {
+        "s": "Non\u2011breaking\nHYPHEN"
+      },
+      "claims": [
+        {
+          "id": "p",
+          "type": "value",
+          "kind": "core.text",
+          "at": {
+            "path": [
+              "body",
+              "p",
+              0
+            ]
+          },
+          "value": "NON-BREAKING hyphen",
+          "evidence": {
+            "source": "s",
+            "locator": {
+              "path": [
+                "body",
+                "p",
+                0
+              ]
+            },
+            "quote": "non-breaking hyphen",
+            "normalize": [
+              "case_fold",
+              "dashes",
+              "line_breaks"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "p": {
+          "failures": [],
+          "depends_on": [],
+          "normalizations": [
+            "case_fold",
+            "dashes",
+            "line_breaks"
+          ],
+          "cap": null
+        }
+      }
+    },
+    {
+      "name": "value is not the quote",
+      "document": "Contoso",
+      "sources": {
+        "s": "Northwind"
+      },
+      "claims": [
+        {
+          "id": "p",
+          "type": "value",
+          "kind": "core.text",
+          "at": {
+            "path": [
+              "body",
+              "p",
+              0
+            ]
+          },
+          "value": "Contoso",
+          "evidence": {
+            "source": "s",
+            "locator": {
+              "path": [
+                "body",
+                "p",
+                0
+              ]
+            },
+            "quote": "Northwind"
+          }
+        }
+      ],
+      "expected": {
+        "p": {
+          "failures": [
+            "core.claim.value"
+          ],
+          "depends_on": [],
+          "normalizations": [],
+          "cap": null
+        }
+      }
+    },
+    {
+      "name": "source not in the bundle and locator outside the source",
+      "document": "a\n\nb",
+      "sources": {
+        "s": "only one paragraph"
+      },
+      "claims": [
+        {
+          "id": "missing",
+          "type": "value",
+          "kind": "core.text",
+          "at": {
+            "path": [
+              "body",
+              "p",
+              0
+            ]
+          },
+          "value": "a",
+          "evidence": {
+            "source": "nowhere",
+            "locator": {
+              "path": [
+                "body",
+                "p",
+                0
+              ]
+            },
+            "quote": "a"
+          }
+        },
+        {
+          "id": "outside",
+          "type": "value",
+          "kind": "core.text",
+          "at": {
+            "path": [
+              "body",
+              "p",
+              1
+            ]
+          },
+          "value": "b",
+          "evidence": {
+            "source": "s",
+            "locator": {
+              "path": [
+                "body",
+                "p",
+                7
+              ]
+            },
+            "quote": "b"
+          }
+        },
+        {
+          "id": "bad_span",
+          "type": "value",
+          "kind": "core.text",
+          "at": {
+            "path": [
+              "body",
+              "p",
+              1
+            ]
+          },
+          "value": "b",
+          "evidence": {
+            "source": "s",
+            "locator": {
+              "path": [
+                "body",
+                "p",
+                0
+              ],
+              "start": 5,
+              "end": 99
+            },
+            "quote": "b"
+          }
+        }
+      ],
+      "expected": {
+        "missing": {
+          "failures": [
+            "core.claim.source"
+          ],
+          "depends_on": [],
+          "normalizations": [],
+          "cap": null
+        },
+        "outside": {
+          "failures": [
+            "core.claim.source"
+          ],
+          "depends_on": [],
+          "normalizations": [],
+          "cap": null
+        },
+        "bad_span": {
+          "failures": [
+            "core.claim.source"
+          ],
+          "depends_on": [],
+          "normalizations": [],
+          "cap": null
+        }
+      }
+    },
+    {
+      "name": "claim location not in the document",
+      "document": "one paragraph",
+      "sources": {
+        "s": "x"
+      },
+      "claims": [
+        {
+          "id": "a",
+          "type": "value",
+          "kind": "core.text",
+          "at": {
+            "path": [
+              "body",
+              "p",
+              3
+            ]
+          },
+          "value": "x",
+          "evidence": {
+            "source": "s",
+            "locator": {
+              "path": [
+                "body",
+                "p",
+                0
+              ]
+            },
+            "quote": "x"
+          }
+        },
+        {
+          "id": "b",
+          "type": "value",
+          "kind": "core.text",
+          "at": {
+            "anchor": "tag:nope"
+          },
+          "value": "x",
+          "evidence": {
+            "source": "s",
+            "locator": {
+              "path": [
+                "body",
+                "p",
+                0
+              ]
+            },
+            "quote": "x"
+          }
+        },
+        {
+          "id": "c",
+          "type": "value",
+          "kind": "core.text",
+          "at": {
+            "path": [
+              "body",
+              "p",
+              0
+            ],
+            "start": 3,
+            "end": 2
+          },
+          "value": "x",
+          "evidence": {
+            "source": "s",
+            "locator": {
+              "path": [
+                "body",
+                "p",
+                0
+              ]
+            },
+            "quote": "x"
+          }
+        }
+      ],
+      "expected": {
+        "a": {
+          "failures": [
+            "core.claim.location"
+          ],
+          "depends_on": [],
+          "normalizations": [],
+          "cap": null
+        },
+        "b": {
+          "failures": [
+            "core.claim.location"
+          ],
+          "depends_on": [],
+          "normalizations": [],
+          "cap": null
+        },
+        "c": {
+          "failures": [
+            "core.claim.location"
+          ],
+          "depends_on": [],
+          "normalizations": [],
+          "cap": null
+        }
+      }
+    },
+    {
+      "name": "derived claim over other claims",
+      "document": "Repairs: $50,000.00\n\nDeposit: $62,500.00",
+      "sources": {
+        "s": "50000.00"
+      },
+      "claims": [
+        {
+          "id": "repairs",
+          "type": "value",
+          "kind": "core.money.usd",
+          "at": {
+            "path": [
+              "body",
+              "p",
+              0
+            ],
+            "start": 9,
+            "end": 19
+          },
+          "value": "$50,000.00",
+          "evidence": {
+            "source": "s",
+            "locator": {
+              "path": [
+                "body",
+                "p",
+                0
+              ]
+            },
+            "quote": "50000.00",
+            "derivation": {
+              "op": "core.money",
+              "args": [
+                {
+                  "quote": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "deposit",
+          "type": "derived",
+          "kind": "core.money.usd",
+          "at": {
+            "path": [
+              "body",
+              "p",
+              1
+            ],
+            "start": 9,
+            "end": 19
+          },
+          "value": "$62,500.00",
+          "evidence": {
+            "derivation": {
+              "op": "core.money",
+              "args": [
+                {
+                  "op": "core.mul",
+                  "args": [
+                    {
+                      "op": "core.integer",
+                      "args": [
+                        {
+                          "claim": "repairs"
+                        }
+                      ]
+                    },
+                    {
+                      "number": "1.25"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "expected": {
+        "repairs": {
+          "failures": [],
+          "depends_on": [],
+          "normalizations": [],
+          "cap": null
+        },
+        "deposit": {
+          "failures": [],
+          "depends_on": [
+            "repairs"
+          ],
+          "normalizations": [],
+          "cap": null
+        }
+      }
+    },
+    {
+      "name": "derived claim wrong and derivation that does not run",
+      "document": "3\n\n7\n\nx",
+      "sources": {
+        "s": "3"
+      },
+      "claims": [
+        {
+          "id": "n",
+          "type": "value",
+          "kind": "core.integer",
+          "at": {
+            "path": [
+              "body",
+              "p",
+              0
+            ]
+          },
+          "value": 3,
+          "evidence": {
+            "source": "s",
+            "locator": {
+              "path": [
+                "body",
+                "p",
+                0
+              ]
+            },
+            "quote": "3"
+          }
+        },
+        {
+          "id": "double",
+          "type": "derived",
+          "kind": "core.integer",
+          "at": {
+            "path": [
+              "body",
+              "p",
+              1
+            ]
+          },
+          "value": 7,
+          "evidence": {
+            "derivation": {
+              "op": "core.mul",
+              "args": [
+                {
+                  "claim": "n"
+                },
+                {
+                  "number": "2"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "broken",
+          "type": "derived",
+          "kind": "core.text",
+          "at": {
+            "path": [
+              "body",
+              "p",
+              2
+            ]
+          },
+          "value": "x",
+          "evidence": {
+            "derivation": {
+              "op": "core.upper",
+              "args": [
+                {
+                  "claim": "n"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "expected": {
+        "n": {
+          "failures": [],
+          "depends_on": [],
+          "normalizations": [],
+          "cap": null
+        },
+        "double": {
+          "failures": [
+            "core.claim.value"
+          ],
+          "depends_on": [
+            "n"
+          ],
+          "normalizations": [],
+          "cap": null
+        },
+        "broken": {
+          "failures": [
+            "core.claim.derivation"
+          ],
+          "depends_on": [
+            "n"
+          ],
+          "normalizations": [],
+          "cap": null
+        }
+      }
+    },
+    {
+      "name": "derived claims that depend on each other",
+      "document": "1\n\n1",
+      "sources": {},
+      "claims": [
+        {
+          "id": "a",
+          "type": "derived",
+          "kind": "core.integer",
+          "at": {
+            "path": [
+              "body",
+              "p",
+              0
+            ]
+          },
+          "value": 1,
+          "evidence": {
+            "derivation": {
+              "claim": "b"
+            }
+          }
+        },
+        {
+          "id": "b",
+          "type": "derived",
+          "kind": "core.integer",
+          "at": {
+            "path": [
+              "body",
+              "p",
+              1
+            ]
+          },
+          "value": 1,
+          "evidence": {
+            "derivation": {
+              "claim": "a"
+            }
+          }
+        }
+      ],
+      "expected": {
+        "a": {
+          "failures": [
+            "core.claim.cycle"
+          ],
+          "depends_on": [
+            "b"
+          ],
+          "normalizations": [],
+          "cap": null
+        },
+        "b": {
+          "failures": [
+            "core.claim.cycle"
+          ],
+          "depends_on": [
+            "a"
+          ],
+          "normalizations": [],
+          "cap": null
+        }
+      }
+    },
+    {
+      "name": "cross-document and set references",
+      "document": "Northwind",
+      "sources": {},
+      "others": {
+        "note": [
+          {
+            "id": "party_a",
+            "value": "Northwind"
+          }
+        ],
+        "guaranty": [
+          {
+            "id": "party_a",
+            "value": "Northwind"
+          }
+        ]
+      },
+      "claims": [
+        {
+          "id": "party_a",
+          "type": "derived",
+          "kind": "core.text",
+          "at": {
+            "path": [
+              "body",
+              "p",
+              0
+            ]
+          },
+          "value": "Northwind",
+          "evidence": {
+            "derivation": {
+              "claim": "note:party_a"
+            }
+          }
+        },
+        {
+          "id": "same_everywhere",
+          "type": "derived",
+          "kind": "core.flag",
+          "at": {
+            "path": [
+              "body",
+              "p",
+              0
+            ],
+            "start": 0,
+            "end": 0
+          },
+          "value": true,
+          "evidence": {
+            "derivation": {
+              "op": "core.all_equal",
+              "args": [
+                {
+                  "claim": "*:party_a"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "expected": {
+        "party_a": {
+          "failures": [],
+          "depends_on": [
+            "note:party_a"
+          ],
+          "normalizations": [],
+          "cap": null
+        },
+        "same_everywhere": {
+          "failures": [
+            "core.claim.shown"
+          ],
+          "depends_on": [
+            "*:party_a"
+          ],
+          "normalizations": [],
+          "cap": null
+        }
+      }
+    },
+    {
+      "name": "decided and assumed claims are only located",
+      "document": "New York\n\ntrue",
+      "sources": {},
+      "claims": [
+        {
+          "id": "law",
+          "type": "decided",
+          "kind": "core.option",
+          "at": {
+            "path": [
+              "body",
+              "p",
+              0
+            ]
+          },
+          "value": "New York",
+          "evidence": {
+            "signoff": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        },
+        {
+          "id": "mutual",
+          "type": "assumed",
+          "kind": "core.flag",
+          "at": {
+            "path": [
+              "body",
+              "p",
+              1
+            ]
+          },
+          "value": true,
+          "evidence": {
+            "assumption": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        },
+        {
+          "id": "wrong",
+          "type": "attested",
+          "kind": "core.flag",
+          "at": {
+            "path": [
+              "body",
+              "p",
+              1
+            ]
+          },
+          "value": false,
+          "evidence": {
+            "attestation": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      ],
+      "expected": {
+        "law": {
+          "failures": [],
+          "depends_on": [],
+          "normalizations": [],
+          "cap": null
+        },
+        "mutual": {
+          "failures": [],
+          "depends_on": [],
+          "normalizations": [],
+          "cap": null
+        },
+        "wrong": {
+          "failures": [
+            "core.claim.shown"
+          ],
+          "depends_on": [],
+          "normalizations": [],
+          "cap": null
+        }
+      }
+    },
+    {
+      "name": "copied block matches and does not match",
+      "document": "Signature block\nName\nTitle\n\nOther\nText",
+      "sources": {
+        "s": "Signature block\nName\nTitle\n\nOther\nDifferent"
+      },
+      "claims": [
+        {
+          "id": "signature",
+          "type": "copied",
+          "kind": "core.block",
+          "at": {
+            "path": [
+              "body",
+              "p",
+              0
+            ]
+          },
+          "evidence": {
+            "source": "s",
+            "locator": {
+              "path": [
+                "body",
+                "p",
+                0
+              ]
+            }
+          }
+        },
+        {
+          "id": "other",
+          "type": "copied",
+          "kind": "core.block",
+          "at": {
+            "path": [
+              "body",
+              "p",
+              1
+            ]
+          },
+          "evidence": {
+            "source": "s",
+            "locator": {
+              "path": [
+                "body",
+                "p",
+                1
+              ]
+            }
+          }
+        },
+        {
+          "id": "whole_body",
+          "type": "copied",
+          "kind": "core.block",
+          "at": {
+            "path": [
+              "body"
+            ]
+          },
+          "evidence": {
+            "source": "s",
+            "locator": {
+              "path": [
+                "body"
+              ]
+            }
+          }
+        }
+      ],
+      "expected": {
+        "signature": {
+          "failures": [],
+          "depends_on": [],
+          "normalizations": [],
+          "cap": null
+        },
+        "other": {
+          "failures": [
+            "core.claim.copied"
+          ],
+          "depends_on": [],
+          "normalizations": [],
+          "cap": null
+        },
+        "whole_body": {
+          "failures": [
+            "core.claim.copied"
+          ],
+          "depends_on": [],
+          "normalizations": [],
+          "cap": null
+        }
+      }
+    },
+    {
+      "name": "embedded objects need one object on each side",
+      "document": "no picture here",
+      "sources": {
+        "s": "no picture here either"
+      },
+      "claims": [
+        {
+          "id": "logo",
+          "type": "embedded",
+          "kind": "core.picture",
+          "at": {
+            "path": [
+              "body",
+              "p",
+              0
+            ]
+          },
+          "evidence": {
+            "source": "s",
+            "object": {
+              "path": [
+                "body",
+                "p",
+                0
+              ]
+            }
+          }
+        }
+      ],
+      "expected": {
+        "logo": {
+          "failures": [
+            "core.claim.embedded"
+          ],
+          "depends_on": [],
+          "normalizations": [],
+          "cap": null
+        }
+      }
+    },
+    {
+      "name": "embedded claim whose source is not in the bundle",
+      "document": "picture",
+      "sources": {},
+      "claims": [
+        {
+          "id": "logo",
+          "type": "embedded",
+          "kind": "core.picture",
+          "at": {
+            "path": [
+              "body",
+              "p",
+              0
+            ]
+          },
+          "evidence": {
+            "source": "nowhere",
+            "object": {
+              "path": [
+                "body",
+                "p",
+                0
+              ]
+            }
+          }
+        }
+      ],
+      "expected": {
+        "logo": {
+          "failures": [
+            "core.claim.source"
+          ],
+          "depends_on": [],
+          "normalizations": [],
+          "cap": null
+        }
+      }
+    }
+  ]
+}
