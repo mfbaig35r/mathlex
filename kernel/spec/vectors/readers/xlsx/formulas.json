@@ -1,0 +1,61 @@
+{
+  "document": {
+    "reader": "xlsx",
+    "parts": [],
+    "anchors": [],
+    "sheets": [
+      {
+        "name": "Calc",
+        "epoch": "1900",
+        "cells": {
+          "A1": {
+            "value": "3"
+          },
+          "A2": {
+            "value": "4"
+          },
+          "A3": {
+            "value": "5"
+          },
+          "A4": {
+            "value": null,
+            "error": "#N/A"
+          },
+          "B1": {
+            "value": "36",
+            "formula": "A1*12"
+          },
+          "C1": {
+            "value": null,
+            "formula": "A1*2"
+          },
+          "D1": {
+            "value": "6",
+            "formula": "A1*2"
+          },
+          "D2": {
+            "value": "8",
+            "formula": "A1*2"
+          },
+          "D3": {
+            "value": "10",
+            "formula": "A1*2"
+          },
+          "E2": {
+            "value": null,
+            "formula": "A2/0",
+            "error": "#DIV/0!"
+          },
+          "E3": {
+            "value": null,
+            "formula": ""
+          },
+          "F3": {
+            "value": "1",
+            "formula": "SUM(A1:A3)"
+          }
+        }
+      }
+    ]
+  }
+}

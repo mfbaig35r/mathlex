@@ -1,0 +1,57 @@
+{
+  "document": {
+    "reader": "xlsx",
+    "parts": [],
+    "anchors": [],
+    "sheets": [
+      {
+        "name": "Terms",
+        "epoch": "1900",
+        "cells": {
+          "A1": {
+            "value": "Term"
+          },
+          "A2": {
+            "value": "Northwind Holdings LLC"
+          },
+          "B1": {
+            "value": "3"
+          },
+          "B2": {
+            "value": "1250000"
+          },
+          "C1": {
+            "value": true
+          },
+          "D1": {
+            "value": "inline text"
+          },
+          "E1": {
+            "value": "text result"
+          },
+          "F1": {
+            "value": null
+          },
+          "G1": {
+            "value": "0.00001"
+          },
+          "H1": {
+            "value": "0.045000000000000002"
+          },
+          "I1": {
+            "value": "-12.50"
+          },
+          "J1": {
+            "value": false
+          },
+          "K1": {
+            "value": "2026-12-09"
+          },
+          "L1": {
+            "value": "1"
+          }
+        }
+      }
+    ]
+  }
+}

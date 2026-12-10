@@ -12,17 +12,8 @@ document is reported, never misread.
 
 ## 1. The package
 
-- The input is a zip. Not a zip: `not_zip`. More than 4,096 entries, more
-  than 256 MiB uncompressed in total, or any part over 64 MiB: `too_large`.
-  A part that cannot be read (encrypted, unsupported compression):
-  `unsupported`.
-- The main document part is the `officeDocument` relationship in
-  `_rels/.rels`. Missing: `missing_part`.
-- Every XML part is refused if its bytes contain `<!DOCTYPE` or `<!ENTITY`:
-  `dtd`. Malformed XML: `xml`. Elements nested deeper than 256: `nesting`.
-- Relationships are read from `<folder>/_rels/<part>.rels`, targets resolved
-  against the part's folder. A reference to a missing relationship id, or to
-  an external target: `relationship`.
+`opc.md` applies: zip limits, DTD refusal, XML depth, relationships and the
+main part. The main part is the Word document.
 
 ## 2. Parts
 

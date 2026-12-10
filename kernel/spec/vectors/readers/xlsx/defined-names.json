@@ -1,0 +1,52 @@
+{
+  "document": {
+    "reader": "xlsx",
+    "parts": [],
+    "anchors": [
+      {
+        "name": "name:LoanAmount",
+        "path": [
+          "sheet",
+          "Terms",
+          "B4"
+        ]
+      },
+      {
+        "name": "name:FirstUnit",
+        "path": [
+          "sheet",
+          "Rent Roll",
+          "A1"
+        ]
+      },
+      {
+        "name": "name:Rent Roll!Local",
+        "path": [
+          "sheet",
+          "Terms",
+          "B4"
+        ]
+      }
+    ],
+    "sheets": [
+      {
+        "name": "Terms",
+        "epoch": "1900",
+        "cells": {
+          "B4": {
+            "value": "4250000"
+          }
+        }
+      },
+      {
+        "name": "Rent Roll",
+        "epoch": "1900",
+        "cells": {
+          "A1": {
+            "value": "x"
+          }
+        }
+      }
+    ]
+  }
+}

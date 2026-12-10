@@ -21,7 +21,13 @@ from mathlex_kernel.core.model import (
     Section,
     Table,
 )
-from mathlex_kernel.readers.docx.package import MC, A, M, Package, R, V, W, split
+from mathlex_kernel.core.opc import Package, R, split
+
+W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+MC = "{http://schemas.openxmlformats.org/markup-compatibility/2006}"
+A = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
+V = "{urn:schemas-microsoft-com:vml}"
+M = "{http://schemas.openxmlformats.org/officeDocument/2006/math}"
 
 NAME = "docx"
 

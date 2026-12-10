@@ -9,8 +9,8 @@ refused. Standard library only: ``zipfile`` and ``xml.etree``.
 from __future__ import annotations
 
 from mathlex_kernel.core.model import Document
+from mathlex_kernel.core.opc import Package
 from mathlex_kernel.readers.docx.content import NAME, Reader
-from mathlex_kernel.readers.docx.package import Package
 
 __all__ = ["NAME", "read"]
 

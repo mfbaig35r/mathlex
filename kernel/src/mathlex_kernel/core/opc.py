@@ -1,8 +1,9 @@
-"""Opening a .docx package safely: zip limits, XML without DTDs, relationships.
+"""Open Packaging Conventions: the zip-and-XML container of docx and xlsx (``kernel/spec/opc.md``).
 
-Everything here is about bytes and XML, nothing about documents. The content
-walker in ``content.py`` asks this module for parsed parts and relationship
-targets and never touches the zip itself.
+Everything here is about bytes, XML and relationships, nothing about
+documents. Readers ask this module for parsed parts and relationship targets
+and never touch the zip themselves. It is shared by every OPC reader so the
+limits and refusals are implemented, specified and audited once.
 """
 
 from __future__ import annotations
@@ -20,12 +21,7 @@ MAX_PART_BYTES = 64 * 1024 * 1024
 MAX_TOTAL_BYTES = 256 * 1024 * 1024
 MAX_DEPTH = 256
 
-W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 R = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
-MC = "{http://schemas.openxmlformats.org/markup-compatibility/2006}"
-A = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
-V = "{urn:schemas-microsoft-com:vml}"
-M = "{http://schemas.openxmlformats.org/officeDocument/2006/math}"
 PKG = "{http://schemas.openxmlformats.org/package/2006/relationships}"
 REL_TYPE = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/"
 
@@ -38,7 +34,7 @@ class Relationship:
 
 
 class Package:
-    """A .docx zip with the limits and refusals of ``readers/docx.md`` section 1."""
+    """An OPC zip with the limits and refusals of ``opc.md``."""
 
     def __init__(self, data: bytes) -> None:
         try:
@@ -120,8 +116,8 @@ class Package:
         """Targets of a part's relationships of one kind, in relationship-file order."""
         return [r.target for r in self.rels(part).values() if r.kind == kind]
 
-    def target(self, part: str, rid: str) -> str:
-        """The package path a relationship id points at; external targets are refused."""
+    def relationship(self, part: str, rid: str) -> Relationship:
+        """A relationship by id; missing or external ones are refused."""
         relationship = self.rels(part).get(rid)
         if relationship is None:
             raise ReaderError(
@@ -131,7 +127,11 @@ class Package:
             raise ReaderError(
                 "relationship", f"relationship {rid!r} points outside the package"
             )
-        return relationship.target
+        return relationship
+
+    def target(self, part: str, rid: str) -> str:
+        """The package path a relationship id points at."""
+        return self.relationship(part, rid).target
 
 
 def _resolve(source: str, target: str) -> str:

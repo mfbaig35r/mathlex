@@ -1,0 +1,24 @@
+{
+  "document": {
+    "reader": "xlsx",
+    "parts": [],
+    "anchors": [],
+    "sheets": [
+      {
+        "name": "S",
+        "epoch": "1900",
+        "cells": {
+          "A1": {
+            "value": "Rich text"
+          },
+          "B1": {
+            "value": "plain"
+          },
+          "C1": {
+            "value": ""
+          }
+        }
+      }
+    ]
+  }
+}

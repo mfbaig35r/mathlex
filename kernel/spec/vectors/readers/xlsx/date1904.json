@@ -1,0 +1,18 @@
+{
+  "document": {
+    "reader": "xlsx",
+    "parts": [],
+    "anchors": [],
+    "sheets": [
+      {
+        "name": "Dates",
+        "epoch": "1904",
+        "cells": {
+          "A1": {
+            "value": "45999"
+          }
+        }
+      }
+    ]
+  }
+}

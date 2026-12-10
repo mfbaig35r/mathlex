@@ -32,10 +32,12 @@ produce the same model for the same bytes, so this document fixes it exactly.
   paragraph by path, `start` and `end`. Anchor names are unique within a
   document. Each reader's specification says how its format's marks become
   anchors.
-- A **sheet** has a name and cells by A1 address. A cell holds a raw value:
-  text, a flag, a number as a decimal string, or null for an empty cell. A
-  formula cell also carries its formula text; its value is then the cached
-  value and the kernel treats it as such (K-13).
+- A **sheet** has a name, an **epoch** (`1900` or `1904`, the workbook's
+  date system, so date serials can be derived) and cells by A1 address. A
+  cell holds a raw value: text, a flag, a number as a decimal string, or null
+  for an empty cell. A formula cell also carries its formula text; its value
+  is then the cached value and the kernel treats it as such (K-13). An error
+  cell (`#DIV/0!`, `#N/A`) has a null value and the error text in `error`.
 
 ## 2. Canonical text
 
@@ -70,6 +72,10 @@ in the second cell of the third row of the first table. A path with no pairs
 names the part. A malformed path, or one that names nothing, resolves to an
 error, never to a neighbour.
 
+A **cell path** names a cell of a sheet: `["sheet", <sheet name>, <A1
+address>]`, exactly three elements. `sheet` is reserved and is never a part
+name.
+
 A **span** is a path to a paragraph plus `start` and `end`: code-point
 offsets into its canonical text, `start` inclusive, `end` exclusive.
 
@@ -99,11 +105,12 @@ The vectors, and anything that compares two kernels' readers, use this form:
     { "name": "tag:amount", "path": ["body", "p", 3], "start": 10, "end": 21 }
   ],
   "sheets": [
-    { "name": "Terms", "cells": {
+    { "name": "Terms", "epoch": "1900", "cells": {
       "A1": { "value": "Term" },
       "B1": { "value": "3" },
-      "C1": { "value": "36", "formula": "=B1*12" },
-      "D1": { "value": null }
+      "C1": { "value": "36", "formula": "B1*12" },
+      "D1": { "value": null },
+      "E1": { "value": null, "formula": "B1/0", "error": "#DIV/0!" }
     } }
   ]
 }
@@ -117,6 +124,6 @@ canonical JSON when hashed.
 
 `vectors/model/paths.json` holds one document in the JSON form and a list of
 path cases, each either `{"path": […], "kind": "p", "text": "…"}` (or `kind`
-`table`, `section`, `row`, `cell`, `part`) or `{"path": […], "error": true}`.
+`table`, `section`, `row`, `cell`, `part`, or `sheet_cell` with `value`) or `{"path": […], "error": true}`.
 A kernel passes when resolving each path against the document gives the
 named node or an error.

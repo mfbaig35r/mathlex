@@ -30,6 +30,7 @@ NODE_KIND: dict[type, str] = {
     model.Section: "section",
     model.Row: "row",
     model.Cell: "cell",
+    model.CellValue: "sheet_cell",
 }
 
 
@@ -45,6 +46,9 @@ def test_path_vector(case: dict[str, Any]) -> None:
     if "text" in case:
         assert isinstance(node, model.Paragraph)
         assert node.text == case["text"]
+    if "value" in case:
+        assert isinstance(node, model.CellValue)
+        assert node.value == case["value"]
 
 
 def test_json_form_round_trips_the_vector_document() -> None:
@@ -60,7 +64,11 @@ def test_lookups_by_name() -> None:
     assert DOCUMENT.anchor("tag:second") == model.Anchor(
         "tag:second", ("body", "p", 1), 11, 22
     )
-    assert DOCUMENT.sheet("Terms").cells["C1"] == model.CellValue("36", "=B1*12")
+    assert DOCUMENT.sheet("Terms").cells["C1"] == model.CellValue("36", "B1*12")
+    assert DOCUMENT.sheet("Terms").cells["F1"] == model.CellValue(
+        None, "B1/0", "#DIV/0!"
+    )
+    assert DOCUMENT.sheet("Terms").epoch == "1900"
     assert DOCUMENT.sheet("Terms").cells["D1"] == model.CellValue(None)
     for missing in (DOCUMENT.part, DOCUMENT.anchor, DOCUMENT.sheet):
         with pytest.raises(LookupError):

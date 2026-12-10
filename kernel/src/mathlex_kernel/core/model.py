@@ -112,12 +112,14 @@ class CellValue:
 
     value: str | bool | None
     formula: str | None = None
+    error: str | None = None
 
 
 @dataclass(frozen=True)
 class Sheet:
     name: str
     cells: dict[str, CellValue]
+    epoch: str = "1900"
 
 
 @dataclass(frozen=True)
@@ -151,10 +153,21 @@ Node = Part | Block | Row | Cell
 KIND: dict[type, str] = {Paragraph: "p", Table: "table", Section: "section"}
 
 
-def locate(document: Document, path: Path) -> Node:
+def locate(document: Document, path: Path) -> Node | CellValue:
     """The node a path names (model.md section 3), or ``LookupError``."""
     if not path or not isinstance(path[0], str) or len(path) % 2 == 0:
         raise LookupError(f"malformed path {list(path)!r}")
+    if path[0] == "sheet":
+        if (
+            len(path) != 3
+            or not isinstance(path[1], str)
+            or not isinstance(path[2], str)
+        ):
+            raise LookupError(f"malformed sheet path {list(path)!r}")
+        try:
+            return document.sheet(path[1]).cells[path[2]]
+        except KeyError as missing:
+            raise LookupError(f"{list(path)!r}: no such cell") from missing
     node: Node = document.part(path[0])
     for kind, index in zip(path[1::2], path[2::2], strict=True):
         if not isinstance(kind, str) or not isinstance(index, int):
@@ -191,6 +204,7 @@ def to_json(document: Document) -> Json:
         "sheets": [
             {
                 "name": sheet.name,
+                "epoch": sheet.epoch,
                 "cells": {
                     address: _cell_json(cell)
                     for address, cell in sorted(sheet.cells.items())
@@ -259,6 +273,8 @@ def _cell_json(cell: CellValue) -> dict[str, Json]:
     out: dict[str, Json] = {"value": cell.value}
     if cell.formula is not None:
         out["formula"] = cell.formula
+    if cell.error is not None:
+        out["error"] = cell.error
     return out
 
 
@@ -379,5 +395,13 @@ def _sheet(value: Json) -> Sheet:
         raw = cell.get("value")
         if raw is not None and not isinstance(raw, str | bool):
             raise ValueError("model: a cell value is text, a flag or null")
-        cells[address] = CellValue(raw, _opt_str(cell.get("formula"), "formula"))
-    return Sheet(_str(sheet.get("name"), "sheet name"), cells)
+        cells[address] = CellValue(
+            raw,
+            _opt_str(cell.get("formula"), "formula"),
+            _opt_str(cell.get("error"), "error"),
+        )
+    return Sheet(
+        _str(sheet.get("name"), "sheet name"),
+        cells,
+        _str(sheet.get("epoch", "1900"), "epoch"),
+    )

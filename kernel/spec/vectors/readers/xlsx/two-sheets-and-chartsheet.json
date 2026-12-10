@@ -1,0 +1,30 @@
+{
+  "document": {
+    "reader": "xlsx",
+    "parts": [],
+    "anchors": [],
+    "sheets": [
+      {
+        "name": "Terms",
+        "epoch": "1900",
+        "cells": {
+          "A1": {
+            "value": "1"
+          }
+        }
+      },
+      {
+        "name": "Rent Roll",
+        "epoch": "1900",
+        "cells": {
+          "A1": {
+            "value": "Unit"
+          },
+          "B1": {
+            "value": "1450"
+          }
+        }
+      }
+    ]
+  }
+}
