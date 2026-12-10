@@ -114,7 +114,9 @@ def check_form(
     """Every deviation of the document from the form. Empty means the form text matches."""
     failures: list[Failure] = []
     form_masks = _form_masks(form, spec, values, failures)
-    document_masks = _document_masks(document, form, spec, locations, failures)
+    document_masks = _document_masks(
+        document, form, spec, locations, form_masks, failures
+    )
     form_units = {part.name: _linearize(part, form_masks) for part in form.parts}
     document_units = {
         part.name: _linearize(part, document_masks) for part in document.parts
@@ -209,10 +211,14 @@ def _document_masks(
     form: model.Document,
     spec: FormSpec,
     locations: Mapping[str, Obj],
+    form_masks: Mapping[model.Path, Mask],
     failures: list[Failure],
 ) -> dict[model.Path, Mask]:
     masks: dict[model.Path, Mask] = {}
+    skipped = [path for path, mask in form_masks.items() if mask[0] == "skip"]
     for anchor_name, claim_id in spec.holes.items():
+        if _under(form, anchor_name, skipped):
+            continue  # A hole inside a skipped section or row is expected on neither side.
         if claim_id not in locations:
             failures.append(
                 _fail(
@@ -237,6 +243,16 @@ def _document_masks(
     for anchor_name in spec.repeated_rows:
         _mark_repeat_instances(document, form, anchor_name, masks)
     return masks
+
+
+def _under(form: model.Document, anchor_name: str, skipped: list[model.Path]) -> bool:
+    try:
+        path = form.anchor(anchor_name).path
+    except LookupError:
+        return False
+    return any(
+        path[: len(prefix)] == prefix and len(path) > len(prefix) for prefix in skipped
+    )
 
 
 def _path_of(document: model.Document, at: Obj) -> model.Path:
@@ -307,6 +323,8 @@ def _blocks(
             for row_index, row in enumerate(block.rows):
                 row_path = (*path, "row", row_index)
                 row_mask = masks.get(row_path, ("none", []))[0]
+                if row_mask == "skip":
+                    continue
                 row_kind = {"repeat": "repeat", "instance": "instance"}.get(
                     row_mask, "row"
                 )

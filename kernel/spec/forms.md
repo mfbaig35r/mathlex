@@ -35,10 +35,11 @@ JSON):
   convention, but the spec does not forbid it.
 - `draft_marking`: texts a document may carry as whole paragraphs that the
   form does not, optionally restricted to one part.
-- `optional_sections`: form section anchor → claim id. When that claim's
-  value is `false`, the section is absent from the document and the form's
-  section is skipped; otherwise the section is compared like any other text.
-  Only anchored sections are optional in M1.
+- `optional_sections`: form section anchor, or the anchor of a table row, →
+  claim id. When that claim's value is `false`, the section or row is absent
+  from the document and the form's section or row is skipped, with every hole
+  inside it; otherwise it is compared like any other text. Only anchored
+  sections and rows are optional in M1.
 - `repeated_rows`: form row anchors (a row-level content control) marking a
   template row the document may repeat.
 
@@ -66,7 +67,9 @@ form's rows after the template.
 Holes in the form come from `holes` and `repeated_rows` anchors; holes in the
 document come from the located claims (`claims.md` §1). A hole whose anchor is
 missing on either side, or whose claim is missing from the IR or not where the
-IR says, is `core.form.hole`. An optional section whose governing claim has no
+IR says, is `core.form.hole`. A hole inside a skipped section or row is
+expected on neither side: the document has no such place, and the IR need not
+carry a claim for it. An optional section whose governing claim has no
 value is `core.form.option`.
 
 ## 3. Comparison

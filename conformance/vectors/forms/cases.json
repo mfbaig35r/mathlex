@@ -2124,6 +2124,719 @@
           ]
         }
       ]
+    },
+    {
+      "name": "optional row absent when its claim is false, and the holes inside it are not expected",
+      "form": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Repairs",
+                "runs": [
+                  {
+                    "text": "Repairs"
+                  }
+                ]
+              },
+              {
+                "kind": "table",
+                "rows": [
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "Item",
+                            "runs": [
+                              {
+                                "text": "Item"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "Cost",
+                            "runs": [
+                              {
+                                "text": "Cost"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "A",
+                            "runs": [
+                              {
+                                "text": "A"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "$1,000",
+                            "runs": [
+                              {
+                                "text": "$1,000"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "B",
+                            "runs": [
+                              {
+                                "text": "B"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "$2,000",
+                            "runs": [
+                              {
+                                "text": "$2,000"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "Total",
+                            "runs": [
+                              {
+                                "text": "Total"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "$3,000",
+                            "runs": [
+                              {
+                                "text": "$3,000"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [
+          {
+            "name": "tag:row_b",
+            "path": [
+              "body",
+              "table",
+              0,
+              "row",
+              2
+            ]
+          },
+          {
+            "name": "tag:cost_a",
+            "path": [
+              "body",
+              "table",
+              0,
+              "row",
+              1,
+              "cell",
+              1,
+              "p",
+              0
+            ],
+            "start": 0,
+            "end": 6
+          },
+          {
+            "name": "tag:cost_b",
+            "path": [
+              "body",
+              "table",
+              0,
+              "row",
+              2,
+              "cell",
+              1,
+              "p",
+              0
+            ],
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "sheets": []
+      },
+      "spec": {
+        "holes": {
+          "tag:cost_a": "cost_a",
+          "tag:cost_b": "cost_b"
+        },
+        "normalize": [
+          "whitespace"
+        ],
+        "optional_sections": {
+          "tag:row_b": "has_b"
+        }
+      },
+      "document": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Repairs",
+                "runs": [
+                  {
+                    "text": "Repairs"
+                  }
+                ]
+              },
+              {
+                "kind": "table",
+                "rows": [
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "Item",
+                            "runs": [
+                              {
+                                "text": "Item"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "Cost",
+                            "runs": [
+                              {
+                                "text": "Cost"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "A",
+                            "runs": [
+                              {
+                                "text": "A"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "$1,000",
+                            "runs": [
+                              {
+                                "text": "$1,000"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "Total",
+                            "runs": [
+                              {
+                                "text": "Total"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "$3,000",
+                            "runs": [
+                              {
+                                "text": "$3,000"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "locations": {
+        "cost_a": {
+          "path": [
+            "body",
+            "table",
+            0,
+            "row",
+            1,
+            "cell",
+            1,
+            "p",
+            0
+          ],
+          "start": 0,
+          "end": 6
+        }
+      },
+      "values": {
+        "cost_a": "$1,000",
+        "has_b": false
+      },
+      "expected": []
+    },
+    {
+      "name": "optional row kept by its claim but missing from the document: its hole and the row are reported",
+      "form": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Repairs",
+                "runs": [
+                  {
+                    "text": "Repairs"
+                  }
+                ]
+              },
+              {
+                "kind": "table",
+                "rows": [
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "Item",
+                            "runs": [
+                              {
+                                "text": "Item"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "Cost",
+                            "runs": [
+                              {
+                                "text": "Cost"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "A",
+                            "runs": [
+                              {
+                                "text": "A"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "$1,000",
+                            "runs": [
+                              {
+                                "text": "$1,000"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "B",
+                            "runs": [
+                              {
+                                "text": "B"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "$2,000",
+                            "runs": [
+                              {
+                                "text": "$2,000"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "Total",
+                            "runs": [
+                              {
+                                "text": "Total"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "$3,000",
+                            "runs": [
+                              {
+                                "text": "$3,000"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [
+          {
+            "name": "tag:row_b",
+            "path": [
+              "body",
+              "table",
+              0,
+              "row",
+              2
+            ]
+          },
+          {
+            "name": "tag:cost_a",
+            "path": [
+              "body",
+              "table",
+              0,
+              "row",
+              1,
+              "cell",
+              1,
+              "p",
+              0
+            ],
+            "start": 0,
+            "end": 6
+          },
+          {
+            "name": "tag:cost_b",
+            "path": [
+              "body",
+              "table",
+              0,
+              "row",
+              2,
+              "cell",
+              1,
+              "p",
+              0
+            ],
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "sheets": []
+      },
+      "spec": {
+        "holes": {
+          "tag:cost_a": "cost_a",
+          "tag:cost_b": "cost_b"
+        },
+        "normalize": [
+          "whitespace"
+        ],
+        "optional_sections": {
+          "tag:row_b": "has_b"
+        }
+      },
+      "document": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Repairs",
+                "runs": [
+                  {
+                    "text": "Repairs"
+                  }
+                ]
+              },
+              {
+                "kind": "table",
+                "rows": [
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "Item",
+                            "runs": [
+                              {
+                                "text": "Item"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "Cost",
+                            "runs": [
+                              {
+                                "text": "Cost"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "A",
+                            "runs": [
+                              {
+                                "text": "A"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "$1,000",
+                            "runs": [
+                              {
+                                "text": "$1,000"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "Total",
+                            "runs": [
+                              {
+                                "text": "Total"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "$3,000",
+                            "runs": [
+                              {
+                                "text": "$3,000"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "locations": {
+        "cost_a": {
+          "path": [
+            "body",
+            "table",
+            0,
+            "row",
+            1,
+            "cell",
+            1,
+            "p",
+            0
+          ],
+          "start": 0,
+          "end": 6
+        }
+      },
+      "values": {
+        "cost_a": "$1,000",
+        "has_b": true
+      },
+      "expected": [
+        {
+          "code": "core.form.hole",
+          "expected": "cost_b",
+          "found": null,
+          "path": null
+        },
+        {
+          "code": "core.form.deviation",
+          "expected": "B\t{…}",
+          "found": "Total\t$3,000",
+          "path": [
+            "body",
+            "table",
+            0,
+            "row",
+            2
+          ]
+        },
+        {
+          "code": "core.form.deviation",
+          "expected": "Total\t$3,000",
+          "found": "",
+          "path": [
+            "body",
+            "table",
+            0
+          ]
+        }
+      ]
     }
   ]
 }
