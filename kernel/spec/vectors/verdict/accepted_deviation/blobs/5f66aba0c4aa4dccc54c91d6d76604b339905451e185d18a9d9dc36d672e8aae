@@ -1,0 +1,1 @@
+{"rules":[{"explain":"The set has three documents.","holds":{"args":[{"args":[{"claim":"*:party_a"}],"op":"core.count"},{"number":"3"}],"op":"core.eq"},"id":"example.three-documents"}]}

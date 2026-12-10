@@ -18,7 +18,8 @@ Blob file names carry no `sha256:` prefix, because `:` is not a legal file
 name character everywhere. A blob's address is the content address of its
 bytes exactly as stored (`canonical-json.md` §4).
 
-**JSON blobs** (IRs, records, the trust root, manifests) must be stored as
+**JSON blobs** (IRs, records, the trust root, manifests, type schemas, form
+specs, policies) must be stored as
 **canonical JSON bytes**. The kernel checks this: a JSON blob whose bytes
 differ from the canonical encoding of what they parse to is rejected, so one
 value has one address.

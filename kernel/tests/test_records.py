@@ -90,7 +90,7 @@ def test_vector(case: dict[str, Any]) -> None:
         failure = records.source_currency(
             doc_id, [_address(s) for s in used.get(doc_id, [])], record_map, statuses
         )
-        assert (None if failure is None else failure.code) == expected, doc_id
+        assert (None if isinstance(failure, str) else failure.code) == expected, doc_id
 
 
 def test_revocations_have_no_status_of_their_own() -> None:

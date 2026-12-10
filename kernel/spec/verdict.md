@@ -1,0 +1,139 @@
+# Levels, status and the verdict
+
+Status: specified 2026-12-09 (M1 PR 1.12). Implements architecture §4 steps
+2, 9 and 10, K-12, K-15, HR-3, HR-4, HR-5, HR-8, HR-9, MV-6, EV-1 and EV-5.
+Reference implementation: `mathlex_kernel.core.verdict`. Vectors:
+`vectors/verdict/`. Output schema: `urn:mathlex:schemas:verdict:1`.
+
+`check(bundle directory)` is the kernel's one entry point. It runs the
+earlier stages in order and emits one verdict, in canonical JSON, with no
+prose (K-15): every string in it is a code, an id, a hash, a value, or the
+text of a failure as the earlier stages produced it.
+
+## 1. Reading
+
+Every source and every document is read by the reader its `media_type`
+names: `text/plain` and `text/markdown` by the text reader, the Word and
+Excel OOXML types by the docx and xlsx readers. A media type without a reader,
+or a reader refusal, is `core.verdict.reader` (`bundle`) in the verdict's
+top-level failures. An unreadable source is simply absent, so every claim
+citing it fails at the claim stage. An unreadable document has every claim
+Open with `core.verdict.unreadable`, nothing in it checked, and its form
+unchecked. `kernel.readers` lists the readers the bundle needed, so a
+re-checker knows the trusted base.
+
+## 2. The library in the bundle
+
+A document type `name@version` is defined by the listed package whose
+manifest has that version and a `types` entry with that name (the
+`manifest` schema). The entry names the type's **definition** blob (its schema and rules,
+`schema-rules.md` §1), and optionally its **form** blob with the reader to
+read it and its **form spec** blob (`forms.md`). The manifest may name the
+package's **policy** blob (`records.md` §3) and `sets` entries for
+document-set types, whose definition holds only rules. The bundle stage reads
+these blobs like any other; a missing or mismatched one is fatal there.
+
+A type no listed package defines is `core.verdict.unknown_type`
+(`spec_or_mapping`) on the document, which is then Draft; its claims are
+still located and checked. A definition that does not load is
+`core.verdict.library`. A type's package with no approval in force
+(`bundle.md` §2 step 9) is `core.verdict.unapproved_package`, and every
+claim of the document is capped at Assumed; the approving sign-off of an
+approved package is relied on.
+
+## 3. Check levels
+
+Each claim gets one level, the weakest of:
+
+| Source of the level | Level |
+|---|---|
+| any failure on the claim | Open |
+| a `value`, `derived`, `copied` or `embedded` claim with none | Matched |
+| an `attested` claim whose attestation is in force and answers its value | Attested, never higher (MV-6) |
+| a `decided` or `assumed` claim whose record is in force and covers it | Assumed |
+| the claim stage's cap (a formula cell, K-13) | Assumed |
+| the document's package unapproved | Assumed |
+| no source currency for the document (§5), on a sourced claim | Assumed |
+
+`Matched` is stronger than `Attested`, which is stronger than `Assumed`,
+which is stronger than `Open`. A record-backed claim whose record the trust
+root does not roster is Open with `core.verdict.record` (`stale_source`); one
+whose record does not cover it is Open with the records stage's failure.
+
+**Accepted open items (HR-4).** An Open claim becomes Assumed when an in-force
+sign-off covers `kind: open_item` for the document with goal `<document
+id>:<claim id>`. Its certificate keeps the failures and lists the sign-off.
+
+## 4. Certificates
+
+One per claim, in IR order: the claim id, type, kind and level; its value;
+its evidence exactly as the IR gave it; the normalizations the match used;
+its dependencies; the sign-offs, assumptions and attestations it rests on;
+and its failures. A certificate is re-checkable offline from the bundle
+alone (EV-1).
+
+## 5. Document failures, goals and status
+
+The document's failures are the schema findings (`schema-rules.md` §2), the
+rule findings (§3), the form deviations not accepted (§6), the type and
+package findings (§2 above) and the source-currency finding: the document
+needs an in-force `core.source_currency` assumption covering it and every
+source its `value`, `copied` and `embedded` claims use (`records.md` §6),
+else `core.record.source_currency` and the cap of §3; the covering assumption
+is relied on.
+
+The **goal list** (HR-3) holds, in order: one goal per Open claim
+(`<document>:<claim>`, with `claim`, the first failure's message as the
+reason), one per missing obligation (`<document>:<claim>`, with
+`obligation`), and one per rule that does not hold
+(`<document>:rule:<rule id>`). `closes_with` is fixed by the failure's error
+class. A goal an in-force `open_item` sign-off names is left off the list and
+the sign-off relied on; the failure stays in the document's failures.
+
+A document is **final_eligible** when it has no goal, no Open certificate,
+and no failure other than an accepted obligation or rule. Otherwise it is
+**draft**.
+
+## 6. Forms
+
+When the type has a form, `form_checked` is true and the form check runs
+with the IR's claim locations as holes and its values for options. A
+deviation an in-force `kind: deviation` sign-off covers (same document,
+`at` and text) is dropped and the sign-off relied on; any other deviation
+stays a document failure.
+
+## 7. The set, the purpose and the whole
+
+With `set_type`, the set verdict runs the set definition's rules over a scope of
+`doc:claim` and `*:claim` references only; an unknown set type is
+`core.verdict.unknown_type` there. The set is final_eligible when it has no
+failure and every document is.
+
+A bundle whose `purpose` is `final` while any document or the set is draft
+gets `core.verdict.purpose` (`bundle`) at the top level.
+
+The verdict names the bundle's address, the trust root (HR-9) and whether it
+is a rehearsal, the as-of date, every record relied on (HR-5: the record
+addresses that backed a level, accepted a goal or deviation, approved a
+package or established source currency), the unrostered records the bundle
+cited, and the top-level failures: the bundle stage's non-fatal ones, reader
+failures and the purpose failure.
+
+## 8. Vectors
+
+`vectors/verdict/<case>/` is a bundle directory plus `verdict.json`, the
+exact canonical bytes the kernel must emit. The cases start from one clean
+plain-text mutual NDA checked against a two-package library and change one
+thing each:
+
+`clean`, `final_requested`, `rehearsal`, `open_value` (a wrong quote under
+`purpose: final`), `accepted_open_item`, `no_source_currency`,
+`unapproved_package`, `obligation_and_rule` and `accepted_rule` (a four-year
+term, on the type defined without its form, since the form has no hole for
+the term),
+`wrong_attestation`, `unknown_type`, `unreadable_document`,
+`form_deviation`, `accepted_deviation`, `document_set` (a set rule that
+wants three documents over two clean ones) and `unknown_set`.
+
+The text reader anchors only headings, so the vectors' form has one hole,
+the title; forms with inline holes are exercised by the corpus (PR 1.14).

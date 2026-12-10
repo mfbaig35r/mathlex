@@ -61,7 +61,11 @@ class Verified:
     unrostered: tuple[str, ...]
     manifests: dict[str, Obj]
     trust_root: Obj
-    approved: frozenset[str]
+    approvals: dict[str, str]
+
+    @property
+    def approved(self) -> frozenset[str]:
+        return frozenset(self.approvals)
 
     @property
     def rehearsal(self) -> bool:
@@ -152,6 +156,9 @@ def load(root: Path) -> LoadResult:
         )
         if manifest is not None:
             manifests[cast(str, entry["package"])] = manifest
+    library_blobs, failures_library = _read_blobs(root, _library_roles(manifests))
+    blobs.update(library_blobs)
+    failures.extend(failures_library)
     all_records: dict[str, Obj] = {}
     for address in _record_addresses(bundle):
         record = _parse(blobs, address, "records", roles[address], failures)
@@ -191,7 +198,7 @@ def load(root: Path) -> LoadResult:
         unrostered=unrostered,
         manifests=manifests,
         trust_root=trust_root,
-        approved=_approved(bundle, records, manifests, trust_root),
+        approvals=_approved(bundle, records, manifests, trust_root),
     )
     return LoadResult(verified, tuple(failures))
 
@@ -249,6 +256,25 @@ def _referenced(bundle: Obj) -> dict[str, str]:
         for address in cast(list[str], bundle.get(key, [])):
             roles.setdefault(address, f"{key[:-1]} record")
     roles.setdefault(cast(str, bundle["trust_root"]), "trust root")
+    return roles
+
+
+def _library_roles(manifests: dict[str, Obj]) -> dict[str, str]:
+    """The type, set, form and policy blobs the manifests name."""
+    roles: dict[str, str] = {}
+    for package, manifest in manifests.items():
+        for entry in cast(list[Obj], manifest.get("types", [])):
+            for key in ("definition", "form", "form_spec"):
+                if key in entry:
+                    roles.setdefault(
+                        cast(str, entry[key]), f"{key} of type {entry['name']}"
+                    )
+        for entry in cast(list[Obj], manifest.get("sets", [])):
+            roles.setdefault(
+                cast(str, entry["definition"]), f"definition of set {entry['name']}"
+            )
+        if "policy" in manifest:
+            roles.setdefault(cast(str, manifest["policy"]), f"policy of {package}")
     return roles
 
 
@@ -379,8 +405,8 @@ def _check_closure(library: list[Obj], manifests: dict[str, Obj]) -> Iterable[Fa
 
 def _approved(
     bundle: Obj, records: dict[str, Obj], manifests: dict[str, Obj], trust_root: Obj
-) -> frozenset[str]:
-    """Packages with an in-force approval by someone the trust root allows."""
+) -> dict[str, str]:
+    """Each package with an in-force approval by someone the trust root allows, and that sign-off."""
     as_of = cast(str, bundle["as_of"])
     revoked = {
         cast(str, record["revokes"])
@@ -388,7 +414,7 @@ def _approved(
         if "revocation" in record
     }
     approvers = cast(list[Obj], trust_root["approvers"])
-    approved: set[str] = set()
+    approved: dict[str, str] = {}
     for entry in cast(list[Obj], bundle["library"]):
         package = cast(str, entry["package"])
         target = (package, entry["version"], entry["manifest"])
@@ -405,9 +431,9 @@ def _approved(
             if valid_until is not None and cast(str, valid_until) < as_of:
                 continue
             if _allowed(approvers, package, record, cast(list[Obj] | None, owners)):
-                approved.add(package)
+                approved[package] = address
                 break
-    return frozenset(approved)
+    return approved
 
 
 def _allowed(

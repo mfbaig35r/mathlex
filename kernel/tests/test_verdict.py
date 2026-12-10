@@ -1,0 +1,440 @@
+"""Levels, status and the verdict (verdict.md): the vectors, their shape, and edges."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import cast
+
+import pytest
+from build_verdict_vectors import CASES, VECTORS, Parts, build
+
+from mathlex_kernel import check
+from mathlex_kernel.core import bundle, canonical, verdict
+from mathlex_kernel.core.canonical import Json
+from mathlex_kernel.core.failures import ERROR_CLASSES, Failure
+
+Obj = dict[str, Json]
+
+
+def _verdict(name: str) -> Obj:
+    result = check.check(VECTORS / name)
+    assert result.verdict is not None, [f.message for f in result.failures]
+    return result.verdict
+
+
+def _document(name: str, document_id: str = "nda") -> Obj:
+    documents = cast(list[Obj], _verdict(name)["documents"])
+    return next(d for d in documents if d["id"] == document_id)
+
+
+def _levels(document: Obj) -> dict[str, str]:
+    return {
+        cast(str, c["claim"]): cast(str, c["level"])
+        for c in cast(list[Obj], document["certificates"])
+    }
+
+
+def _codes(items: list[Obj]) -> list[str]:
+    return sorted(cast(str, f["code"]) for f in items)
+
+
+# --------------------------------------------------------------------------
+# Vectors
+# --------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("name", CASES)
+def test_vector_bytes(name: str) -> None:
+    expected = (VECTORS / name / "verdict.json").read_bytes()
+    assert check.check(VECTORS / name).canonical == expected
+
+
+@pytest.mark.parametrize("name", CASES)
+def test_vector_validates_against_the_verdict_schema(name: str) -> None:
+    data = canonical.loads((VECTORS / name / "verdict.json").read_bytes())
+    assert bundle.schemas().validate("urn:mathlex:schemas:verdict:1", data) == []
+
+
+def test_committed_vectors_match_a_fresh_build(tmp_path: Path) -> None:
+    build(tmp_path)
+    fresh = {
+        p.relative_to(tmp_path).as_posix(): p.read_bytes()
+        for p in tmp_path.rglob("*")
+        if p.is_file()
+    }
+    committed = {
+        p.relative_to(VECTORS).as_posix(): p.read_bytes()
+        for p in VECTORS.rglob("*")
+        if p.is_file()
+    }
+    assert fresh.keys() == committed.keys()
+    assert all(fresh[k] == committed[k] for k in fresh), (
+        "a committed vector differs from a fresh build"
+    )
+
+
+# --------------------------------------------------------------------------
+# What the vectors say
+# --------------------------------------------------------------------------
+
+
+def test_clean_is_final_eligible_with_the_expected_levels() -> None:
+    document = _document("clean")
+    assert document["status"] == "final_eligible"
+    assert document["form_checked"] is True
+    assert document["goals"] == []
+    assert document["failures"] == []
+    assert _levels(document) == {
+        "title": "Assumed",
+        "party_a": "Matched",
+        "counterparty": "Matched",
+        "term_years": "Matched",
+        "term_unit": "Assumed",
+        "governing_law": "Assumed",
+        "non_solicit_scope": "Attested",
+    }
+    whole = _verdict("clean")
+    assert whole["rehearsal"] is False
+    assert whole["failures"] == []
+    relied = cast(Obj, whole["relied_on"])
+    assert (
+        len(cast(list[Json], relied["signoffs"])) == 3
+    )  # the law sign-off and two approvals
+    assert len(cast(list[Json], relied["assumptions"])) == 2
+    assert len(cast(list[Json], relied["attestations"])) == 1
+    assert cast(Obj, whole["kernel"])["readers"] == ["text"]
+
+
+def test_final_requested_on_a_final_eligible_bundle_adds_nothing() -> None:
+    assert _verdict("final_requested")["failures"] == []
+
+
+def test_rehearsal_is_marked() -> None:
+    assert _verdict("rehearsal")["rehearsal"] is True
+
+
+def test_open_value_is_open_with_a_goal_and_fails_the_final() -> None:
+    whole = _verdict("open_value")
+    document = cast(list[Obj], whole["documents"])[0]
+    assert document["status"] == "draft"
+    assert _levels(document)["party_a"] == "Open"
+    goals = cast(list[Obj], document["goals"])
+    assert [g["id"] for g in goals] == ["nda:party_a"]
+    assert goals[0]["claim"] == "party_a"
+    assert _codes(cast(list[Obj], whole["failures"])) == ["core.verdict.purpose"]
+
+
+def test_accepted_open_item_becomes_assumed_on_its_signoff() -> None:
+    document = _document("accepted_open_item")
+    assert document["status"] == "final_eligible"
+    certificate = next(
+        c for c in cast(list[Obj], document["certificates"]) if c["claim"] == "party_a"
+    )
+    assert certificate["level"] == "Assumed"
+    assert len(cast(list[Json], certificate["signoffs"])) == 1
+    assert _codes(cast(list[Obj], certificate["failures"])) == ["core.claim.quote"]
+    assert document["goals"] == []
+
+
+def test_no_source_currency_caps_sourced_claims_at_assumed() -> None:
+    document = _document("no_source_currency")
+    assert document["status"] == "draft"
+    assert _codes(cast(list[Obj], document["failures"])) == [
+        "core.record.source_currency"
+    ]
+    levels = _levels(document)
+    assert (
+        levels["party_a"] == levels["counterparty"] == levels["term_years"] == "Assumed"
+    )
+    assert levels["non_solicit_scope"] == "Attested"
+
+
+def test_unapproved_package_caps_everything_at_assumed() -> None:
+    document = _document("unapproved_package")
+    assert _codes(cast(list[Obj], document["failures"])) == [
+        "core.verdict.unapproved_package"
+    ]
+    assert set(_levels(document).values()) == {"Assumed"}
+
+
+def test_obligation_and_rule_become_goals() -> None:
+    document = _document("obligation_and_rule")
+    goals = cast(list[Obj], document["goals"])
+    assert [g["id"] for g in goals] == [
+        "nda:counterparty",
+        "nda:rule:example.term-at-most-three-years",
+    ]
+    assert goals[0]["obligation"] == "counterparty"
+    assert goals[1]["reason"] == "The confidentiality term is at most three years."
+    assert _codes(cast(list[Obj], document["failures"])) == [
+        "core.rule.false",
+        "core.schema.obligation",
+    ]
+
+
+def test_accepted_rule_is_not_a_goal_and_the_document_is_final_eligible() -> None:
+    document = _document("accepted_rule")
+    assert document["goals"] == []
+    assert document["status"] == "final_eligible"
+    assert _codes(cast(list[Obj], document["failures"])) == ["core.rule.false"]
+
+
+def test_wrong_attestation_answer_is_open() -> None:
+    document = _document("wrong_attestation")
+    certificate = next(
+        c
+        for c in cast(list[Obj], document["certificates"])
+        if c["claim"] == "non_solicit_scope"
+    )
+    assert certificate["level"] == "Open"
+    assert _codes(cast(list[Obj], certificate["failures"])) == ["core.record.answer"]
+
+
+def test_unknown_type_is_a_document_failure_and_nothing_is_form_checked() -> None:
+    document = _document("unknown_type")
+    assert _codes(cast(list[Obj], document["failures"])) == [
+        "core.verdict.unknown_type"
+    ]
+    assert document["form_checked"] is False
+    assert document["status"] == "draft"
+
+
+def test_unreadable_document_leaves_every_claim_open() -> None:
+    whole = _verdict("unreadable_document")
+    document = cast(list[Obj], whole["documents"])[0]
+    assert set(_levels(document).values()) == {"Open"}
+    assert _codes(cast(list[Obj], whole["failures"])) == ["core.verdict.reader"]
+    assert len(cast(list[Json], document["goals"])) == 7
+
+
+def test_form_deviation_and_its_acceptance() -> None:
+    deviating = _document("form_deviation")
+    assert _codes(cast(list[Obj], deviating["failures"])) == ["core.form.deviation"]
+    assert deviating["status"] == "draft"
+    accepted = _document("accepted_deviation")
+    assert accepted["failures"] == []
+    assert accepted["status"] == "final_eligible"
+
+
+def test_document_set_rule_across_documents() -> None:
+    whole = _verdict("document_set")
+    set_verdict = cast(Obj, whole["set"])
+    assert set_verdict["type"] == "example.nda_pair@0.1.0"
+    assert set_verdict["status"] == "draft"
+    assert _codes(cast(list[Obj], set_verdict["failures"])) == ["core.rule.false"]
+    assert [d["status"] for d in cast(list[Obj], whole["documents"])] == [
+        "final_eligible",
+        "final_eligible",
+    ]
+
+
+def test_unknown_set_type() -> None:
+    set_verdict = cast(Obj, _verdict("unknown_set")["set"])
+    assert _codes(cast(list[Obj], set_verdict["failures"])) == [
+        "core.verdict.unknown_type"
+    ]
+
+
+# --------------------------------------------------------------------------
+# Edges the vectors do not reach
+# --------------------------------------------------------------------------
+
+
+def test_a_bundle_that_does_not_load_gives_failures_and_no_verdict(
+    tmp_path: Path,
+) -> None:
+    result = check.check(tmp_path)
+    assert result.verdict is None
+    assert [f.code for f in result.failures] == ["core.bundle.missing_bundle"]
+
+
+def test_no_reader_for_a_media_type(tmp_path: Path) -> None:
+    parts = Parts()
+    parts.b.write(
+        tmp_path, parts.bundle(documents=[parts.document(media_type="application/pdf")])
+    )
+    result = check.check(tmp_path)
+    assert result.verdict is not None
+    assert _codes(cast(list[Obj], result.verdict["failures"])) == [
+        "core.verdict.reader"
+    ]
+
+
+def test_a_type_definition_that_does_not_load(tmp_path: Path) -> None:
+    parts = Parts()
+    broken_schema = parts.b.add_json({"claims": []})
+    manifest = dict(parts.example_manifest_value)
+    manifest["types"] = [{"name": "example.nda", "definition": broken_schema}]
+    manifest_address = parts.b.add_json(manifest)
+    approval = parts.b.add_json(parts.approval("example", "0.1.0", manifest_address))
+    records = parts.records()
+    records["signoffs"] = [
+        parts.title_signoff,
+        parts.law_signoff,
+        parts.core_approval,
+        approval,
+    ]
+    library: list[Json] = [
+        {"package": "core", "version": "1.2.0", "manifest": parts.core_manifest},
+        {"package": "example", "version": "0.1.0", "manifest": manifest_address},
+    ]
+    parts.b.write(tmp_path, parts.bundle(records, library=library))
+    document = cast(list[Obj], cast(Obj, check.check(tmp_path).verdict)["documents"])[0]
+    assert _codes(cast(list[Obj], document["failures"])) == ["core.verdict.library"]
+
+
+def test_a_form_that_does_not_read(tmp_path: Path) -> None:
+    parts = Parts()
+    manifest = dict(parts.example_manifest_value)
+    broken_form = parts.b.add(b"\x00")
+    manifest["types"] = [
+        {
+            "name": "example.nda",
+            "definition": parts.schema,
+            "form": broken_form,
+            "form_media_type": "text/plain",
+            "form_spec": parts.form_spec,
+        }
+    ]
+    manifest_address = parts.b.add_json(manifest)
+    approval = parts.b.add_json(parts.approval("example", "0.1.0", manifest_address))
+    records = parts.records()
+    records["signoffs"] = [
+        parts.title_signoff,
+        parts.law_signoff,
+        parts.core_approval,
+        approval,
+    ]
+    library: list[Json] = [
+        {"package": "core", "version": "1.2.0", "manifest": parts.core_manifest},
+        {"package": "example", "version": "0.1.0", "manifest": manifest_address},
+    ]
+    parts.b.write(tmp_path, parts.bundle(records, library=library))
+    result = cast(Obj, check.check(tmp_path).verdict)
+    assert _codes(cast(list[Obj], result["failures"])) == ["core.verdict.reader"]
+    assert cast(list[Obj], result["documents"])[0]["form_checked"] is False
+
+
+def test_a_record_the_roster_does_not_list_cannot_back_a_claim(tmp_path: Path) -> None:
+    parts = Parts()
+    records = parts.records()
+    records["signoffs"] = [
+        parts.title_signoff,
+        parts.core_approval,
+        parts.example_approval,
+    ]
+    value = parts.bundle(records)
+    value["signoffs"] = [
+        parts.title_signoff,
+        parts.law_signoff,
+        parts.core_approval,
+        parts.example_approval,
+    ]
+    parts.b.write(tmp_path, value)
+    result = cast(Obj, check.check(tmp_path).verdict)
+    assert result["unrostered"] == [parts.law_signoff]
+    document = cast(list[Obj], result["documents"])[0]
+    certificate = next(
+        c
+        for c in cast(list[Obj], document["certificates"])
+        if c["claim"] == "governing_law"
+    )
+    assert _codes(cast(list[Obj], certificate["failures"])) == ["core.verdict.record"]
+
+
+def test_an_unreadable_source_fails_the_claims_that_cite_it(tmp_path: Path) -> None:
+    parts = Parts()
+    sources: list[Json] = [
+        {
+            "hash": parts.term_sheet,
+            "class": "term_sheet",
+            "media_type": "application/pdf",
+        }
+    ]
+    parts.b.write(tmp_path, parts.bundle(sources=sources))
+    result = cast(Obj, check.check(tmp_path).verdict)
+    assert _codes(cast(list[Obj], result["failures"])) == ["core.verdict.reader"]
+    document = cast(list[Obj], result["documents"])[0]
+    assert _levels(document)["party_a"] == "Open"
+    certificate = next(
+        c for c in cast(list[Obj], document["certificates"]) if c["claim"] == "party_a"
+    )
+    assert _codes(cast(list[Obj], certificate["failures"])) == ["core.claim.source"]
+
+
+def test_a_claim_without_a_value_has_no_value_in_its_certificate(
+    tmp_path: Path,
+) -> None:
+    parts = Parts()
+
+    def add_copied(claims: list[Obj]) -> None:
+        claims.append(
+            {
+                "id": "closing_words",
+                "type": "copied",
+                "kind": "core.text",
+                "at": {"path": ["body", "p", 4]},
+                "evidence": {
+                    "source": parts.term_sheet,
+                    "locator": {"path": ["body", "p", 0]},
+                },
+            }
+        )
+
+    parts.b.write(
+        tmp_path,
+        parts.bundle(documents=[parts.document(ir=parts.mutated_ir(add_copied))]),
+    )
+    document = cast(list[Obj], cast(Obj, check.check(tmp_path).verdict)["documents"])[0]
+    certificate = next(
+        c
+        for c in cast(list[Obj], document["certificates"])
+        if c["claim"] == "closing_words"
+    )
+    assert "value" not in certificate
+    assert certificate["level"] == "Open"
+    assert _codes(cast(list[Obj], document["failures"])) == ["core.schema.unknown"]
+
+
+def test_weaker_level() -> None:
+    assert verdict._weaker("Matched", "Assumed") == "Assumed"
+    assert verdict._weaker("Open", "Attested") == "Open"
+
+
+def test_goal_id_for_other_failures_is_none() -> None:
+    assert (
+        verdict._goal_id("nda", Failure("core.schema.kind", "spec_or_mapping", "m"))
+        is None
+    )
+
+
+def test_vector_folders_hold_only_bundle_files() -> None:
+    for name in CASES:
+        files = {p.name for p in (VECTORS / name).iterdir()}
+        assert files == {"bundle.json", "blobs", "verdict.json"}, name
+
+
+def test_every_vector_verdict_is_canonical() -> None:
+    for name in CASES:
+        data = (VECTORS / name / "verdict.json").read_bytes()
+        assert canonical.dumps(json.loads(data)) == data
+
+
+def test_result_canonical_of_a_failed_check_is_null() -> None:
+    result = verdict.Result(None, ())
+    assert result.canonical == b"null"
+
+
+def test_levels_cover_every_check_level() -> None:
+    assert set(verdict.LEVELS) == {"Matched", "Attested", "Assumed", "Open"}
+
+
+def test_closes_with_covers_every_error_class() -> None:
+    assert set(verdict.CLOSES_WITH) == set(ERROR_CLASSES)
+
+
+def test_vector_cases_are_documented() -> None:
+    spec = (VECTORS.parents[1] / "verdict.md").read_text("utf-8")
+    for name in CASES:
+        assert f"`{name}`" in spec, name

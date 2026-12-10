@@ -36,8 +36,8 @@ sources and `bound.library` all listed manifests. A `package` sign-off's
 An **assumption**'s `covers.documents` must all be bundle documents and its
 `covers.sources` all bundle sources.
 
-An **attestation** cites a `source` that must be a readable bundle document;
-otherwise it is a binding failure.
+An **attestation** cites a `source` that must be a readable source or
+document in the bundle; otherwise it is a binding failure.
 
 ## 3. Policy
 

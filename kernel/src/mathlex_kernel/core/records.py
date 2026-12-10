@@ -401,8 +401,8 @@ def source_currency(
     used_sources: Iterable[str],
     records: Mapping[str, Obj],
     statuses: Mapping[str, Status],
-) -> Failure | None:
-    """None when an in-force source-currency assumption covers the document and every source it uses."""
+) -> str | Failure:
+    """The in-force source-currency assumption covering the document and every source it uses, else why there is none."""
     needed = set(used_sources)
     best: Failure | None = None
     for address, status in statuses.items():
@@ -433,7 +433,7 @@ def source_currency(
                 found=missing[0],
             )
             continue
-        return None
+        return address
     return best or _fail(
         "source_currency",
         "stale_source",

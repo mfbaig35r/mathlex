@@ -5,41 +5,138 @@
   "description": "The hashed manifest of one library package version (architecture section 7). A bundle lists each package it uses by this manifest's content address, and approvals are sign-offs over that address. M1 needs only identity and imports; the package's content (kinds, types, forms, rules) joins the manifest in M3, before any version is published.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["manifest", "package", "version", "imports"],
+  "required": [
+    "manifest",
+    "package",
+    "version",
+    "imports"
+  ],
   "properties": {
-    "manifest": { "const": "1" },
-    "package": { "$ref": "urn:mathlex:schemas:common:1#/$defs/dotted_name" },
-    "version": { "$ref": "urn:mathlex:schemas:common:1#/$defs/semver" },
+    "manifest": {
+      "const": "1"
+    },
+    "package": {
+      "$ref": "urn:mathlex:schemas:common:1#/$defs/dotted_name"
+    },
+    "version": {
+      "$ref": "urn:mathlex:schemas:common:1#/$defs/semver"
+    },
     "imports": {
       "description": "Every package this one imports, at an exact version and manifest. The bundle must list each one (library closure).",
       "type": "array",
-      "items": { "$ref": "#/$defs/import" }
+      "items": {
+        "$ref": "#/$defs/import"
+      }
     },
     "owners": {
       "description": "Optional. When present, only these people in these roles may approve the package, and they must also be on the trust root's approver roster (ADR 0011: a package may narrow its approvers, never widen them).",
       "type": "array",
       "minItems": 1,
-      "items": { "$ref": "#/$defs/owner" }
+      "items": {
+        "$ref": "#/$defs/owner"
+      }
+    },
+    "types": {
+      "description": "The document types this package defines, each at the package's version: a document of type <name>@<version> is checked against the definition (claims, obligations, rules), the policy and, when given, the approved form with its form spec. Blobs are in the bundle like any other.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/type_entry"
+      }
+    },
+    "sets": {
+      "description": "The document-set types this package defines; a set schema holds rules over *:claim references.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/set_entry"
+      }
+    },
+    "policy": {
+      "description": "Who may sign what in this package's types: a blob {signoff_roles: {kind: [role]}, assumption_roles: {name: [role]}}.",
+      "$ref": "urn:mathlex:schemas:common:1#/$defs/hash"
     }
   },
   "$defs": {
     "import": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["package", "version", "manifest"],
+      "required": [
+        "package",
+        "version",
+        "manifest"
+      ],
       "properties": {
-        "package": { "$ref": "urn:mathlex:schemas:common:1#/$defs/dotted_name" },
-        "version": { "$ref": "urn:mathlex:schemas:common:1#/$defs/semver" },
-        "manifest": { "$ref": "urn:mathlex:schemas:common:1#/$defs/hash" }
+        "package": {
+          "$ref": "urn:mathlex:schemas:common:1#/$defs/dotted_name"
+        },
+        "version": {
+          "$ref": "urn:mathlex:schemas:common:1#/$defs/semver"
+        },
+        "manifest": {
+          "$ref": "urn:mathlex:schemas:common:1#/$defs/hash"
+        }
       }
     },
     "owner": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["by", "role"],
+      "required": [
+        "by",
+        "role"
+      ],
       "properties": {
-        "by": { "type": "string", "minLength": 1 },
-        "role": { "type": "string", "minLength": 1 }
+        "by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "type_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "definition"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "urn:mathlex:schemas:common:1#/$defs/dotted_name"
+        },
+        "definition": {
+          "description": "The type definition blob: {claims: {id: {kind, required, repeat}}, rules: [{id, holds, explain}]}.",
+          "$ref": "urn:mathlex:schemas:common:1#/$defs/hash"
+        },
+        "form": {
+          "description": "The approved form, a document blob read by the reader for form_media_type. Needs form_spec.",
+          "$ref": "urn:mathlex:schemas:common:1#/$defs/hash"
+        },
+        "form_media_type": {
+          "$ref": "urn:mathlex:schemas:common:1#/$defs/media_type"
+        },
+        "form_spec": {
+          "description": "The form spec blob: holes, normalizations, draft marking, optional sections, repeated rows.",
+          "$ref": "urn:mathlex:schemas:common:1#/$defs/hash"
+        }
+      }
+    },
+    "set_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "definition"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "urn:mathlex:schemas:common:1#/$defs/dotted_name"
+        },
+        "definition": {
+          "description": "The set definition blob: {rules: [{id, holds, explain}]} over *:claim references.",
+          "$ref": "urn:mathlex:schemas:common:1#/$defs/hash"
+        }
       }
     }
   }

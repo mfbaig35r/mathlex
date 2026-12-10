@@ -1,0 +1,1 @@
+{"at":"2026-12-09T15:00:00Z","bound":{"type":"example.nda@0.1.0"},"by":"reviewer@example.com","covers":{"document":"nda","goal":"nda:party_a","kind":"open_item"},"role":"approver","signoff":"1"}

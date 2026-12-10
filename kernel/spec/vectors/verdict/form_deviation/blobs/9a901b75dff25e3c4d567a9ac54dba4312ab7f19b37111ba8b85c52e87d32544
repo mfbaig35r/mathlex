@@ -1,0 +1,1 @@
+{"assumption_roles":{"core.source_currency":["associate"]},"signoff_roles":{"claim":["approver"],"deviation":["approver"],"open_item":["approver"],"package":["library-owner"]}}
