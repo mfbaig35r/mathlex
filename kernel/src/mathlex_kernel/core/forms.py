@@ -121,18 +121,25 @@ def check_form(
     document_units = {
         part.name: _linearize(part, document_masks) for part in document.parts
     }
-    for name, expected in form_units.items():
-        if name not in document_units:
-            failures.append(
-                _fail(
-                    "missing_part", f"the document has no part {name!r}", expected=name
-                )
-            )
-            continue
-        _compare(name, expected, document_units[name], spec, failures)
-    for name, found in document_units.items():
-        if name not in form_units and any(
-            u.kind != "hole" and not _is_marking(u, name, spec) for u in found
+    pairs, unpaired_form, unpaired_document = _pair_parts(
+        form_units, document_units, spec
+    )
+    for form_name, document_name in pairs:
+        _compare(
+            document_name,
+            form_units[form_name],
+            document_units[document_name],
+            spec,
+            failures,
+        )
+    for name in unpaired_form:
+        failures.append(
+            _fail("missing_part", f"the document has no part {name!r}", expected=name)
+        )
+    for name in unpaired_document:
+        if any(
+            u.kind != "hole" and not _is_marking(u, name, spec)
+            for u in document_units[name]
         ):
             failures.append(
                 _fail(
@@ -142,6 +149,65 @@ def check_form(
                 )
             )
     return failures
+
+
+def _pair_parts(
+    form_units: Mapping[str, list[Unit]],
+    document_units: Mapping[str, list[Unit]],
+    spec: FormSpec,
+) -> tuple[list[tuple[str, str]], list[str], list[str]]:
+    """Which form part is compared with which document part (forms.md section 3).
+
+    Parts pair by name, except headers and footers, whose numbers shift when a removed
+    block carried its own: a form header or footer pairs with the first unpaired document
+    part of its kind whose units equal it, then the rest of each kind pair in order."""
+    pairs: list[tuple[str, str]] = []
+    taken: set[str] = set()
+    pending: dict[str, list[str]] = {"header": [], "footer": []}
+    for name in form_units:
+        kind = name.split(":")[0]
+        if kind not in pending:
+            if name in document_units:
+                pairs.append((name, name))
+                taken.add(name)
+            else:
+                pending.setdefault("named", []).append(name)
+            continue
+        want = _signature(form_units[name], name, spec)
+        match = next(
+            (
+                other
+                for other in document_units
+                if other not in taken
+                and other.split(":")[0] == kind
+                and _signature(document_units[other], other, spec) == want
+            ),
+            None,
+        )
+        if match is None:
+            pending[kind].append(name)
+        else:
+            pairs.append((name, match))
+            taken.add(match)
+    unpaired_form = list(pending.pop("named", []))
+    for kind, names in pending.items():
+        rest = [n for n in document_units if n not in taken and n.split(":")[0] == kind]
+        for form_name, document_name in zip(names, rest, strict=False):
+            pairs.append((form_name, document_name))
+            taken.add(document_name)
+        unpaired_form.extend(names[len(rest) :])
+    unpaired_document = [n for n in document_units if n not in taken]
+    return pairs, unpaired_form, unpaired_document
+
+
+def _signature(
+    units: list[Unit], part: str, spec: FormSpec
+) -> tuple[tuple[str, str], ...]:
+    return tuple(
+        (u.kind, _norm(u.text, spec))
+        for u in units
+        if not (u.kind == "p" and _is_marking(u, part, spec))
+    )
 
 
 # --------------------------------------------------------------------------

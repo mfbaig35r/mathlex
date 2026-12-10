@@ -75,7 +75,15 @@ value is `core.form.option`.
 
 ## 3. Comparison
 
-Per part, the two unit lists are walked together:
+Parts are paired by name, except headers and footers, whose numbers shift when
+a removed block carried its own: a form header or footer pairs with the first
+unpaired document part of its kind whose units equal it under the
+normalizations, with holes masked and markings left out; the rest of each kind
+pair in order of appearance. A form part left unpaired is
+`core.form.missing_part`; a document part left unpaired that holds anything
+but holes and markings is `core.form.extra_part`.
+
+Per pair, the two unit lists are walked together:
 
 - a document `p` unit that equals a draft marking for that part (under the
   normalizations) is skipped;
@@ -89,9 +97,7 @@ Per part, the two unit lists are walked together:
 - form units left over are deviations (text the document lacks); document
   units left over, other than markings, are deviations (text the form lacks).
 
-A form part the document lacks is `core.form.missing_part`. A document part
-the form lacks, holding anything but holes and markings, is
-`core.form.extra_part`. Every code has `error_class` `form_text`. In
+Every code has `error_class` `form_text`. In
 expected and found texts, a hole mark is shown as `{…}`.
 
 ## 4. Vectors

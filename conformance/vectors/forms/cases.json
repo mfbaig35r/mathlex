@@ -2837,6 +2837,466 @@
           ]
         }
       ]
+    },
+    {
+      "name": "footers pair by content: the footers after a removed block still match, and the block's own footer is missing",
+      "form": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Agreement.",
+                "runs": [
+                  {
+                    "text": "Agreement."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "footer:1",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Page",
+                "runs": [
+                  {
+                    "text": "Page"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "footer:2",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Schedule 1",
+                "runs": [
+                  {
+                    "text": "Schedule 1"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "footer:3",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Schedule 2",
+                "runs": [
+                  {
+                    "text": "Schedule 2"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "spec": {
+        "holes": {},
+        "normalize": [
+          "whitespace"
+        ]
+      },
+      "document": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Agreement.",
+                "runs": [
+                  {
+                    "text": "Agreement."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "footer:1",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Page",
+                "runs": [
+                  {
+                    "text": "Page"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "footer:2",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Schedule 2",
+                "runs": [
+                  {
+                    "text": "Schedule 2"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "locations": {},
+      "values": {},
+      "expected": [
+        {
+          "code": "core.form.missing_part",
+          "expected": "footer:2",
+          "found": null,
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "footers that match nothing pair in order and deviate",
+      "form": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Agreement.",
+                "runs": [
+                  {
+                    "text": "Agreement."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "footer:1",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Page",
+                "runs": [
+                  {
+                    "text": "Page"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "footer:2",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Schedule 1",
+                "runs": [
+                  {
+                    "text": "Schedule 1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "spec": {
+        "holes": {},
+        "normalize": [
+          "whitespace"
+        ]
+      },
+      "document": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Agreement.",
+                "runs": [
+                  {
+                    "text": "Agreement."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "footer:1",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Page",
+                "runs": [
+                  {
+                    "text": "Page"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "footer:2",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Schedule 9",
+                "runs": [
+                  {
+                    "text": "Schedule 9"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "footer:3",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Appendix",
+                "runs": [
+                  {
+                    "text": "Appendix"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "locations": {},
+      "values": {},
+      "expected": [
+        {
+          "code": "core.form.deviation",
+          "expected": "Schedule 1",
+          "found": "Schedule 9",
+          "path": [
+            "footer:2",
+            "p",
+            0
+          ]
+        },
+        {
+          "code": "core.form.extra_part",
+          "expected": null,
+          "found": "footer:3",
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "a form footer with no document footer left to pair is missing",
+      "form": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Agreement.",
+                "runs": [
+                  {
+                    "text": "Agreement."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "footer:1",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Page",
+                "runs": [
+                  {
+                    "text": "Page"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "footer:2",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Schedule 1",
+                "runs": [
+                  {
+                    "text": "Schedule 1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "spec": {
+        "holes": {},
+        "normalize": [
+          "whitespace"
+        ]
+      },
+      "document": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Agreement.",
+                "runs": [
+                  {
+                    "text": "Agreement."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "footer:1",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Pages",
+                "runs": [
+                  {
+                    "text": "Pages"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "locations": {},
+      "values": {},
+      "expected": [
+        {
+          "code": "core.form.deviation",
+          "expected": "Page",
+          "found": "Pages",
+          "path": [
+            "footer:1",
+            "p",
+            0
+          ]
+        },
+        {
+          "code": "core.form.missing_part",
+          "expected": "footer:2",
+          "found": null,
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "a named part the document lacks is missing; names never pair by content",
+      "form": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Agreement.",
+                "runs": [
+                  {
+                    "text": "Agreement."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "notes",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "A note.",
+                "runs": [
+                  {
+                    "text": "A note."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "spec": {
+        "holes": {},
+        "normalize": [
+          "whitespace"
+        ]
+      },
+      "document": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Agreement.",
+                "runs": [
+                  {
+                    "text": "Agreement."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "locations": {},
+      "values": {},
+      "expected": [
+        {
+          "code": "core.form.missing_part",
+          "expected": "notes",
+          "found": null,
+          "path": null
+        }
+      ]
     }
   ]
 }
