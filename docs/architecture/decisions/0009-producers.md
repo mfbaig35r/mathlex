@@ -1,6 +1,7 @@
 # 0009. Producers, and the first one
 
 Status: Accepted (2026-12-09, Fahad Baig). Amendment 1 (D3: gating finals)
+Accepted 2026-12-10 by Fahad Baig. Amendment 2 (the second producer)
 Accepted 2026-12-10 by Fahad Baig.
 
 ## Context
@@ -82,3 +83,42 @@ rate on real deals becomes visible. **The pushback Fahad heard:** gating
 finals on a checker that has never seen a real deal would block deliveries for
 reasons the kernel got wrong; the gate must pass first, and the escape must
 carry a name.
+
+## Amendment 2: the second producer is a CLM, not a drafting system (Accepted 2026-12-10)
+
+D7 is decided early: the second producer for M6 is **Twenty CLM**, Fahad's
+open-source contract lifecycle product (public, MIT), and the second practice
+area is commercial contracts against a playbook. The roadmap had expected
+another drafting system; a CLM is the sharper test, for three reasons the
+first producer cannot supply.
+
+- **It does not produce documents.** It ingests contracts other people wrote,
+  versions them, and structures them deterministically into clauses and
+  facts. Its facts (counterparty, dates, obligations, renewal terms) are the
+  claims, located in the ingested document by path and span; the kernel's
+  question is whether the contract says what the record says (K-9), which is
+  the question a CLM otherwise never answers.
+- **Its decisions are records.** A model-extracted fact awaiting a person is
+  an attestation; the person's commit is a sign-off or an accepted assumption,
+  by an authenticated user in a role, so the CLM can issue `producer` roots
+  for its own users' decisions (ADR 0013, ADR 0015), scoped like the first
+  producer's.
+- **It is a host.** It already runs an MCP adapter over its own routes, so it
+  reaches Mathlex as a client (ADR 0014), and the thesis that platforms embed
+  the primitive is tested first on a platform Fahad controls.
+
+Its public synthetic demo corpus of contracts has no client data and may be
+used; its adapter lives in its own repository and depends on Mathlex, never
+the reverse.
+
+**What this asks of Mathlex.** Matched is scarce for an ingested contract:
+the document is often the only source, so claims rest at Assumed or Attested
+until a real source exists (a prior version, a signed counterpart, a
+counterparty record). The value is consistency and playbook rules, not
+provenance, and the Open rate on such documents is the number M5 must set a
+target for with this producer in mind. PDF versions need the M5 text layer
+(D5). And this is the first producer that is not the first producer: the IR
+must not bend to a CLM's shape any more than to a drafting system's, which is
+exactly why it is worth having.
+
+Not started before the M2 gate.

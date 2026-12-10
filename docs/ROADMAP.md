@@ -201,10 +201,16 @@ drafts, agreed with the supervising lawyers.
    are propositions over claims, such as "confidentiality term at most 3
    years". The corpus is openly licensed standard agreements, after their
    licences are checked.
-3. A **second producer adapter**: Avvoka, or another drafting system with
-   structured output, as an MCP client first and an SDK integration only if
-   needed (ADR 0014).
-4. A **second practice area**, chosen in D7.
+3. A **second producer adapter**: **Twenty CLM** (D7, decided 2026-12-10), a
+   contract lifecycle product rather than a drafting system: its facts become
+   claims located in the ingested contract, its proposal decisions become
+   records, and it issues `producer` roots for its own users' decisions. An
+   MCP client first (ADR 0014); its adapter lives in its own public
+   repository and depends on Mathlex, never the reverse. Avvoka or another
+   drafting system follows if a customer brings one.
+4. The **second practice area**: commercial contracts (NDA, MSA) against a
+   playbook, on Twenty CLM's public synthetic corpus and openly licensed
+   standard forms (D7).
 5. An **IR generality review**: list every change the later producers
    needed, and release them as schema 1.x.
 
@@ -274,7 +280,7 @@ but the call is Fahad's.
 | D4 | Where do review views live: Mathlex's own web app, or the first producer's? | M9 | Mathlex's own small app, because Mathlex serves more than one producer. |
 | D5 | OCR text layers and tracked changes in human drafts | M5 | Claims citing text layers stop at Assumed unless signed. Drafts with tracked changes are checked as two documents (accepted view and original), and every change is a form deviation. |
 | D6 | Which model providers and endpoints are built first? | M7 | Whatever the firm already has approved. Never a provider a client's terms exclude. |
-| D7 | The second practice area for M6 | M6 | Commercial contracts against a playbook (NDA/MSA), because openly licensed standard forms make a corpus with no client data. |
+| D7 | The second practice area for M6 | M6 | **Decided 2026-12-10, early: commercial contracts against a playbook, with Twenty CLM (Fahad's open-source contract lifecycle product, public, MIT) as the second producer.** It does not generate documents; it ingests contracts, structures them into clauses and facts, and records people's decisions on model-extracted proposals. Those facts are the claims, its decisions are the records, its public synthetic demo corpus is the corpus, and its playbook is a package of positions as propositions. A CLM is a sharper test of the IR than another drafting system, and it is also an MCP host (ADR 0014). Not started before the M2 gate; M5's Open-rate target is set with it in mind (ADR 0009 Amendment 2). |
 | D8 | Production deployment | M10 | Alongside the first producer, on whatever cloud subscription the firm running it approves. |
 | D9 | Accept the kernel budgets in ADR 0001 | M0 | **Decided 2026-12-09: accepted.** **Amendment 1 accepted the same evening: core 4,000; Amendment 2 at the M1 exit review: core 4,500 (ADR 0001).** Core 2,500; docx 900; xlsx 300; text 150; html 600, with `explain` outside the kernel, the core count reviewed at the M1 exit, and a docx raise expected by ADR at M3 when numbering and styles land. |
 | D11 | The shape of the authority (ADR 0015): who runs the first non-rehearsal one, who enrols approvers, what it keeps, whether a shared authority is a goal | before M4 | **Decided 2026-12-10: all five answers as recommended (ADR 0015 §5).** The first producer's firm runs the first authority in M4; two people enrol approvers, one enrols signers, every enrolment a record; evidence kept while any verdict relies on it; a shared authority is the named destination, a separate entity, built only when two firms want mutual recognition; the project warrants the specification's implementability and the kernel's conformance, nothing else, Apache-2.0 at D1 with a trademark notice. |
