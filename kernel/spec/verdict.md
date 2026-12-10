@@ -68,6 +68,9 @@ order: `formula_cell`, `unapproved_package`, `source_currency`, and
 **Accepted open items (HR-4).** An Open claim becomes Assumed when an in-force
 sign-off covers `kind: open_item` for the document with goal `<document
 id>:<claim id>`. Its certificate keeps the failures and lists the sign-off.
+When the only matching sign-off is not in force (lapsed, revoked, mis-bound),
+the claim stays Open and that record's failures are added to its certificate,
+so the reader sees that an acceptance existed and why it no longer counts.
 
 ## 4. Certificates
 
@@ -106,7 +109,10 @@ When the type has a form, `form_checked` is true and the form check runs
 with the IR's claim locations as holes and its values for options. A
 deviation an in-force `kind: deviation` sign-off covers (same document,
 `at` and text) is dropped and the sign-off relied on; any other deviation
-stays a document failure.
+stays a document failure, and when a matching sign-off exists but is not in
+force, its failures follow the deviation in the document's failures. A goal
+accepted by a sign-off that is not in force stays on the goal list, with the
+record's failures added to the document's.
 
 ## 7. The set, the purpose and the whole
 

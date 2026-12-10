@@ -7,7 +7,16 @@ from pathlib import Path
 from typing import cast
 
 import pytest
-from build_verdict_vectors import CASES, VECTORS, Parts, build
+from build_verdict_vectors import (
+    CASES,
+    VECTORS,
+    Parts,
+    _four_years,
+    _wrong_quote,
+    build,
+)
+from build_verdict_vectors import NDA as NDA_TEXT
+from build_verdict_vectors import TERM_SHEET as TERM_SHEET_TEXT
 
 from mathlex_kernel import check
 from mathlex_kernel.core import bundle, canonical, verdict
@@ -448,3 +457,94 @@ def test_vector_cases_are_documented() -> None:
     spec = (VECTORS.parents[1] / "verdict.md").read_text("utf-8")
     for name in CASES:
         assert f"`{name}`" in spec, name
+
+
+def test_a_lapsed_deviation_signoff_is_reported_beside_the_deviation(
+    tmp_path: Path,
+) -> None:
+    parts = Parts()
+    overrides, attestation = parts.variant(
+        NDA_TEXT.replace("during the term", "for two years")
+    )
+    acceptance = parts.b.add_json(
+        parts.signoff(
+            {
+                "kind": "deviation",
+                "document": "nda",
+                "at": {"path": ["body", "p", 4]},
+                "text": "Neither party may hire the other's staff for two years.",
+            },
+            valid_until="2020-01-01",
+        )
+    )
+    records = parts.with_records(signoffs=[acceptance])
+    records["attestations"] = [attestation]
+    parts.b.write(tmp_path, parts.bundle(records, **overrides))
+    document = cast(list[Obj], cast(Obj, check.check(tmp_path).verdict)["documents"])[0]
+    assert _codes(cast(list[Obj], document["failures"])) == [
+        "core.form.deviation",
+        "core.record.lapsed",
+    ]
+    assert document["status"] == "draft"
+
+
+def test_a_lapsed_open_item_acceptance_leaves_the_claim_open_and_says_why(
+    tmp_path: Path,
+) -> None:
+    parts = Parts()
+    acceptance = parts.b.add_json(
+        parts.signoff(
+            {"kind": "open_item", "document": "nda", "goal": "nda:party_a"},
+            valid_until="2020-01-01",
+        )
+    )
+    parts.b.write(
+        tmp_path,
+        parts.bundle(
+            parts.with_records(signoffs=[acceptance]),
+            documents=[parts.document(ir=parts.mutated_ir(_wrong_quote))],
+        ),
+    )
+    document = cast(list[Obj], cast(Obj, check.check(tmp_path).verdict)["documents"])[0]
+    certificate = next(
+        c for c in cast(list[Obj], document["certificates"]) if c["claim"] == "party_a"
+    )
+    assert certificate["level"] == "Open"
+    assert _codes(cast(list[Obj], certificate["failures"])) == [
+        "core.claim.quote",
+        "core.record.lapsed",
+    ]
+    assert [g["id"] for g in cast(list[Obj], document["goals"])] == ["nda:party_a"]
+
+
+def test_a_lapsed_acceptance_of_a_rule_keeps_the_goal_and_says_why(
+    tmp_path: Path,
+) -> None:
+    parts = Parts()
+    library, records = parts.no_form()
+    acceptance = parts.b.add_json(
+        parts.signoff(
+            {
+                "kind": "open_item",
+                "document": "nda",
+                "goal": "nda:rule:example.term-at-most-three-years",
+            },
+            valid_until="2020-01-01",
+        )
+    )
+    overrides, attestation = parts.variant(
+        NDA_TEXT.replace("3 years", "4 years"),
+        TERM_SHEET_TEXT.replace("3 years", "4 years"),
+        _four_years,
+    )
+    records["signoffs"] = [*records["signoffs"], acceptance]
+    records["attestations"] = [attestation]
+    parts.b.write(tmp_path, parts.bundle(records, library=library, **overrides))
+    document = cast(list[Obj], cast(Obj, check.check(tmp_path).verdict)["documents"])[0]
+    assert [g["id"] for g in cast(list[Obj], document["goals"])] == [
+        "nda:rule:example.term-at-most-three-years"
+    ]
+    assert _codes(cast(list[Obj], document["failures"])) == [
+        "core.record.lapsed",
+        "core.rule.false",
+    ]

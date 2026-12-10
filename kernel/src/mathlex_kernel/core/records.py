@@ -447,10 +447,11 @@ def deviation_signoff(
     document: str,
     records: Mapping[str, Obj],
     statuses: Mapping[str, Status],
-) -> str | None:
-    """The address of an in-force sign-off accepting this form deviation, if any."""
+) -> Status | None:
+    """The sign-off accepting this form deviation, in force if one is, else any match."""
+    found: Status | None = None
     for address, status in statuses.items():
-        if status.kind != "signoff" or not status.in_force:
+        if status.kind != "signoff":
             continue
         covers = cast(Obj, records[address]["covers"])
         if (
@@ -459,21 +460,25 @@ def deviation_signoff(
             and covers.get("at") == deviation.at
             and covers.get("text") == deviation.found
         ):
-            return address
-    return None
+            if status.in_force:
+                return status
+            found = found or status
+    return found
 
 
 def accepted_goals(
     document: str, records: Mapping[str, Obj], statuses: Mapping[str, Status]
-) -> dict[str, str]:
-    """Goal id to sign-off address, for open items a person accepted for a final (HR-4)."""
-    accepted: dict[str, str] = {}
+) -> dict[str, Status]:
+    """Goal id to the sign-off accepting it for a final (HR-4), in force if one is."""
+    accepted: dict[str, Status] = {}
     for address, status in statuses.items():
-        if status.kind != "signoff" or not status.in_force:
+        if status.kind != "signoff":
             continue
         covers = cast(Obj, records[address]["covers"])
         if covers["kind"] == "open_item" and covers["document"] == document:
-            accepted.setdefault(cast(str, covers["goal"]), address)
+            goal = cast(str, covers["goal"])
+            if status.in_force or goal not in accepted:
+                accepted[goal] = status
     return accepted
 
 

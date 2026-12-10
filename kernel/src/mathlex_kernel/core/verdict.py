@@ -390,13 +390,17 @@ def _document(run: Run, entry: Obj) -> Obj:
                 )
             )
     blocking = []
+    lapsed: list[Failure] = []
     for failure in failures:
         goal_id = _goal_id(document_id, failure)
+        status = None if goal_id is None else accepted.get(goal_id)
         if goal_id is None:
             blocking.append(failure)
-        elif goal_id in accepted:
-            run.relied_on[RECORD_LISTS["signoff"]].add(accepted[goal_id])
+        elif status is not None and status.in_force:
+            run.relied_on[RECORD_LISTS["signoff"]].add(status.address)
         else:
+            if status is not None:
+                lapsed.extend(status.failures)
             goals.append(
                 _goal(
                     goal_id,
@@ -406,6 +410,7 @@ def _document(run: Run, entry: Obj) -> Obj:
                     else None,
                 )
             )
+    failures.extend(lapsed)
     final = (
         not goals and not blocking and all(c["level"] != "Open" for c in certificates)
     )
@@ -442,10 +447,12 @@ def _form(
         accepted = records.deviation_signoff(
             failure, document_id, run.verified.records, statuses
         )
-        if accepted is None:
-            yield failure
-        else:
-            run.relied_on[RECORD_LISTS["signoff"]].add(accepted)
+        if accepted is not None and accepted.in_force:
+            run.relied_on[RECORD_LISTS["signoff"]].add(accepted.address)
+            continue
+        yield failure
+        if accepted is not None:
+            yield from accepted.failures
 
 
 def _goal_id(document_id: str, failure: Failure) -> str | None:
@@ -487,7 +494,7 @@ def _certificate(
     outcome: claims.Outcome,
     caps: dict[str, str],
     statuses: dict[str, records.Status],
-    accepted: dict[str, str],
+    accepted: dict[str, records.Status],
 ) -> Obj:
     evidence = cast(Obj, claim["evidence"])
     cited: dict[str, list[str]] = {
@@ -518,11 +525,14 @@ def _certificate(
     if outcome.failures:
         level = "Open"
         goal_id = f"{document_id}:{outcome.claim}"
-        if goal_id in accepted:
+        status = accepted.get(goal_id)
+        if status is not None and status.in_force:
             level = "Assumed"
             capped_by.append("accepted_open_item")
-            cited["signoffs"].append(accepted[goal_id])
-            run.relied_on[RECORD_LISTS["signoff"]].add(accepted[goal_id])
+            cited["signoffs"].append(status.address)
+            run.relied_on[RECORD_LISTS["signoff"]].add(status.address)
+        elif status is not None:
+            outcome.failures.extend(status.failures)
     certificate: Obj = {
         "claim": outcome.claim,
         "type": outcome.type,

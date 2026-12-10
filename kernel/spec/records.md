@@ -82,7 +82,9 @@ verdict applies the cap and makes the document Draft.
 
 A form deviation is accepted when an in-force sign-off covers `kind:
 deviation` for the document with the same `at` and `text` as the deviation's
-location and found text. An open item is accepted for a final (HR-4) when an
+location and found text. A matching sign-off that is not in force accepts
+nothing, and the verdict reports its failures beside the deviation (or the
+open item) it no longer covers, so a lapsed acceptance is never silent. An open item is accepted for a final (HR-4) when an
 in-force sign-off covers `kind: open_item` for the document with the goal's
 id; the verdict then makes that item Assumed with the sign-off as evidence.
 

@@ -264,14 +264,14 @@ def test_deviation_signoffs_and_accepted_goals() -> None:
         ),
         "sha256:" + "5" * 64: records.Status("sha256:" + "5" * 64, "assumption", ()),
     }
-    assert (
-        records.deviation_signoff(deviation, "nda", record_map, statuses)
-        == "sha256:" + "1" * 64
-    )
+    found = records.deviation_signoff(deviation, "nda", record_map, statuses)
+    assert found is not None
+    assert found.address == "sha256:" + "1" * 64
     assert records.deviation_signoff(deviation, "note", record_map, statuses) is None
-    assert records.accepted_goals("nda", record_map, statuses) == {
-        "nda:has_non_solicit": "sha256:" + "3" * 64
-    }
+    accepted = records.accepted_goals("nda", record_map, statuses)
+    assert accepted["nda:has_non_solicit"].address == "sha256:" + "3" * 64
+    assert accepted["nda:has_non_solicit"].in_force
+    assert not accepted["other"].in_force  # a lapsed acceptance is returned, not hidden
     assert records.accepted_goals("note", record_map, statuses) == {}
 
 
@@ -290,3 +290,23 @@ def test_malformed_policies_are_refused(data: Json, fragment: str) -> None:
 
 def test_kind_of() -> None:
     assert records.kind_of({"attestation": "1"}) == "attestation"
+
+
+def test_two_lapsed_acceptances_of_one_goal_keep_the_first() -> None:
+    first: dict[str, Json] = {
+        "signoff": "1",
+        "covers": {"kind": "open_item", "document": "nda", "goal": "nda:x"},
+    }
+    second: dict[str, Json] = dict(first)
+    lapsed = Failure("core.record.lapsed", "stale_source", "m")
+    record_map = {"sha256:" + "6" * 64: first, "sha256:" + "7" * 64: second}
+    statuses = {
+        "sha256:" + "6" * 64: records.Status(
+            "sha256:" + "6" * 64, "signoff", (lapsed,)
+        ),
+        "sha256:" + "7" * 64: records.Status(
+            "sha256:" + "7" * 64, "signoff", (lapsed,)
+        ),
+    }
+    accepted = records.accepted_goals("nda", record_map, statuses)
+    assert accepted["nda:x"].address == "sha256:" + "6" * 64
