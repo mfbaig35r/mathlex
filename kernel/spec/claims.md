@@ -77,7 +77,9 @@ nesting, ignoring run properties. Else `core.claim.copied`.
 
 **`embedded`.** The paragraph at `at` and the source paragraph at `object`
 must each hold exactly one embedded object, and the two hashes must be equal.
-Else `core.claim.embedded`, with the hashes expected and found.
+On either side, a section or a cell holding exactly one paragraph stands for
+that paragraph, so a tagged block around a picture is a valid location. Else
+`core.claim.embedded`, with the hashes expected and found.
 
 ## 4. Scope and dependencies
 

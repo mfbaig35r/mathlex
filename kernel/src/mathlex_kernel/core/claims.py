@@ -419,6 +419,9 @@ def _check_embedded(
 
 
 def _objects(node: model.Node | model.CellValue) -> list[str]:
+    """A paragraph's objects; a section or cell holding one paragraph stands for it."""
+    if isinstance(node, model.Section | model.Cell) and len(node.blocks) == 1:
+        node = node.blocks[0]
     return list(node.objects) if isinstance(node, model.Paragraph) else []
 
 

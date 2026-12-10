@@ -241,6 +241,47 @@ def test_embedded_objects_compared_by_hash() -> None:
     assert outcomes[1].failures[0].expected == "sha256:" + "2" * 64
 
 
+def test_an_embedded_object_in_a_tagged_block_is_located_by_the_block() -> None:
+    """A section or cell holding exactly one paragraph stands for that paragraph; a block
+    holding two paragraphs does not (M2, from the first producer's picture slots)."""
+    mark = "\ufffc"
+    picture = model.Paragraph(mark, (model.Run(mark),), objects=("sha256:" + "1" * 64,))
+    block = model.Section("tag:chart", (picture,))
+    two = model.Section(
+        "tag:two", (picture, model.Paragraph("note", (model.Run("note"),)))
+    )
+    here = model.Document(
+        "t",
+        (model.Part("body", (block, two)),),
+        anchors=(
+            model.Anchor("tag:chart", ("body", "section", 0)),
+            model.Anchor("tag:two", ("body", "section", 1)),
+        ),
+    )
+    source = model.Document("t", (model.Part("body", (picture,)),))
+    address = "sha256:" + "c" * 64
+
+    def embedded(claim_id: str, anchor: str) -> dict[str, Json]:
+        return {
+            "id": claim_id,
+            "type": "embedded",
+            "kind": "core.picture",
+            "at": {"anchor": anchor},
+            "evidence": {"source": address, "object": {"path": ["body", "p", 0]}},
+        }
+
+    ir: dict[str, Json] = {
+        "claims": [embedded("chart", "tag:chart"), embedded("two", "tag:two")]
+    }
+    outcomes = claims.check_document(ir, here, {address: source}, {})
+    assert outcomes[0].failures == []
+    assert [f.code for f in outcomes[1].failures] == ["core.claim.embedded"]
+    assert (outcomes[1].failures[0].expected, outcomes[1].failures[0].found) == (
+        "1",
+        "0",
+    )
+
+
 def test_copied_or_embedded_with_missing_own_location_reports_only_location() -> None:
     document = text.read(b"x")
     source = text.read(b"x")
