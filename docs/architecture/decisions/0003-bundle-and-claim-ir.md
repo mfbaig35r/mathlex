@@ -1,6 +1,7 @@
 # 0003. Bundles and the claim IR
 
-Status: Accepted (2026-12-09, Fahad Baig)
+Status: Accepted (2026-12-09, Fahad Baig). Amendment 1 Accepted 2026-12-09 by
+Fahad Baig.
 
 ## Decision
 
@@ -44,3 +45,33 @@ Status: Accepted (2026-12-09, Fahad Baig)
   origin text becomes the quote).
 - Every schema change is reviewed against the producer list in architecture
   §11, so the IR does not drift towards one producer's shape.
+
+## Amendment 1: what M1 added to the published schemas (Accepted 2026-12-09)
+
+Two changes were made to the schemas while building M1, each because the
+kernel needed it and nothing in the design said otherwise. Both are published
+interface (ADR 0012) and are recorded here so the ADR matches the schemas.
+
+- **The manifest carries the package's content.** `manifest.v1.json` gains
+  `types` (name, `definition` blob, optional `form`, `form_media_type` and
+  `form_spec` blobs), `sets` (name, `definition` blob) and `policy` (a blob).
+  A document type `name@version` is defined by the listed package with that
+  version and a matching `types` entry; the bundle stage reads these blobs with
+  the rest. An approval already signs the manifest hash, so it covers the type
+  definitions too. The key is `definition`, not `schema`, because pydantic
+  reserves `schema` on its models.
+- **Repeating claims.** `claim_id` and `claim_ref` in `common.v1.json` accept
+  an index segment: `unit[0].rent` is the first instance of a type's
+  `unit[].rent`, which is how the schema-and-rules stage counts repeats
+  (`kernel/spec/schema-rules.md` §1). The IR schema had never allowed the
+  bracket; the corpus found the gap.
+
+Also recorded: `error_class` gained `bundle` (failures before any claim is
+checked) in PR 1.2 and `rule` (a library rule that does not hold) in PR 1.10,
+making seven classes against the five the requirements name.
+
+**Consequences.** `mathlex.ir` mirrors all three, and the two-way schema
+agreement test holds. A producer that emitted `base.0.rent` or carried types
+outside the manifest never existed, so nothing breaks; the universality
+check (architecture §11) was applied: a non-docx producer and a non-finance
+type use the same mechanisms, and the corpus's NDA is one.

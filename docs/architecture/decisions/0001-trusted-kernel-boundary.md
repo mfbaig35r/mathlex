@@ -1,7 +1,8 @@
 # 0001. The trusted kernel boundary
 
 Status: Accepted (2026-12-09, Fahad Baig). Amendment 1 (core budget 4,000)
-Accepted 2026-12-09 by Fahad Baig.
+Accepted 2026-12-09 by Fahad Baig. Amendment 2 (core budget 4,500) Accepted
+2026-12-09 by Fahad Baig at the M1 exit review.
 
 ## Context
 
@@ -30,7 +31,7 @@ the draft matches its evidence, and the engine is about 10,000 lines.
   bundle.
 - It uses **only the Python standard library**. CI fails on any other import.
 - **Size budgets**, counted as Python lines excluding tests, blank lines and
-  comments: **core 4,000 (Amendment 1; 2,500 as first accepted); docx reader
+  comments: **core 4,500 (Amendment 2; 4,000 under Amendment 1; 2,500 as first accepted); docx reader
   900; xlsx reader 300; text reader 150; html reader 600** (M6). CI reports every count on every PR and fails above a
   budget. Raising a budget needs an ADR.
 - A bundle's **trusted base** is the core plus the readers it uses, and the
@@ -108,3 +109,53 @@ and readable; making it smaller would make it worse.
 of one). Move the formatting operations (money words, ordinals, date
 patterns) out of the kernel into library data (rejected: ADR 0005 keeps every
 operation in the kernel so two kernels implement one specification).
+
+## Amendment 2: the core budget at the M1 exit (Accepted 2026-12-09)
+
+**What happened.** Amendment 1 estimated the M1 exit count at about 3,350 and
+set 4,000 to cover M1 and M3 with headroom. The real count at the M1 exit is
+**4,000 exactly**, reached only after three one-line helpers were inlined to
+stay under. The estimate was wrong in three places: the verdict stage took
+518 lines against 300 (readers by media type, the library resolved from the
+manifest, caps, accepted open items, the set verdict); records took 412
+against 200 (binding to every hash, policy, quotes, coverage, source
+currency, deviation and open-item acceptance); rules took 185 against 150.
+The stages that were estimated from existing specifications (claims, forms)
+came in close.
+
+**The counts at the M1 exit**, in counted lines:
+
+| Module | Lines | What it is |
+|---|---|---|
+| `core/prelude.py` | 638 | every derivation operation and its type rule (ADR 0005) |
+| `core/verdict.py` | 518 | levels, status, goals, certificates, the set, the verdict |
+| `core/records.py` | 412 | records in force, binding, policy, quotes, coverage, source currency |
+| `core/claims.py` | 411 | location, shown text, evidence by type, normalizations, cycles |
+| `core/forms.py` | 390 | the form-text check |
+| `core/bundle.py` | 378 | bundle loading and verification, library blobs, approvals |
+| `core/model.py` | 300 | the abstract document model, paths, JSON form |
+| `core/schema.py` | 229 | the JSON Schema subset validator |
+| `core/rules.py` | 185 | type schema, obligations, rules |
+| `core/derive.py` | 158 | the derivation engine |
+| `core/canonical.py` | 127 | canonical JSON and content addresses |
+| `core/opc.py` | 116 | the OPC container shared by docx and xlsx |
+| `core/values.py` | 73 | derivation values and types |
+| `core/failures.py` | 33 | ERR-1 records |
+| glue | 32 | package, `check`, entry point |
+| **total** | **4,000** | |
+
+**What still has to land in core.** A `capped_by` field on certificates, so a
+claim capped at Assumed says why (about 15 lines; found by the first live MCP
+session). The presentation step (K-11, architecture §4 step 8), estimated at
+300 in Amendment 1 and not yet written. Together about 4,300.
+
+**Decision.** The core budget becomes **4,500 lines**: the two known
+additions with roughly 200 lines of headroom. The figure has now been reset
+twice, both times with the count in hand. The lesson is that the budget is a
+reporting device, not the guarantee: the guarantee that the kernel stays
+small enough to trust is that a second, independent kernel (M8) must agree
+with it on the whole corpus, and 4,500 lines of table-driven Python is still a
+kernel one engineer can audit in a week.
+
+**What does not change.** Everything in Amendment 1's "what does not change",
+and the rule that the budget is raised by ADR and never by compressing code.

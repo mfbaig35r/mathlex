@@ -246,7 +246,7 @@ but the call is Fahad's.
 | D6 | Which model providers and endpoints are built first? | M7 | Whatever the firm already has approved. Never a provider a client's terms exclude. |
 | D7 | The second practice area for M6 | M6 | Commercial contracts against a playbook (NDA/MSA), because openly licensed standard forms make a corpus with no client data. |
 | D8 | Production deployment | M10 | Alongside the first producer, on whatever cloud subscription the firm running it approves. |
-| D9 | Accept the kernel budgets in ADR 0001 | M0 | **Decided 2026-12-09: accepted.** **Amendment 1 accepted the same evening: core 4,000 (ADR 0001).** Core 2,500; docx 900; xlsx 300; text 150; html 600, with `explain` outside the kernel, the core count reviewed at the M1 exit, and a docx raise expected by ADR at M3 when numbering and styles land. |
+| D9 | Accept the kernel budgets in ADR 0001 | M0 | **Decided 2026-12-09: accepted.** **Amendment 1 accepted the same evening: core 4,000; Amendment 2 at the M1 exit review: core 4,500 (ADR 0001).** Core 2,500; docx 900; xlsx 300; text 150; html 600, with `explain` outside the kernel, the core count reviewed at the M1 exit, and a docx raise expected by ADR at M3 when numbering and styles land. |
 | D10 | Which MCP hosts first, and is Harvey one of them? | M4 | **Decided 2026-12-09: accepted as recommended.** Claude Code and Claude Desktop through the local mode from M1; the first producer's assistant through the remote mode in M4. Confirm whether Harvey can act as an MCP client and on what terms before M4; if not, Harvey receives goal lists and explanations as documents through its upload path. |
 
 ## Requirements traceability
