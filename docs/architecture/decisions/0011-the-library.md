@@ -1,6 +1,7 @@
 # 0011. The Mathlex Library
 
-Status: Accepted (2026-12-09, Fahad Baig)
+Status: Accepted (2026-12-09, Fahad Baig). Amendment 1 (D2: approvers)
+Accepted 2026-12-10 by Fahad Baig.
 
 ## Context
 
@@ -48,3 +49,15 @@ differently.
   design is wrong.
 - The library's quality is measured like Mathlib's: coverage of document
   types, and examples that pass.
+
+## Amendment 1: D2 decided (Accepted 2026-12-10)
+
+Who approves shared library packages: **two named lawyers per namespace**,
+enrolled under ADR 0015's two-person rule, each accountable for an approval as
+a signing partner is for a signature; `core` and the public-form packages need
+both. The people are named in M3, when the library repository exists and two
+people have agreed to be named; until then Fahad approves synthetic and public
+packages as rehearsal, which cannot make a real final (ADR 0013). **The
+pushback Fahad heard:** naming is the hard part and this defers it; there is
+no honest alternative, since an approver who has not agreed to be accountable
+is a name on a list, and the authority warrants process (ADR 0015).

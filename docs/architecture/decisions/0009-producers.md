@@ -1,6 +1,7 @@
 # 0009. Producers, and the first one
 
-Status: Accepted (2026-12-09, Fahad Baig)
+Status: Accepted (2026-12-09, Fahad Baig). Amendment 1 (D3: gating finals)
+Accepted 2026-12-10 by Fahad Baig.
 
 ## Context
 
@@ -63,3 +64,21 @@ Its name, its organisation and its clients never appear in this repository.
   the kernel checks them. That is the M5 untrusted-elaborator case arriving
   earlier through a different door, and it is why the IR must be writable by
   something that is not the first producer.
+
+## Amendment 1: D3 decided (Accepted 2026-12-10)
+
+The first producer **requires a Final-eligible verdict before making a
+final, once the M2 gate passes** on its three exported deals. One escape, and
+it is never silent: a final made without a final-eligible verdict needs a
+sign-off of a new kind, **`final_without_verdict`**, by an approver, naming
+the document and the reason, rostered by the authority like any sign-off and
+shown in the verdict's relied-on records and in the gate report. Until the
+gate passes, finals stay ungated and the verdict is shown beside them.
+
+The new coverage kind is a records-schema change (`covers.kind`), made before
+publication (D1) so the published standard carries the escape its first
+adopter will use. Every such override is a data point: it is how the Open
+rate on real deals becomes visible. **The pushback Fahad heard:** gating
+finals on a checker that has never seen a real deal would block deliveries for
+reasons the kernel got wrong; the gate must pass first, and the escape must
+carry a name.
