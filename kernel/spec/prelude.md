@@ -1,7 +1,8 @@
 # The derivation language and its prelude
 
 Status: part 1 specified 2026-12-09 (M1 PR 1.6): values, arithmetic, logic,
-text. Part 2 (money, numbers, dates, choices) follows in PR 1.7. Implements
+text. Part 2 specified 2026-12-09 (M1 PR 1.7): money, numbers, dates,
+choices. Implements
 ADR 0005 and architecture §8. Reference implementation:
 `mathlex_kernel.core.derive`. Vectors: `vectors/prelude/`.
 
@@ -55,7 +56,8 @@ malformed option is `option`.
 first, left to right) and every error names a JSON pointer into the
 expression (`/args/1/args/0`). An expression that does not check never
 evaluates, so evaluation errors are only `division_by_zero`, `overflow`,
-`text_range` and `empty`.
+`text_range`, `empty`, `parse` (text that is not the number or date it should
+be) and `domain` (a value outside what the operation is defined for).
 
 ## 3. Arithmetic
 
@@ -118,11 +120,62 @@ digits; anything else (apostrophes, spaces, hyphens, punctuation) ends a
 word. Only a word's first character is upper-cased, and only if it is a
 letter.
 
-## 7. Vectors
+## 7. Money and numbers
 
-`vectors/prelude/part1.json` holds cases with a `name`, an `expression`, an
-optional `scope` (`quote` text and `claims` as a map of reference to typed
-value), and either `result` (a typed value) or `error` (a code). Error cases
-may also give `path`, the JSON pointer the error must name. A kernel passes
-when checking and evaluating each expression gives exactly the result or
-exactly the error.
+These operations take a **number or a text**. A text is parsed as a number:
+optional parentheses or a leading minus for negative, an optional `$`, `€`
+or `£`, digits with optional grouping commas, an optional fraction. Anything
+else is `parse`. Operations that need a whole number give `domain` for a
+fraction.
+
+| Operation | Arguments and options | Result |
+|---|---|---|
+| `core.money` | 1 number or text; `opts.symbol` text (default `$`), `opts.cents` bool (default true) | the amount rounded half-even to cents (or whole units when `cents` is false), digits grouped in threes with commas, the symbol before the digits and a leading `-` for negatives: `-$1,234.57`, `$1,234` |
+| `core.money_words` | 1 number or text; `opts.unit` text (default `Dollars`) | the amount rounded half-even to cents, as `<Integer Words> <unit> and <cents>/100` with every word capitalised, including after hyphens: `One Thousand Two Hundred Thirty-Four Dollars and 56/100`; negative is `domain` |
+| `core.integer_words` | 1 whole number or text | American English words, lower case, no `and`, hyphenated tens: `one hundred twenty-three million four hundred fifty-six thousand seven hundred eighty-nine`; scales to quadrillion; `0` is `zero`; negative or ≥ 10^18 is `domain` |
+| `core.ordinal` | 1 whole number ≥ 1 or text; `opts.words` bool (default false) | `1st`, `2nd`, `3rd`, `4th`, `11th`, `12th`, `13th`, `21st`, `111th`; with `words`, the integer words with the last word made ordinal: `first`, `second`, `third`, `fifth`, `eighth`, `ninth`, `twelfth`, `twentieth`, `twenty-first`, `one hundredth`; 0 or less is `domain` |
+| `core.percent` | 1 number or text, a fraction; `opts.places` integer ≥ 0 (default 2), `opts.mode` | the fraction times 100, rounded to `places` by `mode`, with `%`: `0.0525` → `5.25%` |
+| `core.integer` | 1 number or text | the whole number it denotes, as a number with no scale: `"1,250,000"` → `1250000`; a fraction is `domain` |
+
+## 8. Dates
+
+Dates are calendar dates. Patterns are a closed set; adding one is a kernel
+change. Month names are English and matched without regard to case when
+parsing.
+
+| Pattern | Form | Parse | Format |
+|---|---|---|---|
+| `iso` | `2026-12-09` | yes (default) | yes (default) |
+| `us` | `12/9/2026`, one or two digits for month and day | yes | yes, no padding |
+| `us_padded` | `12/09/2026` | no | yes |
+| `long` | `December 9, 2026` | yes | yes |
+| `day_month_long` | `9 December 2026` | yes | yes |
+| `legal` | `the 9th day of December, 2026` | no | yes |
+
+| Operation | Arguments and options | Result |
+|---|---|---|
+| `core.parse_date` | 1 text; `opts.pattern` | the date; surrounding ASCII whitespace is ignored; text that does not match, or names a day that does not exist, is `parse` |
+| `core.date_format` | 1 date; `opts.pattern` | the text |
+| `core.add_days` | a date and a whole number | the date that many days later (earlier when negative) |
+| `core.add_months` | a date and a whole number; `opts.end_of_month` `clamp` (default) or `preserve` | the same day of the month that many months later, clamped to the target month's last day when it has fewer days; with `preserve`, a date that is the last day of its month lands on the last day of the target month (`2026-02-28` + 1 → `2026-03-31`) |
+| `core.add_business_days` | a date and a whole number; `opts.calendar` list of ISO dates (holidays, default none), `opts.weekend` list of `mon`..`sun` (default `sat`, `sun`) | the date reached by stepping one day at a time, counting only days that are neither weekend nor holiday, for the absolute count, forward or backward; 0 is the date itself whatever day it is; more than 36,500 is `domain` |
+| `core.day_count` | two dates; `opts.convention` `actual` (default) or `30/360` | `actual`: the signed number of days from the first to the second; `30/360`: with d1 = min(day1, 30) and d2 = min(day2, 30) when d1 is 30 (else day2), the value 360 × Δyears + 30 × Δmonths + (d2 − d1) |
+
+## 9. Choices
+
+| Operation | Arguments and options | Result |
+|---|---|---|
+| `core.option` | 1 text; `opts.choices` non-empty list of texts | the text, when it is one of the choices; else `domain` |
+| `core.yes_no` | 1 bool; `opts.yes` text (default `Yes`), `opts.no` text (default `No`) | the chosen word |
+| `core.present` | 1 text | true when the text is not empty after trimming ASCII whitespace |
+| `core.absent` | 1 text | the opposite |
+
+## 10. Vectors
+
+`vectors/prelude/part1.json` (sections 3 to 6) and `part2.json` (sections 7
+to 9) hold cases with a `name`, an `expression`, an optional `scope` (`quote`
+text and `claims` as a map of reference to typed value), and either `result`
+(a typed value) or `error` (a code). Error cases may also give `path`, the
+JSON pointer the error must name. A kernel passes when checking and
+evaluating each expression gives exactly the result or exactly the error.
+Every prelude operation appears in at least one case.

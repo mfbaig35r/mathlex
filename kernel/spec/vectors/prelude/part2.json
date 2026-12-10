@@ -1,0 +1,2398 @@
+{
+  "spec": "prelude.md",
+  "cases": [
+    {
+      "name": "money from a number",
+      "expression": {
+        "op": "core.money",
+        "args": [
+          {
+            "number": "4250000"
+          }
+        ]
+      },
+      "result": {
+        "text": "$4,250,000.00"
+      }
+    },
+    {
+      "name": "money from a quoted text",
+      "expression": {
+        "op": "core.money",
+        "args": [
+          {
+            "quote": true
+          }
+        ],
+        "opts": {
+          "cents": true
+        }
+      },
+      "scope": {
+        "quote": "4250000"
+      },
+      "result": {
+        "text": "$4,250,000.00"
+      }
+    },
+    {
+      "name": "money drops extra scale",
+      "expression": {
+        "op": "core.money",
+        "args": [
+          {
+            "number": "62500.0000"
+          }
+        ]
+      },
+      "result": {
+        "text": "$62,500.00"
+      }
+    },
+    {
+      "name": "money without cents rounds half even",
+      "expression": {
+        "op": "core.money",
+        "args": [
+          {
+            "number": "1234.5"
+          }
+        ],
+        "opts": {
+          "cents": false
+        }
+      },
+      "result": {
+        "text": "$1,234"
+      }
+    },
+    {
+      "name": "money negative",
+      "expression": {
+        "op": "core.money",
+        "args": [
+          {
+            "number": "-1234.567"
+          }
+        ]
+      },
+      "result": {
+        "text": "-$1,234.57"
+      }
+    },
+    {
+      "name": "money with another symbol",
+      "expression": {
+        "op": "core.money",
+        "args": [
+          {
+            "number": "1000"
+          }
+        ],
+        "opts": {
+          "symbol": "\u20ac"
+        }
+      },
+      "result": {
+        "text": "\u20ac1,000.00"
+      }
+    },
+    {
+      "name": "money parses parentheses as negative",
+      "expression": {
+        "op": "core.money",
+        "args": [
+          {
+            "text": "(1,234.56)"
+          }
+        ]
+      },
+      "result": {
+        "text": "-$1,234.56"
+      }
+    },
+    {
+      "name": "money parses a formatted amount",
+      "expression": {
+        "op": "core.money",
+        "args": [
+          {
+            "text": "$4,250,000.00"
+          }
+        ]
+      },
+      "result": {
+        "text": "$4,250,000.00"
+      }
+    },
+    {
+      "name": "money zero",
+      "expression": {
+        "op": "core.money",
+        "args": [
+          {
+            "number": "0"
+          }
+        ]
+      },
+      "result": {
+        "text": "$0.00"
+      }
+    },
+    {
+      "name": "money half even at the cent",
+      "expression": {
+        "op": "core.money",
+        "args": [
+          {
+            "number": "0.025"
+          }
+        ]
+      },
+      "result": {
+        "text": "$0.02"
+      }
+    },
+    {
+      "name": "money half even rounds up when odd",
+      "expression": {
+        "op": "core.money",
+        "args": [
+          {
+            "number": "0.015"
+          }
+        ]
+      },
+      "result": {
+        "text": "$0.02"
+      }
+    },
+    {
+      "name": "money from bad text",
+      "expression": {
+        "op": "core.money",
+        "args": [
+          {
+            "text": "about a million"
+          }
+        ]
+      },
+      "error": "parse",
+      "path": ""
+    },
+    {
+      "name": "money from a bool",
+      "expression": {
+        "op": "core.money",
+        "args": [
+          {
+            "bool": true
+          }
+        ]
+      },
+      "error": "type"
+    },
+    {
+      "name": "money cents must be a flag",
+      "expression": {
+        "op": "core.money",
+        "args": [
+          {
+            "number": "1"
+          }
+        ],
+        "opts": {
+          "cents": "yes"
+        }
+      },
+      "error": "option"
+    },
+    {
+      "name": "money symbol must be text",
+      "expression": {
+        "op": "core.money",
+        "args": [
+          {
+            "number": "1"
+          }
+        ],
+        "opts": {
+          "symbol": 1
+        }
+      },
+      "error": "option"
+    },
+    {
+      "name": "money words",
+      "expression": {
+        "op": "core.money_words",
+        "args": [
+          {
+            "number": "4250000"
+          }
+        ]
+      },
+      "result": {
+        "text": "Four Million Two Hundred Fifty Thousand Dollars and 00/100"
+      }
+    },
+    {
+      "name": "money words with cents and a hyphen",
+      "expression": {
+        "op": "core.money_words",
+        "args": [
+          {
+            "number": "1234.56"
+          }
+        ]
+      },
+      "result": {
+        "text": "One Thousand Two Hundred Thirty-Four Dollars and 56/100"
+      }
+    },
+    {
+      "name": "money words below one",
+      "expression": {
+        "op": "core.money_words",
+        "args": [
+          {
+            "number": "0.5"
+          }
+        ]
+      },
+      "result": {
+        "text": "Zero Dollars and 50/100"
+      }
+    },
+    {
+      "name": "money words from text in another unit",
+      "expression": {
+        "op": "core.money_words",
+        "args": [
+          {
+            "text": "1,000,000"
+          }
+        ],
+        "opts": {
+          "unit": "Euros"
+        }
+      },
+      "result": {
+        "text": "One Million Euros and 00/100"
+      }
+    },
+    {
+      "name": "money words round to the cent first",
+      "expression": {
+        "op": "core.money_words",
+        "args": [
+          {
+            "number": "99.995"
+          }
+        ]
+      },
+      "result": {
+        "text": "One Hundred Dollars and 00/100"
+      }
+    },
+    {
+      "name": "money words of a negative amount",
+      "expression": {
+        "op": "core.money_words",
+        "args": [
+          {
+            "number": "-1"
+          }
+        ]
+      },
+      "error": "domain",
+      "path": ""
+    },
+    {
+      "name": "money words beyond quadrillions",
+      "expression": {
+        "op": "core.money_words",
+        "args": [
+          {
+            "number": "1000000000000000000"
+          }
+        ]
+      },
+      "error": "domain"
+    },
+    {
+      "name": "integer words zero",
+      "expression": {
+        "op": "core.integer_words",
+        "args": [
+          {
+            "number": "0"
+          }
+        ]
+      },
+      "result": {
+        "text": "zero"
+      }
+    },
+    {
+      "name": "integer words teens",
+      "expression": {
+        "op": "core.integer_words",
+        "args": [
+          {
+            "number": "15"
+          }
+        ]
+      },
+      "result": {
+        "text": "fifteen"
+      }
+    },
+    {
+      "name": "integer words tens",
+      "expression": {
+        "op": "core.integer_words",
+        "args": [
+          {
+            "number": "20"
+          }
+        ]
+      },
+      "result": {
+        "text": "twenty"
+      }
+    },
+    {
+      "name": "integer words hyphenated",
+      "expression": {
+        "op": "core.integer_words",
+        "args": [
+          {
+            "number": "21"
+          }
+        ]
+      },
+      "result": {
+        "text": "twenty-one"
+      }
+    },
+    {
+      "name": "integer words hundreds",
+      "expression": {
+        "op": "core.integer_words",
+        "args": [
+          {
+            "number": "115"
+          }
+        ]
+      },
+      "result": {
+        "text": "one hundred fifteen"
+      }
+    },
+    {
+      "name": "integer words thousands from text",
+      "expression": {
+        "op": "core.integer_words",
+        "args": [
+          {
+            "text": "1,250"
+          }
+        ]
+      },
+      "result": {
+        "text": "one thousand two hundred fifty"
+      }
+    },
+    {
+      "name": "integer words millions",
+      "expression": {
+        "op": "core.integer_words",
+        "args": [
+          {
+            "number": "2000001"
+          }
+        ]
+      },
+      "result": {
+        "text": "two million one"
+      }
+    },
+    {
+      "name": "integer words long",
+      "expression": {
+        "op": "core.integer_words",
+        "args": [
+          {
+            "number": "123456789"
+          }
+        ]
+      },
+      "result": {
+        "text": "one hundred twenty-three million four hundred fifty-six thousand seven hundred eighty-nine"
+      }
+    },
+    {
+      "name": "integer words largest",
+      "expression": {
+        "op": "core.integer_words",
+        "args": [
+          {
+            "number": "999999999999999999"
+          }
+        ]
+      },
+      "result": {
+        "text": "nine hundred ninety-nine quadrillion nine hundred ninety-nine trillion nine hundred ninety-nine billion nine hundred ninety-nine million nine hundred ninety-nine thousand nine hundred ninety-nine"
+      }
+    },
+    {
+      "name": "integer words of a fraction",
+      "expression": {
+        "op": "core.integer_words",
+        "args": [
+          {
+            "number": "3.5"
+          }
+        ]
+      },
+      "error": "domain"
+    },
+    {
+      "name": "integer words of a negative",
+      "expression": {
+        "op": "core.integer_words",
+        "args": [
+          {
+            "number": "-1"
+          }
+        ]
+      },
+      "error": "domain"
+    },
+    {
+      "name": "integer words too large",
+      "expression": {
+        "op": "core.integer_words",
+        "args": [
+          {
+            "number": "1000000000000000000"
+          }
+        ]
+      },
+      "error": "domain"
+    },
+    {
+      "name": "ordinal suffixes",
+      "expression": {
+        "op": "core.concat",
+        "args": [
+          {
+            "op": "core.ordinal",
+            "args": [
+              {
+                "number": "1"
+              }
+            ]
+          },
+          {
+            "text": " "
+          },
+          {
+            "op": "core.ordinal",
+            "args": [
+              {
+                "number": "2"
+              }
+            ]
+          },
+          {
+            "text": " "
+          },
+          {
+            "op": "core.ordinal",
+            "args": [
+              {
+                "number": "3"
+              }
+            ]
+          },
+          {
+            "text": " "
+          },
+          {
+            "op": "core.ordinal",
+            "args": [
+              {
+                "number": "4"
+              }
+            ]
+          },
+          {
+            "text": " "
+          },
+          {
+            "op": "core.ordinal",
+            "args": [
+              {
+                "number": "11"
+              }
+            ]
+          },
+          {
+            "text": " "
+          },
+          {
+            "op": "core.ordinal",
+            "args": [
+              {
+                "number": "12"
+              }
+            ]
+          },
+          {
+            "text": " "
+          },
+          {
+            "op": "core.ordinal",
+            "args": [
+              {
+                "number": "13"
+              }
+            ]
+          },
+          {
+            "text": " "
+          },
+          {
+            "op": "core.ordinal",
+            "args": [
+              {
+                "number": "21"
+              }
+            ]
+          },
+          {
+            "text": " "
+          },
+          {
+            "op": "core.ordinal",
+            "args": [
+              {
+                "number": "22"
+              }
+            ]
+          },
+          {
+            "text": " "
+          },
+          {
+            "op": "core.ordinal",
+            "args": [
+              {
+                "number": "101"
+              }
+            ]
+          },
+          {
+            "text": " "
+          },
+          {
+            "op": "core.ordinal",
+            "args": [
+              {
+                "number": "111"
+              }
+            ]
+          },
+          {
+            "text": " "
+          },
+          {
+            "op": "core.ordinal",
+            "args": [
+              {
+                "number": "112"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "text": "1st 2nd 3rd 4th 11th 12th 13th 21st 22nd 101st 111th 112th"
+      }
+    },
+    {
+      "name": "ordinal words",
+      "expression": {
+        "op": "core.ordinal",
+        "args": [
+          {
+            "number": "1"
+          }
+        ],
+        "opts": {
+          "words": true
+        }
+      },
+      "result": {
+        "text": "first"
+      }
+    },
+    {
+      "name": "ordinal words second third fifth",
+      "expression": {
+        "op": "core.format",
+        "args": [
+          {
+            "op": "core.ordinal",
+            "args": [
+              {
+                "number": "2"
+              }
+            ],
+            "opts": {
+              "words": true
+            }
+          },
+          {
+            "op": "core.ordinal",
+            "args": [
+              {
+                "number": "3"
+              }
+            ],
+            "opts": {
+              "words": true
+            }
+          },
+          {
+            "op": "core.ordinal",
+            "args": [
+              {
+                "number": "5"
+              }
+            ],
+            "opts": {
+              "words": true
+            }
+          },
+          {
+            "op": "core.ordinal",
+            "args": [
+              {
+                "number": "8"
+              }
+            ],
+            "opts": {
+              "words": true
+            }
+          },
+          {
+            "op": "core.ordinal",
+            "args": [
+              {
+                "number": "9"
+              }
+            ],
+            "opts": {
+              "words": true
+            }
+          },
+          {
+            "op": "core.ordinal",
+            "args": [
+              {
+                "number": "12"
+              }
+            ],
+            "opts": {
+              "words": true
+            }
+          }
+        ],
+        "opts": {
+          "pattern": "{a} {b} {c} {d} {e} {f}",
+          "names": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f"
+          ]
+        }
+      },
+      "result": {
+        "text": "second third fifth eighth ninth twelfth"
+      }
+    },
+    {
+      "name": "ordinal words tens and compounds",
+      "expression": {
+        "op": "core.format",
+        "args": [
+          {
+            "op": "core.ordinal",
+            "args": [
+              {
+                "number": "20"
+              }
+            ],
+            "opts": {
+              "words": true
+            }
+          },
+          {
+            "op": "core.ordinal",
+            "args": [
+              {
+                "number": "21"
+              }
+            ],
+            "opts": {
+              "words": true
+            }
+          },
+          {
+            "op": "core.ordinal",
+            "args": [
+              {
+                "number": "30"
+              }
+            ],
+            "opts": {
+              "words": true
+            }
+          },
+          {
+            "op": "core.ordinal",
+            "args": [
+              {
+                "number": "100"
+              }
+            ],
+            "opts": {
+              "words": true
+            }
+          },
+          {
+            "op": "core.ordinal",
+            "args": [
+              {
+                "number": "101"
+              }
+            ],
+            "opts": {
+              "words": true
+            }
+          },
+          {
+            "op": "core.ordinal",
+            "args": [
+              {
+                "number": "112"
+              }
+            ],
+            "opts": {
+              "words": true
+            }
+          },
+          {
+            "op": "core.ordinal",
+            "args": [
+              {
+                "number": "1000"
+              }
+            ],
+            "opts": {
+              "words": true
+            }
+          }
+        ],
+        "opts": {
+          "pattern": "{a}|{b}|{c}|{d}|{e}|{f}|{g}",
+          "names": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g"
+          ]
+        }
+      },
+      "result": {
+        "text": "twentieth|twenty-first|thirtieth|one hundredth|one hundred first|one hundred twelfth|one thousandth"
+      }
+    },
+    {
+      "name": "ordinal of zero",
+      "expression": {
+        "op": "core.ordinal",
+        "args": [
+          {
+            "number": "0"
+          }
+        ]
+      },
+      "error": "domain"
+    },
+    {
+      "name": "ordinal of a fraction",
+      "expression": {
+        "op": "core.ordinal",
+        "args": [
+          {
+            "number": "2.5"
+          }
+        ]
+      },
+      "error": "domain"
+    },
+    {
+      "name": "ordinal words option must be a flag",
+      "expression": {
+        "op": "core.ordinal",
+        "args": [
+          {
+            "number": "2"
+          }
+        ],
+        "opts": {
+          "words": 1
+        }
+      },
+      "error": "option"
+    },
+    {
+      "name": "percent default places",
+      "expression": {
+        "op": "core.percent",
+        "args": [
+          {
+            "number": "0.0525"
+          }
+        ]
+      },
+      "result": {
+        "text": "5.25%"
+      }
+    },
+    {
+      "name": "percent one place half even",
+      "expression": {
+        "op": "core.percent",
+        "args": [
+          {
+            "number": "0.0525"
+          }
+        ],
+        "opts": {
+          "places": 1
+        }
+      },
+      "result": {
+        "text": "5.2%"
+      }
+    },
+    {
+      "name": "percent one place half up",
+      "expression": {
+        "op": "core.percent",
+        "args": [
+          {
+            "number": "0.0525"
+          }
+        ],
+        "opts": {
+          "places": 1,
+          "mode": "half_up"
+        }
+      },
+      "result": {
+        "text": "5.3%"
+      }
+    },
+    {
+      "name": "percent pads places",
+      "expression": {
+        "op": "core.percent",
+        "args": [
+          {
+            "number": "0.05"
+          }
+        ]
+      },
+      "result": {
+        "text": "5.00%"
+      }
+    },
+    {
+      "name": "percent zero places",
+      "expression": {
+        "op": "core.percent",
+        "args": [
+          {
+            "number": "0.05"
+          }
+        ],
+        "opts": {
+          "places": 0
+        }
+      },
+      "result": {
+        "text": "5%"
+      }
+    },
+    {
+      "name": "percent of one",
+      "expression": {
+        "op": "core.percent",
+        "args": [
+          {
+            "number": "1"
+          }
+        ]
+      },
+      "result": {
+        "text": "100.00%"
+      }
+    },
+    {
+      "name": "percent from text",
+      "expression": {
+        "op": "core.percent",
+        "args": [
+          {
+            "text": "0.0005"
+          }
+        ]
+      },
+      "result": {
+        "text": "0.05%"
+      }
+    },
+    {
+      "name": "percent negative",
+      "expression": {
+        "op": "core.percent",
+        "args": [
+          {
+            "number": "-0.1"
+          }
+        ]
+      },
+      "result": {
+        "text": "-10.00%"
+      }
+    },
+    {
+      "name": "percent places must not be negative",
+      "expression": {
+        "op": "core.percent",
+        "args": [
+          {
+            "number": "0.1"
+          }
+        ],
+        "opts": {
+          "places": -1
+        }
+      },
+      "error": "option"
+    },
+    {
+      "name": "integer from grouped text",
+      "expression": {
+        "op": "core.integer",
+        "args": [
+          {
+            "text": "1,250,000"
+          }
+        ]
+      },
+      "result": {
+        "number": "1250000"
+      }
+    },
+    {
+      "name": "integer from a plain quote",
+      "expression": {
+        "op": "core.integer",
+        "args": [
+          {
+            "quote": true
+          }
+        ]
+      },
+      "scope": {
+        "quote": "4250000"
+      },
+      "result": {
+        "number": "4250000"
+      }
+    },
+    {
+      "name": "integer from a whole number with scale",
+      "expression": {
+        "op": "core.integer",
+        "args": [
+          {
+            "number": "3.0"
+          }
+        ]
+      },
+      "result": {
+        "number": "3"
+      }
+    },
+    {
+      "name": "integer from money text",
+      "expression": {
+        "op": "core.integer",
+        "args": [
+          {
+            "text": "$1,000"
+          }
+        ]
+      },
+      "result": {
+        "number": "1000"
+      }
+    },
+    {
+      "name": "integer from parentheses",
+      "expression": {
+        "op": "core.integer",
+        "args": [
+          {
+            "text": "(1,234)"
+          }
+        ]
+      },
+      "result": {
+        "number": "-1234"
+      }
+    },
+    {
+      "name": "integer rejects a fraction",
+      "expression": {
+        "op": "core.integer",
+        "args": [
+          {
+            "text": "12.5"
+          }
+        ]
+      },
+      "error": "domain",
+      "path": ""
+    },
+    {
+      "name": "integer rejects words",
+      "expression": {
+        "op": "core.integer",
+        "args": [
+          {
+            "text": "twelve"
+          }
+        ]
+      },
+      "error": "parse"
+    },
+    {
+      "name": "integer rejects a date",
+      "expression": {
+        "op": "core.integer",
+        "args": [
+          {
+            "date": "2026-12-09"
+          }
+        ]
+      },
+      "error": "type"
+    },
+    {
+      "name": "parse iso by default",
+      "expression": {
+        "op": "core.parse_date",
+        "args": [
+          {
+            "text": "2026-12-09"
+          }
+        ]
+      },
+      "result": {
+        "date": "2026-12-09"
+      }
+    },
+    {
+      "name": "parse iso with surrounding whitespace",
+      "expression": {
+        "op": "core.parse_date",
+        "args": [
+          {
+            "text": " 2026-12-09 "
+          }
+        ]
+      },
+      "result": {
+        "date": "2026-12-09"
+      }
+    },
+    {
+      "name": "parse iso impossible month",
+      "expression": {
+        "op": "core.parse_date",
+        "args": [
+          {
+            "text": "2026-13-01"
+          }
+        ]
+      },
+      "error": "parse",
+      "path": ""
+    },
+    {
+      "name": "parse us",
+      "expression": {
+        "op": "core.parse_date",
+        "args": [
+          {
+            "text": "12/9/2026"
+          }
+        ],
+        "opts": {
+          "pattern": "us"
+        }
+      },
+      "result": {
+        "date": "2026-12-09"
+      }
+    },
+    {
+      "name": "parse us padded",
+      "expression": {
+        "op": "core.parse_date",
+        "args": [
+          {
+            "text": "12/09/2026"
+          }
+        ],
+        "opts": {
+          "pattern": "us"
+        }
+      },
+      "result": {
+        "date": "2026-12-09"
+      }
+    },
+    {
+      "name": "parse us impossible day",
+      "expression": {
+        "op": "core.parse_date",
+        "args": [
+          {
+            "text": "2/30/2026"
+          }
+        ],
+        "opts": {
+          "pattern": "us"
+        }
+      },
+      "error": "parse"
+    },
+    {
+      "name": "parse long",
+      "expression": {
+        "op": "core.parse_date",
+        "args": [
+          {
+            "text": "December 9, 2026"
+          }
+        ],
+        "opts": {
+          "pattern": "long"
+        }
+      },
+      "result": {
+        "date": "2026-12-09"
+      }
+    },
+    {
+      "name": "parse long ignores case",
+      "expression": {
+        "op": "core.parse_date",
+        "args": [
+          {
+            "text": "december 9, 2026"
+          }
+        ],
+        "opts": {
+          "pattern": "long"
+        }
+      },
+      "result": {
+        "date": "2026-12-09"
+      }
+    },
+    {
+      "name": "parse long unknown month",
+      "expression": {
+        "op": "core.parse_date",
+        "args": [
+          {
+            "text": "Decembre 9, 2026"
+          }
+        ],
+        "opts": {
+          "pattern": "long"
+        }
+      },
+      "error": "parse"
+    },
+    {
+      "name": "parse day month long",
+      "expression": {
+        "op": "core.parse_date",
+        "args": [
+          {
+            "text": "9 December 2026"
+          }
+        ],
+        "opts": {
+          "pattern": "day_month_long"
+        }
+      },
+      "result": {
+        "date": "2026-12-09"
+      }
+    },
+    {
+      "name": "parse with the wrong pattern",
+      "expression": {
+        "op": "core.parse_date",
+        "args": [
+          {
+            "text": "12/9/2026"
+          }
+        ]
+      },
+      "error": "parse"
+    },
+    {
+      "name": "parse pattern must be known",
+      "expression": {
+        "op": "core.parse_date",
+        "args": [
+          {
+            "text": "x"
+          }
+        ],
+        "opts": {
+          "pattern": "eu"
+        }
+      },
+      "error": "option"
+    },
+    {
+      "name": "parse needs text",
+      "expression": {
+        "op": "core.parse_date",
+        "args": [
+          {
+            "number": "1"
+          }
+        ]
+      },
+      "error": "type"
+    },
+    {
+      "name": "format iso",
+      "expression": {
+        "op": "core.date_format",
+        "args": [
+          {
+            "date": "2026-12-09"
+          }
+        ]
+      },
+      "result": {
+        "text": "2026-12-09"
+      }
+    },
+    {
+      "name": "format us",
+      "expression": {
+        "op": "core.date_format",
+        "args": [
+          {
+            "date": "2026-12-09"
+          }
+        ],
+        "opts": {
+          "pattern": "us"
+        }
+      },
+      "result": {
+        "text": "12/9/2026"
+      }
+    },
+    {
+      "name": "format us padded",
+      "expression": {
+        "op": "core.date_format",
+        "args": [
+          {
+            "date": "2026-02-01"
+          }
+        ],
+        "opts": {
+          "pattern": "us_padded"
+        }
+      },
+      "result": {
+        "text": "02/01/2026"
+      }
+    },
+    {
+      "name": "format long",
+      "expression": {
+        "op": "core.date_format",
+        "args": [
+          {
+            "date": "2026-12-09"
+          }
+        ],
+        "opts": {
+          "pattern": "long"
+        }
+      },
+      "result": {
+        "text": "December 9, 2026"
+      }
+    },
+    {
+      "name": "format day month long",
+      "expression": {
+        "op": "core.date_format",
+        "args": [
+          {
+            "date": "2026-12-09"
+          }
+        ],
+        "opts": {
+          "pattern": "day_month_long"
+        }
+      },
+      "result": {
+        "text": "9 December 2026"
+      }
+    },
+    {
+      "name": "format legal",
+      "expression": {
+        "op": "core.date_format",
+        "args": [
+          {
+            "date": "2026-12-09"
+          }
+        ],
+        "opts": {
+          "pattern": "legal"
+        }
+      },
+      "result": {
+        "text": "the 9th day of December, 2026"
+      }
+    },
+    {
+      "name": "format legal first",
+      "expression": {
+        "op": "core.date_format",
+        "args": [
+          {
+            "date": "2027-01-01"
+          }
+        ],
+        "opts": {
+          "pattern": "legal"
+        }
+      },
+      "result": {
+        "text": "the 1st day of January, 2027"
+      }
+    },
+    {
+      "name": "format legal twenty-second",
+      "expression": {
+        "op": "core.date_format",
+        "args": [
+          {
+            "date": "2026-03-22"
+          }
+        ],
+        "opts": {
+          "pattern": "legal"
+        }
+      },
+      "result": {
+        "text": "the 22nd day of March, 2026"
+      }
+    },
+    {
+      "name": "format legal eleventh",
+      "expression": {
+        "op": "core.date_format",
+        "args": [
+          {
+            "date": "2026-03-11"
+          }
+        ],
+        "opts": {
+          "pattern": "legal"
+        }
+      },
+      "result": {
+        "text": "the 11th day of March, 2026"
+      }
+    },
+    {
+      "name": "format pattern must be known",
+      "expression": {
+        "op": "core.date_format",
+        "args": [
+          {
+            "date": "2026-12-09"
+          }
+        ],
+        "opts": {
+          "pattern": "short"
+        }
+      },
+      "error": "option"
+    },
+    {
+      "name": "format needs a date",
+      "expression": {
+        "op": "core.date_format",
+        "args": [
+          {
+            "text": "2026-12-09"
+          }
+        ]
+      },
+      "error": "type"
+    },
+    {
+      "name": "a value claim: quote parsed then formatted",
+      "expression": {
+        "op": "core.date_format",
+        "args": [
+          {
+            "op": "core.parse_date",
+            "args": [
+              {
+                "quote": true
+              }
+            ],
+            "opts": {
+              "pattern": "iso"
+            }
+          }
+        ],
+        "opts": {
+          "pattern": "long"
+        }
+      },
+      "scope": {
+        "quote": "2026-12-09"
+      },
+      "result": {
+        "text": "December 9, 2026"
+      }
+    },
+    {
+      "name": "add days forward across a year",
+      "expression": {
+        "op": "core.add_days",
+        "args": [
+          {
+            "date": "2026-12-09"
+          },
+          {
+            "number": "30"
+          }
+        ]
+      },
+      "result": {
+        "date": "2027-01-08"
+      }
+    },
+    {
+      "name": "add days backward",
+      "expression": {
+        "op": "core.add_days",
+        "args": [
+          {
+            "date": "2026-12-09"
+          },
+          {
+            "number": "-9"
+          }
+        ]
+      },
+      "result": {
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "name": "add zero days",
+      "expression": {
+        "op": "core.add_days",
+        "args": [
+          {
+            "date": "2026-12-09"
+          },
+          {
+            "number": "0"
+          }
+        ]
+      },
+      "result": {
+        "date": "2026-12-09"
+      }
+    },
+    {
+      "name": "add days needs a whole number",
+      "expression": {
+        "op": "core.add_days",
+        "args": [
+          {
+            "date": "2026-12-09"
+          },
+          {
+            "number": "1.5"
+          }
+        ]
+      },
+      "error": "domain",
+      "path": ""
+    },
+    {
+      "name": "add days needs a date first",
+      "expression": {
+        "op": "core.add_days",
+        "args": [
+          {
+            "number": "1"
+          },
+          {
+            "number": "1"
+          }
+        ]
+      },
+      "error": "type",
+      "path": ""
+    },
+    {
+      "name": "add months clamps to a short month",
+      "expression": {
+        "op": "core.add_months",
+        "args": [
+          {
+            "date": "2026-01-31"
+          },
+          {
+            "number": "1"
+          }
+        ]
+      },
+      "result": {
+        "date": "2026-02-28"
+      }
+    },
+    {
+      "name": "add months preserve from a short month end",
+      "expression": {
+        "op": "core.add_months",
+        "args": [
+          {
+            "date": "2026-02-28"
+          },
+          {
+            "number": "1"
+          }
+        ],
+        "opts": {
+          "end_of_month": "preserve"
+        }
+      },
+      "result": {
+        "date": "2026-03-31"
+      }
+    },
+    {
+      "name": "add months clamp from a short month end",
+      "expression": {
+        "op": "core.add_months",
+        "args": [
+          {
+            "date": "2026-02-28"
+          },
+          {
+            "number": "1"
+          }
+        ]
+      },
+      "result": {
+        "date": "2026-03-28"
+      }
+    },
+    {
+      "name": "add months three years",
+      "expression": {
+        "op": "core.add_months",
+        "args": [
+          {
+            "date": "2026-12-09"
+          },
+          {
+            "op": "core.mul",
+            "args": [
+              {
+                "claim": "term_years"
+              },
+              {
+                "number": "12"
+              }
+            ]
+          }
+        ]
+      },
+      "scope": {
+        "claims": {
+          "term_years": {
+            "number": "3"
+          }
+        }
+      },
+      "result": {
+        "date": "2029-12-09"
+      }
+    },
+    {
+      "name": "add months backward with clamp",
+      "expression": {
+        "op": "core.add_months",
+        "args": [
+          {
+            "date": "2026-03-31"
+          },
+          {
+            "number": "-1"
+          }
+        ]
+      },
+      "result": {
+        "date": "2026-02-28"
+      }
+    },
+    {
+      "name": "add months from a leap day",
+      "expression": {
+        "op": "core.add_months",
+        "args": [
+          {
+            "date": "2024-02-29"
+          },
+          {
+            "number": "12"
+          }
+        ]
+      },
+      "result": {
+        "date": "2025-02-28"
+      }
+    },
+    {
+      "name": "add months preserve from April 30",
+      "expression": {
+        "op": "core.add_months",
+        "args": [
+          {
+            "date": "2026-04-30"
+          },
+          {
+            "number": "1"
+          }
+        ],
+        "opts": {
+          "end_of_month": "preserve"
+        }
+      },
+      "result": {
+        "date": "2026-05-31"
+      }
+    },
+    {
+      "name": "add months clamp from April 30",
+      "expression": {
+        "op": "core.add_months",
+        "args": [
+          {
+            "date": "2026-04-30"
+          },
+          {
+            "number": "1"
+          }
+        ]
+      },
+      "result": {
+        "date": "2026-05-30"
+      }
+    },
+    {
+      "name": "add zero months",
+      "expression": {
+        "op": "core.add_months",
+        "args": [
+          {
+            "date": "2026-01-15"
+          },
+          {
+            "number": "0"
+          }
+        ]
+      },
+      "result": {
+        "date": "2026-01-15"
+      }
+    },
+    {
+      "name": "add months rule must be known",
+      "expression": {
+        "op": "core.add_months",
+        "args": [
+          {
+            "date": "2026-01-15"
+          },
+          {
+            "number": "1"
+          }
+        ],
+        "opts": {
+          "end_of_month": "roll"
+        }
+      },
+      "error": "option"
+    },
+    {
+      "name": "add months needs a whole number",
+      "expression": {
+        "op": "core.add_months",
+        "args": [
+          {
+            "date": "2026-01-15"
+          },
+          {
+            "number": "1.5"
+          }
+        ]
+      },
+      "error": "domain"
+    },
+    {
+      "name": "business days within a week",
+      "expression": {
+        "op": "core.add_business_days",
+        "args": [
+          {
+            "date": "2026-12-09"
+          },
+          {
+            "number": "2"
+          }
+        ]
+      },
+      "result": {
+        "date": "2026-12-11"
+      }
+    },
+    {
+      "name": "business days over a weekend",
+      "expression": {
+        "op": "core.add_business_days",
+        "args": [
+          {
+            "date": "2026-12-09"
+          },
+          {
+            "number": "3"
+          }
+        ]
+      },
+      "result": {
+        "date": "2026-12-14"
+      }
+    },
+    {
+      "name": "business days from a Friday",
+      "expression": {
+        "op": "core.add_business_days",
+        "args": [
+          {
+            "date": "2026-12-11"
+          },
+          {
+            "number": "1"
+          }
+        ]
+      },
+      "result": {
+        "date": "2026-12-14"
+      }
+    },
+    {
+      "name": "business days skip a holiday",
+      "expression": {
+        "op": "core.add_business_days",
+        "args": [
+          {
+            "date": "2026-12-11"
+          },
+          {
+            "number": "1"
+          }
+        ],
+        "opts": {
+          "calendar": [
+            "2026-12-14"
+          ]
+        }
+      },
+      "result": {
+        "date": "2026-12-15"
+      }
+    },
+    {
+      "name": "zero business days is the date itself",
+      "expression": {
+        "op": "core.add_business_days",
+        "args": [
+          {
+            "date": "2026-12-12"
+          },
+          {
+            "number": "0"
+          }
+        ]
+      },
+      "result": {
+        "date": "2026-12-12"
+      }
+    },
+    {
+      "name": "business days backward",
+      "expression": {
+        "op": "core.add_business_days",
+        "args": [
+          {
+            "date": "2026-12-14"
+          },
+          {
+            "number": "-1"
+          }
+        ]
+      },
+      "result": {
+        "date": "2026-12-11"
+      }
+    },
+    {
+      "name": "business days with another weekend",
+      "expression": {
+        "op": "core.add_business_days",
+        "args": [
+          {
+            "date": "2026-12-10"
+          },
+          {
+            "number": "1"
+          }
+        ],
+        "opts": {
+          "weekend": [
+            "fri",
+            "sat"
+          ]
+        }
+      },
+      "result": {
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "name": "business days calendar must hold dates",
+      "expression": {
+        "op": "core.add_business_days",
+        "args": [
+          {
+            "date": "2026-12-10"
+          },
+          {
+            "number": "1"
+          }
+        ],
+        "opts": {
+          "calendar": [
+            "christmas"
+          ]
+        }
+      },
+      "error": "option"
+    },
+    {
+      "name": "business days weekend must name days",
+      "expression": {
+        "op": "core.add_business_days",
+        "args": [
+          {
+            "date": "2026-12-10"
+          },
+          {
+            "number": "1"
+          }
+        ],
+        "opts": {
+          "weekend": [
+            "saturday"
+          ]
+        }
+      },
+      "error": "option"
+    },
+    {
+      "name": "business days needs a whole number",
+      "expression": {
+        "op": "core.add_business_days",
+        "args": [
+          {
+            "date": "2026-12-10"
+          },
+          {
+            "number": "0.5"
+          }
+        ]
+      },
+      "error": "domain"
+    },
+    {
+      "name": "business days bounded",
+      "expression": {
+        "op": "core.add_business_days",
+        "args": [
+          {
+            "date": "2026-12-10"
+          },
+          {
+            "number": "40000"
+          }
+        ]
+      },
+      "error": "domain"
+    },
+    {
+      "name": "day count actual",
+      "expression": {
+        "op": "core.day_count",
+        "args": [
+          {
+            "date": "2026-01-01"
+          },
+          {
+            "date": "2026-12-31"
+          }
+        ]
+      },
+      "result": {
+        "number": "364"
+      }
+    },
+    {
+      "name": "day count same day",
+      "expression": {
+        "op": "core.day_count",
+        "args": [
+          {
+            "date": "2026-12-09"
+          },
+          {
+            "date": "2026-12-09"
+          }
+        ]
+      },
+      "result": {
+        "number": "0"
+      }
+    },
+    {
+      "name": "day count reversed is negative",
+      "expression": {
+        "op": "core.day_count",
+        "args": [
+          {
+            "date": "2026-12-31"
+          },
+          {
+            "date": "2026-01-01"
+          }
+        ]
+      },
+      "result": {
+        "number": "-364"
+      }
+    },
+    {
+      "name": "day count 30/360 half year",
+      "expression": {
+        "op": "core.day_count",
+        "args": [
+          {
+            "date": "2026-01-15"
+          },
+          {
+            "date": "2026-07-15"
+          }
+        ],
+        "opts": {
+          "convention": "30/360"
+        }
+      },
+      "result": {
+        "number": "180"
+      }
+    },
+    {
+      "name": "day count 30/360 month ends",
+      "expression": {
+        "op": "core.day_count",
+        "args": [
+          {
+            "date": "2026-03-31"
+          },
+          {
+            "date": "2026-04-30"
+          }
+        ],
+        "opts": {
+          "convention": "30/360"
+        }
+      },
+      "result": {
+        "number": "30"
+      }
+    },
+    {
+      "name": "day count 30/360 thirty to thirty-first",
+      "expression": {
+        "op": "core.day_count",
+        "args": [
+          {
+            "date": "2026-01-30"
+          },
+          {
+            "date": "2026-03-31"
+          }
+        ],
+        "opts": {
+          "convention": "30/360"
+        }
+      },
+      "result": {
+        "number": "60"
+      }
+    },
+    {
+      "name": "day count 30/360 January end to February end",
+      "expression": {
+        "op": "core.day_count",
+        "args": [
+          {
+            "date": "2026-01-31"
+          },
+          {
+            "date": "2026-02-28"
+          }
+        ],
+        "opts": {
+          "convention": "30/360"
+        }
+      },
+      "result": {
+        "number": "28"
+      }
+    },
+    {
+      "name": "day count convention must be known",
+      "expression": {
+        "op": "core.day_count",
+        "args": [
+          {
+            "date": "2026-01-01"
+          },
+          {
+            "date": "2026-01-02"
+          }
+        ],
+        "opts": {
+          "convention": "act/365"
+        }
+      },
+      "error": "option"
+    },
+    {
+      "name": "day count needs two dates",
+      "expression": {
+        "op": "core.day_count",
+        "args": [
+          {
+            "date": "2026-01-01"
+          },
+          {
+            "number": "2"
+          }
+        ]
+      },
+      "error": "type"
+    },
+    {
+      "name": "option within the choices",
+      "expression": {
+        "op": "core.option",
+        "args": [
+          {
+            "text": "New York"
+          }
+        ],
+        "opts": {
+          "choices": [
+            "New York",
+            "Delaware"
+          ]
+        }
+      },
+      "result": {
+        "text": "New York"
+      }
+    },
+    {
+      "name": "option outside the choices",
+      "expression": {
+        "op": "core.option",
+        "args": [
+          {
+            "text": "Texas"
+          }
+        ],
+        "opts": {
+          "choices": [
+            "New York",
+            "Delaware"
+          ]
+        }
+      },
+      "error": "domain",
+      "path": ""
+    },
+    {
+      "name": "option choices must not be empty",
+      "expression": {
+        "op": "core.option",
+        "args": [
+          {
+            "text": "x"
+          }
+        ],
+        "opts": {
+          "choices": []
+        }
+      },
+      "error": "option"
+    },
+    {
+      "name": "option choices must be texts",
+      "expression": {
+        "op": "core.option",
+        "args": [
+          {
+            "text": "x"
+          }
+        ],
+        "opts": {
+          "choices": "x"
+        }
+      },
+      "error": "option"
+    },
+    {
+      "name": "option needs text",
+      "expression": {
+        "op": "core.option",
+        "args": [
+          {
+            "number": "1"
+          }
+        ],
+        "opts": {
+          "choices": [
+            "1"
+          ]
+        }
+      },
+      "error": "type"
+    },
+    {
+      "name": "yes",
+      "expression": {
+        "op": "core.yes_no",
+        "args": [
+          {
+            "bool": true
+          }
+        ]
+      },
+      "result": {
+        "text": "Yes"
+      }
+    },
+    {
+      "name": "no",
+      "expression": {
+        "op": "core.yes_no",
+        "args": [
+          {
+            "bool": false
+          }
+        ]
+      },
+      "result": {
+        "text": "No"
+      }
+    },
+    {
+      "name": "yes_no custom words",
+      "expression": {
+        "op": "core.yes_no",
+        "args": [
+          {
+            "bool": true
+          }
+        ],
+        "opts": {
+          "yes": "Applicable",
+          "no": "Not applicable"
+        }
+      },
+      "result": {
+        "text": "Applicable"
+      }
+    },
+    {
+      "name": "yes_no words must be text",
+      "expression": {
+        "op": "core.yes_no",
+        "args": [
+          {
+            "bool": true
+          }
+        ],
+        "opts": {
+          "yes": 1
+        }
+      },
+      "error": "option"
+    },
+    {
+      "name": "yes_no needs a bool",
+      "expression": {
+        "op": "core.yes_no",
+        "args": [
+          {
+            "text": "yes"
+          }
+        ]
+      },
+      "error": "type"
+    },
+    {
+      "name": "present",
+      "expression": {
+        "op": "core.present",
+        "args": [
+          {
+            "text": "x"
+          }
+        ]
+      },
+      "result": {
+        "bool": true
+      }
+    },
+    {
+      "name": "present of whitespace",
+      "expression": {
+        "op": "core.present",
+        "args": [
+          {
+            "text": " \t"
+          }
+        ]
+      },
+      "result": {
+        "bool": false
+      }
+    },
+    {
+      "name": "absent",
+      "expression": {
+        "op": "core.absent",
+        "args": [
+          {
+            "text": ""
+          }
+        ]
+      },
+      "result": {
+        "bool": true
+      }
+    },
+    {
+      "name": "absent of text",
+      "expression": {
+        "op": "core.absent",
+        "args": [
+          {
+            "text": "x"
+          }
+        ]
+      },
+      "result": {
+        "bool": false
+      }
+    },
+    {
+      "name": "present needs text",
+      "expression": {
+        "op": "core.present",
+        "args": [
+          {
+            "number": "1"
+          }
+        ]
+      },
+      "error": "type"
+    }
+  ]
+}

@@ -10,19 +10,19 @@ from typing import Any
 
 import pytest
 
-from mathlex_kernel.core import derive
+from mathlex_kernel.core import derive, prelude
 from mathlex_kernel.core.canonical import Json
 
-VECTORS = json.loads(
-    (
-        Path(__file__).resolve().parents[1]
-        / "spec"
-        / "vectors"
-        / "prelude"
-        / "part1.json"
-    ).read_text("utf-8")
+VECTOR_FILES = sorted(
+    (Path(__file__).resolve().parents[1] / "spec" / "vectors" / "prelude").glob(
+        "part*.json"
+    )
 )
-CASES: list[dict[str, Any]] = VECTORS["cases"]
+CASES: list[dict[str, Any]] = [
+    case
+    for path in VECTOR_FILES
+    for case in json.loads(path.read_text("utf-8"))["cases"]
+]
 
 
 def _scope(case: dict[str, Any]) -> derive.Scope:
@@ -55,6 +55,10 @@ def test_vector(case: dict[str, Any]) -> None:
 def test_every_case_is_a_result_or_an_error_not_both() -> None:
     for case in CASES:
         assert ("result" in case) != ("error" in case), case["name"]
+
+
+def test_vector_files_exist() -> None:
+    assert [p.name for p in VECTOR_FILES] == ["part1.json", "part2.json"]
 
 
 def test_every_prelude_operation_has_a_vector() -> None:
@@ -124,7 +128,7 @@ def test_evaluate_without_check_still_names_unknown_operations() -> None:
 
 def test_ordering_helper_refuses_other_types() -> None:
     with pytest.raises(derive.DeriveError, match="only numbers and dates"):
-        derive._ordered("a", "b", strict=True)
+        prelude._ordered("a", "b", strict=True)
 
 
 def test_error_message_names_code_and_path() -> None:
