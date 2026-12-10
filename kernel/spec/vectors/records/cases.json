@@ -1,0 +1,867 @@
+{
+  "spec": "records.md",
+  "cases": [
+    {
+      "name": "everything in force",
+      "as_of": "2026-12-09",
+      "documents": {
+        "nda": {
+          "type": "example.nda@0.1.0",
+          "file": "FILE",
+          "ir": "IR"
+        }
+      },
+      "sources": {
+        "term_sheet": "Term: 3 years\nNothing in this Agreement restricts hiring."
+      },
+      "manifests": [
+        "CORE_MANIFEST"
+      ],
+      "policy": {
+        "signoff_roles": {
+          "claim": [
+            "approver"
+          ],
+          "package": [
+            "library-owner"
+          ]
+        },
+        "assumption_roles": {
+          "core.source_currency": [
+            "associate",
+            "approver"
+          ]
+        }
+      },
+      "records": {
+        "law": {
+          "signoff": "1",
+          "by": "r@example.com",
+          "role": "approver",
+          "at": "2026-12-09T10:00:00Z",
+          "covers": {
+            "kind": "claim",
+            "document": "nda",
+            "claim": "governing_law",
+            "value": "New York"
+          },
+          "bound": {
+            "type": "example.nda@0.1.0",
+            "document": "FILE",
+            "ir": "IR",
+            "sources": [
+              "term_sheet"
+            ],
+            "library": [
+              "CORE_MANIFEST"
+            ]
+          }
+        },
+        "currency": {
+          "assumption": "1",
+          "name": "core.source_currency",
+          "by": "a@example.com",
+          "role": "associate",
+          "at": "2026-12-09T10:00:00Z",
+          "statement": "current",
+          "covers": {
+            "documents": [
+              "nda"
+            ],
+            "sources": [
+              "term_sheet"
+            ]
+          },
+          "valid_until": "2027-01-09"
+        },
+        "non_solicit": {
+          "attestation": "1",
+          "model": {
+            "name": "m",
+            "version": "1"
+          },
+          "template": {
+            "id": "example.has_non_solicit",
+            "version": "1.0.0"
+          },
+          "at": "2026-12-09T10:00:00Z",
+          "covers": {
+            "document": "nda",
+            "claim": "has_non_solicit"
+          },
+          "source": "term_sheet",
+          "locator": {
+            "path": [
+              "body",
+              "p",
+              0
+            ]
+          },
+          "question": "Does it restrict hiring?",
+          "answer": false,
+          "quote": "restricts hiring"
+        }
+      },
+      "expected": {
+        "records": {
+          "law": {
+            "in_force": true,
+            "codes": []
+          },
+          "currency": {
+            "in_force": true,
+            "codes": []
+          },
+          "non_solicit": {
+            "in_force": true,
+            "codes": []
+          }
+        },
+        "source_currency": {
+          "nda": null
+        }
+      }
+    },
+    {
+      "name": "revoked, lapsed, wrong roles",
+      "as_of": "2026-12-09",
+      "documents": {
+        "nda": {
+          "type": "example.nda@0.1.0",
+          "file": "FILE",
+          "ir": "IR"
+        }
+      },
+      "sources": {},
+      "manifests": [],
+      "policy": {
+        "signoff_roles": {
+          "claim": [
+            "approver"
+          ]
+        },
+        "assumption_roles": {
+          "core.source_currency": [
+            "associate"
+          ]
+        }
+      },
+      "records": {
+        "law": {
+          "signoff": "1",
+          "by": "r@example.com",
+          "role": "approver",
+          "at": "2026-12-09T10:00:00Z",
+          "covers": {
+            "kind": "claim",
+            "document": "nda",
+            "claim": "governing_law",
+            "value": "New York"
+          },
+          "bound": {}
+        },
+        "revoke_law": {
+          "revocation": "1",
+          "by": "r@example.com",
+          "role": "approver",
+          "at": "2026-12-09T11:00:00Z",
+          "revokes": "law",
+          "reason": "changed"
+        },
+        "old": {
+          "signoff": "1",
+          "by": "r@example.com",
+          "role": "approver",
+          "at": "2026-01-01T10:00:00Z",
+          "covers": {
+            "kind": "claim",
+            "document": "nda",
+            "claim": "x",
+            "value": 1
+          },
+          "bound": {},
+          "valid_until": "2026-06-30"
+        },
+        "intern": {
+          "signoff": "1",
+          "by": "i@example.com",
+          "role": "intern",
+          "at": "2026-12-09T10:00:00Z",
+          "covers": {
+            "kind": "claim",
+            "document": "nda",
+            "claim": "y",
+            "value": true
+          },
+          "bound": {}
+        },
+        "still_valid": {
+          "signoff": "1",
+          "by": "r@example.com",
+          "role": "approver",
+          "at": "2026-12-09T10:00:00Z",
+          "covers": {
+            "kind": "open_item",
+            "document": "nda",
+            "goal": "g"
+          },
+          "bound": {},
+          "valid_until": "2026-12-09"
+        },
+        "bad_assumer": {
+          "assumption": "1",
+          "name": "core.source_currency",
+          "by": "i@example.com",
+          "role": "intern",
+          "at": "2026-12-09T10:00:00Z",
+          "statement": "s",
+          "covers": {
+            "documents": [
+              "nda"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "records": {
+          "law": {
+            "in_force": false,
+            "codes": [
+              "core.record.revoked"
+            ]
+          },
+          "old": {
+            "in_force": false,
+            "codes": [
+              "core.record.lapsed"
+            ]
+          },
+          "intern": {
+            "in_force": false,
+            "codes": [
+              "core.record.role"
+            ]
+          },
+          "still_valid": {
+            "in_force": true,
+            "codes": []
+          },
+          "bad_assumer": {
+            "in_force": false,
+            "codes": [
+              "core.record.role"
+            ]
+          }
+        },
+        "source_currency": {
+          "nda": "core.record.source_currency"
+        }
+      }
+    },
+    {
+      "name": "binding to the wrong file, type, ir, source, manifest and document",
+      "as_of": "2026-12-09",
+      "documents": {
+        "nda": {
+          "type": "example.nda@0.1.0",
+          "file": "FILE",
+          "ir": "IR"
+        }
+      },
+      "sources": {
+        "term_sheet": "x"
+      },
+      "manifests": [
+        "CORE_MANIFEST"
+      ],
+      "records": {
+        "wrong_file": {
+          "signoff": "1",
+          "by": "r",
+          "role": "approver",
+          "at": "2026-12-09T10:00:00Z",
+          "covers": {
+            "kind": "claim",
+            "document": "nda",
+            "claim": "a",
+            "value": "v"
+          },
+          "bound": {
+            "document": "OTHER"
+          }
+        },
+        "wrong_type": {
+          "signoff": "1",
+          "by": "r",
+          "role": "approver",
+          "at": "2026-12-09T10:00:00Z",
+          "covers": {
+            "kind": "deviation",
+            "document": "nda",
+            "at": {
+              "path": [
+                "body",
+                "p",
+                0
+              ]
+            },
+            "text": "t"
+          },
+          "bound": {
+            "type": "example.other@0.1.0"
+          }
+        },
+        "wrong_ir": {
+          "signoff": "1",
+          "by": "r",
+          "role": "approver",
+          "at": "2026-12-09T10:00:00Z",
+          "covers": {
+            "kind": "open_item",
+            "document": "nda",
+            "goal": "g"
+          },
+          "bound": {
+            "ir": "OTHER"
+          }
+        },
+        "wrong_source": {
+          "signoff": "1",
+          "by": "r",
+          "role": "approver",
+          "at": "2026-12-09T10:00:00Z",
+          "covers": {
+            "kind": "claim",
+            "document": "nda",
+            "claim": "a",
+            "value": "v"
+          },
+          "bound": {
+            "sources": [
+              "OTHER"
+            ]
+          }
+        },
+        "wrong_library": {
+          "signoff": "1",
+          "by": "r",
+          "role": "approver",
+          "at": "2026-12-09T10:00:00Z",
+          "covers": {
+            "kind": "claim",
+            "document": "nda",
+            "claim": "a",
+            "value": "v"
+          },
+          "bound": {
+            "library": [
+              "OTHER"
+            ]
+          }
+        },
+        "wrong_document": {
+          "signoff": "1",
+          "by": "r",
+          "role": "approver",
+          "at": "2026-12-09T10:00:00Z",
+          "covers": {
+            "kind": "claim",
+            "document": "ghost",
+            "claim": "a",
+            "value": "v"
+          },
+          "bound": {}
+        },
+        "wrong_package": {
+          "signoff": "1",
+          "by": "r",
+          "role": "library-owner",
+          "at": "2026-12-09T10:00:00Z",
+          "covers": {
+            "kind": "package",
+            "package": "core",
+            "version": "1.2.0",
+            "manifest": "OTHER"
+          },
+          "bound": {}
+        },
+        "good_package": {
+          "signoff": "1",
+          "by": "r",
+          "role": "library-owner",
+          "at": "2026-12-09T10:00:00Z",
+          "covers": {
+            "kind": "package",
+            "package": "core",
+            "version": "1.2.0",
+            "manifest": "CORE_MANIFEST"
+          },
+          "bound": {}
+        },
+        "assumption_ghost": {
+          "assumption": "1",
+          "name": "core.source_currency",
+          "by": "a",
+          "role": "associate",
+          "at": "2026-12-09T10:00:00Z",
+          "statement": "s",
+          "covers": {
+            "documents": [
+              "ghost"
+            ],
+            "sources": [
+              "OTHER"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "records": {
+          "wrong_file": {
+            "in_force": false,
+            "codes": [
+              "core.record.binding"
+            ]
+          },
+          "wrong_type": {
+            "in_force": false,
+            "codes": [
+              "core.record.binding"
+            ]
+          },
+          "wrong_ir": {
+            "in_force": false,
+            "codes": [
+              "core.record.binding"
+            ]
+          },
+          "wrong_source": {
+            "in_force": false,
+            "codes": [
+              "core.record.binding"
+            ]
+          },
+          "wrong_library": {
+            "in_force": false,
+            "codes": [
+              "core.record.binding"
+            ]
+          },
+          "wrong_document": {
+            "in_force": false,
+            "codes": [
+              "core.record.binding"
+            ]
+          },
+          "wrong_package": {
+            "in_force": false,
+            "codes": [
+              "core.record.binding"
+            ]
+          },
+          "good_package": {
+            "in_force": true,
+            "codes": []
+          },
+          "assumption_ghost": {
+            "in_force": false,
+            "codes": [
+              "core.record.binding",
+              "core.record.binding"
+            ]
+          }
+        },
+        "source_currency": {
+          "nda": "core.record.source_currency"
+        }
+      }
+    },
+    {
+      "name": "attestation quotes: found, not found, bad span, out of range, unreadable source",
+      "as_of": "2026-12-09",
+      "documents": {
+        "nda": {
+          "type": "example.nda@0.1.0",
+          "file": "FILE",
+          "ir": "IR"
+        }
+      },
+      "sources": {
+        "draft": "Nothing in this Agreement restricts either party's hiring.\n\nSecond paragraph."
+      },
+      "manifests": [],
+      "records": {
+        "found": {
+          "attestation": "1",
+          "model": {
+            "name": "m",
+            "version": "1"
+          },
+          "template": {
+            "id": "t",
+            "version": "1.0.0"
+          },
+          "at": "2026-12-09T10:00:00Z",
+          "covers": {
+            "document": "nda",
+            "claim": "c"
+          },
+          "source": "draft",
+          "locator": {
+            "path": [
+              "body",
+              "p",
+              0
+            ],
+            "start": 0,
+            "end": 58
+          },
+          "question": "q",
+          "answer": false,
+          "quote": "restricts either party's hiring"
+        },
+        "not_found": {
+          "attestation": "1",
+          "model": {
+            "name": "m",
+            "version": "1"
+          },
+          "template": {
+            "id": "t",
+            "version": "1.0.0"
+          },
+          "at": "2026-12-09T10:00:00Z",
+          "covers": {
+            "document": "nda",
+            "claim": "c"
+          },
+          "source": "draft",
+          "locator": {
+            "path": [
+              "body",
+              "p",
+              1
+            ],
+            "start": 0,
+            "end": 17
+          },
+          "question": "q",
+          "answer": true,
+          "quote": "restricts hiring"
+        },
+        "bad_span": {
+          "attestation": "1",
+          "model": {
+            "name": "m",
+            "version": "1"
+          },
+          "template": {
+            "id": "t",
+            "version": "1.0.0"
+          },
+          "at": "2026-12-09T10:00:00Z",
+          "covers": {
+            "document": "nda",
+            "claim": "c"
+          },
+          "source": "draft",
+          "locator": {
+            "path": [
+              "body",
+              "p",
+              9
+            ],
+            "start": 0,
+            "end": 5
+          },
+          "question": "q",
+          "answer": true,
+          "quote": "x"
+        },
+        "unreadable": {
+          "attestation": "1",
+          "model": {
+            "name": "m",
+            "version": "1"
+          },
+          "template": {
+            "id": "t",
+            "version": "1.0.0"
+          },
+          "at": "2026-12-09T10:00:00Z",
+          "covers": {
+            "document": "nda",
+            "claim": "c"
+          },
+          "source": "OTHER",
+          "locator": {
+            "path": [
+              "body",
+              "p",
+              0
+            ],
+            "start": 0,
+            "end": 1
+          },
+          "question": "q",
+          "answer": true,
+          "quote": "x"
+        },
+        "out_of_range": {
+          "attestation": "1",
+          "model": {
+            "name": "m",
+            "version": "1"
+          },
+          "template": {
+            "id": "t",
+            "version": "1.0.0"
+          },
+          "at": "2026-12-09T10:00:00Z",
+          "covers": {
+            "document": "nda",
+            "claim": "c"
+          },
+          "source": "draft",
+          "locator": {
+            "path": [
+              "body",
+              "p",
+              0
+            ],
+            "start": 0,
+            "end": 500
+          },
+          "question": "q",
+          "answer": true,
+          "quote": "x"
+        }
+      },
+      "expected": {
+        "records": {
+          "found": {
+            "in_force": true,
+            "codes": []
+          },
+          "not_found": {
+            "in_force": false,
+            "codes": [
+              "core.record.quote"
+            ]
+          },
+          "bad_span": {
+            "in_force": false,
+            "codes": [
+              "core.record.quote"
+            ]
+          },
+          "unreadable": {
+            "in_force": false,
+            "codes": [
+              "core.record.binding"
+            ]
+          },
+          "out_of_range": {
+            "in_force": false,
+            "codes": [
+              "core.record.quote"
+            ]
+          }
+        },
+        "source_currency": {
+          "nda": "core.record.source_currency"
+        }
+      }
+    },
+    {
+      "name": "source currency: lapsed, incomplete, then a good one for every document",
+      "as_of": "2026-12-09",
+      "documents": {
+        "nda": {
+          "type": "t@1.0.0",
+          "file": "FILE",
+          "ir": "IR"
+        },
+        "note": {
+          "type": "t@1.0.0",
+          "file": "FILE2",
+          "ir": "IR2"
+        }
+      },
+      "sources": {
+        "term_sheet": "x",
+        "rent_roll": "y"
+      },
+      "manifests": [],
+      "records": {
+        "lapsed": {
+          "assumption": "1",
+          "name": "core.source_currency",
+          "by": "a",
+          "role": "associate",
+          "at": "2026-01-01T10:00:00Z",
+          "statement": "s",
+          "covers": {
+            "documents": [
+              "nda"
+            ],
+            "sources": [
+              "term_sheet",
+              "rent_roll"
+            ]
+          },
+          "valid_until": "2026-02-01"
+        },
+        "incomplete": {
+          "assumption": "1",
+          "name": "core.source_currency",
+          "by": "a",
+          "role": "associate",
+          "at": "2026-12-09T10:00:00Z",
+          "statement": "s",
+          "covers": {
+            "documents": [
+              "nda"
+            ],
+            "sources": [
+              "term_sheet"
+            ]
+          }
+        },
+        "everything": {
+          "assumption": "1",
+          "name": "core.source_currency",
+          "by": "a",
+          "role": "associate",
+          "at": "2026-12-09T10:00:00Z",
+          "statement": "s",
+          "covers": {}
+        },
+        "other_kind": {
+          "assumption": "1",
+          "name": "example.something_else",
+          "by": "a",
+          "role": "associate",
+          "at": "2026-12-09T10:00:00Z",
+          "statement": "s",
+          "covers": {}
+        }
+      },
+      "used_sources": {
+        "nda": [
+          "term_sheet",
+          "rent_roll"
+        ],
+        "note": [
+          "rent_roll"
+        ]
+      },
+      "expected": {
+        "records": {
+          "lapsed": {
+            "in_force": false,
+            "codes": [
+              "core.record.lapsed"
+            ]
+          },
+          "incomplete": {
+            "in_force": true,
+            "codes": []
+          },
+          "everything": {
+            "in_force": true,
+            "codes": []
+          },
+          "other_kind": {
+            "in_force": true,
+            "codes": []
+          }
+        },
+        "source_currency": {
+          "nda": null,
+          "note": null
+        }
+      }
+    },
+    {
+      "name": "source currency: only a lapsed or an incomplete one",
+      "as_of": "2026-12-09",
+      "documents": {
+        "nda": {
+          "type": "t@1.0.0",
+          "file": "FILE",
+          "ir": "IR"
+        },
+        "note": {
+          "type": "t@1.0.0",
+          "file": "FILE2",
+          "ir": "IR2"
+        }
+      },
+      "sources": {
+        "term_sheet": "x",
+        "rent_roll": "y"
+      },
+      "manifests": [],
+      "records": {
+        "lapsed": {
+          "assumption": "1",
+          "name": "core.source_currency",
+          "by": "a",
+          "role": "associate",
+          "at": "2026-01-01T10:00:00Z",
+          "statement": "s",
+          "covers": {
+            "documents": [
+              "note"
+            ]
+          },
+          "valid_until": "2026-02-01"
+        },
+        "incomplete": {
+          "assumption": "1",
+          "name": "core.source_currency",
+          "by": "a",
+          "role": "associate",
+          "at": "2026-12-09T10:00:00Z",
+          "statement": "s",
+          "covers": {
+            "documents": [
+              "nda"
+            ],
+            "sources": [
+              "term_sheet"
+            ]
+          }
+        }
+      },
+      "used_sources": {
+        "nda": [
+          "term_sheet",
+          "rent_roll"
+        ],
+        "note": [
+          "rent_roll"
+        ]
+      },
+      "expected": {
+        "records": {
+          "lapsed": {
+            "in_force": false,
+            "codes": [
+              "core.record.lapsed"
+            ]
+          },
+          "incomplete": {
+            "in_force": true,
+            "codes": []
+          }
+        },
+        "source_currency": {
+          "nda": "core.record.source_currency",
+          "note": "core.record.source_currency"
+        }
+      }
+    }
+  ]
+}
