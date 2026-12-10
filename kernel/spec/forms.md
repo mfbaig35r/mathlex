@@ -1,0 +1,99 @@
+# The form-text check
+
+Status: specified 2026-12-09 (M1 PR 1.9). Implements architecture §6 and
+ADR 0007. Reference implementation: `mathlex_kernel.core.forms`. Vectors:
+`vectors/forms/cases.json`.
+
+Most of a negotiated agreement is the agreed form, not claims. The kernel
+requires the document's canonical text **outside the holes** to equal the
+approved form's text outside them, part by part, under the declared
+normalizations and allowances. Every other difference is a **deviation**,
+reported with both texts and the document location. Deviations are Open until
+a lawyer signs them off. A wrong alignment of an unanchored document produces
+deviations; it can never pass.
+
+## 1. The form spec
+
+A library package describes a form with a spec (`holes.yaml`, carried as
+JSON):
+
+```json
+{
+  "holes": { "tag:party_a": "party_a", "tag:riders": "riders" },
+  "normalize": ["whitespace", "quotes"],
+  "draft_marking": [ { "text": "DRAFT", "part": "header:1" } ],
+  "optional_sections": { "tag:rider_tax_credit": "riders.tax_credit" },
+  "repeated_rows": [ "tag:property_row" ]
+}
+```
+
+- `holes`: form anchor name → claim id. The anchor is where the hole is in
+  the **form**; the claim's `at` in the IR is where it is in the
+  **document**. For anchored documents both are the same anchor name.
+- `normalize`: the ADR 0006 normalizations applied to both texts before
+  comparison (`claims.md` §2). `case_fold` is never applied to form text by
+  convention, but the spec does not forbid it.
+- `draft_marking`: texts a document may carry as whole paragraphs that the
+  form does not, optionally restricted to one part.
+- `optional_sections`: form section anchor → claim id. When that claim's
+  value is `false`, the section is absent from the document and the form's
+  section is skipped; otherwise the section is compared like any other text.
+  Only anchored sections are optional in M1.
+- `repeated_rows`: form row anchors (a row-level content control) marking a
+  template row the document may repeat.
+
+An unknown normalization or a malformed spec is a `ValueError` when the spec
+is read; the library's own checks keep that from reaching the kernel.
+
+## 2. Linearization
+
+Each part of each side is turned into a list of **units**, in document order:
+
+| Unit | From | Text |
+|---|---|---|
+| `p` | a paragraph | its canonical text with each hole span replaced by one hole mark |
+| `hole` | a paragraph or section that is wholly a hole | a hole mark |
+| `table-start`, `table-end` | a table | (none) |
+| `row` | a table row | the cells' texts joined with `\t`; a cell's blocks joined with `\n`; holes masked |
+| `repeat` | the form's template row | as `row` |
+| `instance` | a document row standing where the form repeats a row | as `row` |
+
+Sections are transparent: their blocks join the stream. A skipped optional
+section contributes nothing. Document rows are instances when they lie in the
+same table, at the template row's index and onward, leaving room for the
+form's rows after the template.
+
+Holes in the form come from `holes` and `repeated_rows` anchors; holes in the
+document come from the located claims (`claims.md` §1). A hole whose anchor is
+missing on either side, or whose claim is missing from the IR or not where the
+IR says, is `core.form.hole`. An optional section whose governing claim has no
+value is `core.form.option`.
+
+## 3. Comparison
+
+Per part, the two unit lists are walked together:
+
+- a document `p` unit that equals a draft marking for that part (under the
+  normalizations) is skipped;
+- a form `repeat` unit consumes every consecutive document `instance` unit;
+  each must match the template's text with holes as wildcards, else a
+  deviation; none at all is `core.form.repeat`;
+- units of different kinds are a deviation naming both kinds, and the part's
+  walk stops there to avoid a cascade;
+- `p` and `row` units must have equal normalized texts, else a deviation with
+  the form's text expected, the document's text found, and the document path;
+- form units left over are deviations (text the document lacks); document
+  units left over, other than markings, are deviations (text the form lacks).
+
+A form part the document lacks is `core.form.missing_part`. A document part
+the form lacks, holding anything but holes and markings, is
+`core.form.extra_part`. Every code has `error_class` `form_text`. In
+expected and found texts, a hole mark is shown as `{…}`.
+
+## 4. Vectors
+
+`vectors/forms/cases.json` gives `document` and `form` in the model's JSON
+form (`model.md` §5), the `spec`, `locations` (claim id → IR `at`), `values`
+(claim id → value) and `expected`: the failures as `{code, expected, found,
+path}` with absent fields null, in order. A kernel passes when the failures
+match exactly.

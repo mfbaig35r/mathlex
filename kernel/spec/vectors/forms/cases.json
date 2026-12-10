@@ -1,0 +1,1940 @@
+{
+  "spec": "forms.md",
+  "shared": {
+    "FORM": {
+      "reader": "docx",
+      "parts": [
+        {
+          "name": "body",
+          "blocks": [
+            {
+              "kind": "p",
+              "text": "MUTUAL NONDISCLOSURE AGREEMENT",
+              "runs": [
+                {
+                  "text": "MUTUAL NONDISCLOSURE AGREEMENT"
+                }
+              ]
+            },
+            {
+              "kind": "p",
+              "text": "This Agreement is between [Party A] and Contoso Ltd.",
+              "runs": [
+                {
+                  "text": "This Agreement is between [Party A] and Contoso Ltd."
+                }
+              ]
+            },
+            {
+              "kind": "section",
+              "anchor": "tag:non_solicit",
+              "blocks": [
+                {
+                  "kind": "p",
+                  "text": "Neither party will solicit the other's employees.",
+                  "runs": [
+                    {
+                      "text": "Neither party will solicit the other's employees."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "table",
+              "rows": [
+                {
+                  "cells": [
+                    {
+                      "blocks": [
+                        {
+                          "kind": "p",
+                          "text": "Unit",
+                          "runs": [
+                            {
+                              "text": "Unit"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "blocks": [
+                        {
+                          "kind": "p",
+                          "text": "Rent",
+                          "runs": [
+                            {
+                              "text": "Rent"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "cells": [
+                    {
+                      "blocks": [
+                        {
+                          "kind": "p",
+                          "text": "[unit]",
+                          "runs": [
+                            {
+                              "text": "[unit]"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "blocks": [
+                        {
+                          "kind": "p",
+                          "text": "$[rent]",
+                          "runs": [
+                            {
+                              "text": "$[rent]"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "cells": [
+                    {
+                      "blocks": [
+                        {
+                          "kind": "p",
+                          "text": "Total",
+                          "runs": [
+                            {
+                              "text": "Total"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "blocks": [
+                        {
+                          "kind": "p",
+                          "text": "[total]",
+                          "runs": [
+                            {
+                              "text": "[total]"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "p",
+              "text": "Signed.",
+              "runs": [
+                {
+                  "text": "Signed."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "header:1",
+          "blocks": [
+            {
+              "kind": "p",
+              "text": "Form NDA-1",
+              "runs": [
+                {
+                  "text": "Form NDA-1"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "name": "tag:party_a",
+          "path": [
+            "body",
+            "p",
+            1
+          ],
+          "start": 26,
+          "end": 35
+        },
+        {
+          "name": "tag:non_solicit",
+          "path": [
+            "body",
+            "section",
+            0
+          ]
+        },
+        {
+          "name": "tag:unit_row",
+          "path": [
+            "body",
+            "table",
+            0,
+            "row",
+            1
+          ]
+        },
+        {
+          "name": "tag:unit",
+          "path": [
+            "body",
+            "table",
+            0,
+            "row",
+            1,
+            "cell",
+            0,
+            "p",
+            0
+          ],
+          "start": 0,
+          "end": 6
+        },
+        {
+          "name": "tag:rent",
+          "path": [
+            "body",
+            "table",
+            0,
+            "row",
+            1,
+            "cell",
+            1,
+            "p",
+            0
+          ],
+          "start": 1,
+          "end": 7
+        },
+        {
+          "name": "tag:total",
+          "path": [
+            "body",
+            "table",
+            0,
+            "row",
+            2,
+            "cell",
+            1,
+            "p",
+            0
+          ],
+          "start": 0,
+          "end": 7
+        }
+      ],
+      "sheets": []
+    },
+    "SPEC": {
+      "holes": {
+        "tag:party_a": "party_a",
+        "tag:total": "total",
+        "tag:unit": "unit",
+        "tag:rent": "rent"
+      },
+      "normalize": [
+        "whitespace"
+      ],
+      "draft_marking": [
+        {
+          "text": "DRAFT",
+          "part": "header:1"
+        }
+      ],
+      "optional_sections": {
+        "tag:non_solicit": "has_non_solicit"
+      },
+      "repeated_rows": [
+        "tag:unit_row"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "unanchored document aligned by spans matches with two repeated rows",
+      "form": "FORM",
+      "spec": "SPEC",
+      "document": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "MUTUAL NONDISCLOSURE AGREEMENT",
+                "runs": [
+                  {
+                    "text": "MUTUAL NONDISCLOSURE AGREEMENT"
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "This  Agreement is between Northwind Holdings LLC and Contoso Ltd.",
+                "runs": [
+                  {
+                    "text": "This  Agreement is between Northwind Holdings LLC and Contoso Ltd."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "Neither party will solicit the other's employees.",
+                "runs": [
+                  {
+                    "text": "Neither party will solicit the other's employees."
+                  }
+                ]
+              },
+              {
+                "kind": "table",
+                "rows": [
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "Unit",
+                            "runs": [
+                              {
+                                "text": "Unit"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "Rent",
+                            "runs": [
+                              {
+                                "text": "Rent"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "1A",
+                            "runs": [
+                              {
+                                "text": "1A"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "$1,450",
+                            "runs": [
+                              {
+                                "text": "$1,450"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "2B",
+                            "runs": [
+                              {
+                                "text": "2B"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "$1,500",
+                            "runs": [
+                              {
+                                "text": "$1,500"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "Total",
+                            "runs": [
+                              {
+                                "text": "Total"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "$2,950",
+                            "runs": [
+                              {
+                                "text": "$2,950"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "Signed.",
+                "runs": [
+                  {
+                    "text": "Signed."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "header:1",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "DRAFT",
+                "runs": [
+                  {
+                    "text": "DRAFT"
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "Form NDA-1",
+                "runs": [
+                  {
+                    "text": "Form NDA-1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "locations": {
+        "party_a": {
+          "path": [
+            "body",
+            "p",
+            1
+          ],
+          "start": 27,
+          "end": 49
+        },
+        "total": {
+          "path": [
+            "body",
+            "table",
+            0,
+            "row",
+            3,
+            "cell",
+            1,
+            "p",
+            0
+          ],
+          "start": 0,
+          "end": 6
+        },
+        "unit": {
+          "path": [
+            "body",
+            "table",
+            0,
+            "row",
+            1,
+            "cell",
+            0,
+            "p",
+            0
+          ],
+          "start": 0,
+          "end": 2
+        },
+        "rent": {
+          "path": [
+            "body",
+            "table",
+            0,
+            "row",
+            1,
+            "cell",
+            1,
+            "p",
+            0
+          ],
+          "start": 1,
+          "end": 6
+        }
+      },
+      "values": {
+        "party_a": "Northwind Holdings LLC",
+        "total": "$2,950",
+        "has_non_solicit": true
+      },
+      "expected": []
+    },
+    {
+      "name": "optional section absent when its claim is false",
+      "form": "FORM",
+      "spec": "SPEC",
+      "document": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "MUTUAL NONDISCLOSURE AGREEMENT",
+                "runs": [
+                  {
+                    "text": "MUTUAL NONDISCLOSURE AGREEMENT"
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "This Agreement is between Northwind Holdings LLC and Contoso Ltd.",
+                "runs": [
+                  {
+                    "text": "This Agreement is between Northwind Holdings LLC and Contoso Ltd."
+                  }
+                ]
+              },
+              {
+                "kind": "table",
+                "rows": [
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "Unit",
+                            "runs": [
+                              {
+                                "text": "Unit"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "Rent",
+                            "runs": [
+                              {
+                                "text": "Rent"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "1A",
+                            "runs": [
+                              {
+                                "text": "1A"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "$1,450",
+                            "runs": [
+                              {
+                                "text": "$1,450"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "Total",
+                            "runs": [
+                              {
+                                "text": "Total"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "$1,450",
+                            "runs": [
+                              {
+                                "text": "$1,450"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "Signed.",
+                "runs": [
+                  {
+                    "text": "Signed."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "header:1",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Form NDA-1",
+                "runs": [
+                  {
+                    "text": "Form NDA-1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "locations": {
+        "party_a": {
+          "path": [
+            "body",
+            "p",
+            1
+          ],
+          "start": 26,
+          "end": 48
+        },
+        "total": {
+          "path": [
+            "body",
+            "table",
+            0,
+            "row",
+            2,
+            "cell",
+            1,
+            "p",
+            0
+          ],
+          "start": 0,
+          "end": 6
+        },
+        "unit": {
+          "path": [
+            "body",
+            "table",
+            0,
+            "row",
+            1,
+            "cell",
+            0,
+            "p",
+            0
+          ],
+          "start": 0,
+          "end": 2
+        },
+        "rent": {
+          "path": [
+            "body",
+            "table",
+            0,
+            "row",
+            1,
+            "cell",
+            1,
+            "p",
+            0
+          ],
+          "start": 1,
+          "end": 6
+        }
+      },
+      "values": {
+        "party_a": "Northwind Holdings LLC",
+        "total": "$1,450",
+        "has_non_solicit": false
+      },
+      "expected": []
+    },
+    {
+      "name": "wrong alignment, edited form text, template row broken, missing paragraph, extra part",
+      "form": "FORM",
+      "spec": "SPEC",
+      "document": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "MUTUAL NON-DISCLOSURE AGREEMENT",
+                "runs": [
+                  {
+                    "text": "MUTUAL NON-DISCLOSURE AGREEMENT"
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "This Agreement is between Northwind Holdings LLC and Contoso Ltd.",
+                "runs": [
+                  {
+                    "text": "This Agreement is between Northwind Holdings LLC and Contoso Ltd."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "Neither party will solicit the other's employees.",
+                "runs": [
+                  {
+                    "text": "Neither party will solicit the other's employees."
+                  }
+                ]
+              },
+              {
+                "kind": "table",
+                "rows": [
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "Unit",
+                            "runs": [
+                              {
+                                "text": "Unit"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "Rent",
+                            "runs": [
+                              {
+                                "text": "Rent"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "1A",
+                            "runs": [
+                              {
+                                "text": "1A"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "EUR 1,450",
+                            "runs": [
+                              {
+                                "text": "EUR 1,450"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "Total",
+                            "runs": [
+                              {
+                                "text": "Total"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "$1,450",
+                            "runs": [
+                              {
+                                "text": "$1,450"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "header:1",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Form NDA-1",
+                "runs": [
+                  {
+                    "text": "Form NDA-1"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "footer:1",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Page 1",
+                "runs": [
+                  {
+                    "text": "Page 1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "locations": {
+        "party_a": {
+          "path": [
+            "body",
+            "p",
+            1
+          ],
+          "start": 26,
+          "end": 36
+        },
+        "total": {
+          "path": [
+            "body",
+            "table",
+            0,
+            "row",
+            2,
+            "cell",
+            1,
+            "p",
+            0
+          ],
+          "start": 0,
+          "end": 6
+        },
+        "unit": {
+          "path": [
+            "body",
+            "table",
+            0,
+            "row",
+            1,
+            "cell",
+            0,
+            "p",
+            0
+          ],
+          "start": 0,
+          "end": 2
+        },
+        "rent": {
+          "path": [
+            "body",
+            "table",
+            0,
+            "row",
+            1,
+            "cell",
+            1,
+            "p",
+            0
+          ],
+          "start": 4,
+          "end": 9
+        }
+      },
+      "values": {
+        "party_a": "Northwind Holdings LLC",
+        "total": "$1,450",
+        "has_non_solicit": true
+      },
+      "expected": [
+        {
+          "code": "core.form.deviation",
+          "expected": "MUTUAL NONDISCLOSURE AGREEMENT",
+          "found": "MUTUAL NON-DISCLOSURE AGREEMENT",
+          "path": [
+            "body",
+            "p",
+            0
+          ]
+        },
+        {
+          "code": "core.form.deviation",
+          "expected": "This Agreement is between {…} and Contoso Ltd.",
+          "found": "This Agreement is between {…}Holdings LLC and Contoso Ltd.",
+          "path": [
+            "body",
+            "p",
+            1
+          ]
+        },
+        {
+          "code": "core.form.deviation",
+          "expected": "{…}\t${…}",
+          "found": "{…}\tEUR {…}",
+          "path": [
+            "body",
+            "table",
+            0,
+            "row",
+            1
+          ]
+        },
+        {
+          "code": "core.form.deviation",
+          "expected": "Signed.",
+          "found": null,
+          "path": [
+            "body",
+            "p",
+            2
+          ]
+        },
+        {
+          "code": "core.form.extra_part",
+          "expected": null,
+          "found": "footer:1",
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "an inserted paragraph is one deviation and stops the walk of that part",
+      "form": "FORM",
+      "spec": "SPEC",
+      "document": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "MUTUAL NONDISCLOSURE AGREEMENT",
+                "runs": [
+                  {
+                    "text": "MUTUAL NONDISCLOSURE AGREEMENT"
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "This  Agreement is between Northwind Holdings LLC and Contoso Ltd.",
+                "runs": [
+                  {
+                    "text": "This  Agreement is between Northwind Holdings LLC and Contoso Ltd."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "Neither party will solicit the other's employees.",
+                "runs": [
+                  {
+                    "text": "Neither party will solicit the other's employees."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "Either party may terminate on thirty days' notice.",
+                "runs": [
+                  {
+                    "text": "Either party may terminate on thirty days' notice."
+                  }
+                ]
+              },
+              {
+                "kind": "table",
+                "rows": [
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "Unit",
+                            "runs": [
+                              {
+                                "text": "Unit"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "Rent",
+                            "runs": [
+                              {
+                                "text": "Rent"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "1A",
+                            "runs": [
+                              {
+                                "text": "1A"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "$1,450",
+                            "runs": [
+                              {
+                                "text": "$1,450"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "2B",
+                            "runs": [
+                              {
+                                "text": "2B"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "$1,500",
+                            "runs": [
+                              {
+                                "text": "$1,500"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "Total",
+                            "runs": [
+                              {
+                                "text": "Total"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "$2,950",
+                            "runs": [
+                              {
+                                "text": "$2,950"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "Signed.",
+                "runs": [
+                  {
+                    "text": "Signed."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "header:1",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "DRAFT",
+                "runs": [
+                  {
+                    "text": "DRAFT"
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "Form NDA-1",
+                "runs": [
+                  {
+                    "text": "Form NDA-1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "locations": {
+        "party_a": {
+          "path": [
+            "body",
+            "p",
+            1
+          ],
+          "start": 27,
+          "end": 49
+        },
+        "total": {
+          "path": [
+            "body",
+            "table",
+            0,
+            "row",
+            3,
+            "cell",
+            1,
+            "p",
+            0
+          ],
+          "start": 0,
+          "end": 6
+        },
+        "unit": {
+          "path": [
+            "body",
+            "table",
+            0,
+            "row",
+            1,
+            "cell",
+            0,
+            "p",
+            0
+          ],
+          "start": 0,
+          "end": 2
+        },
+        "rent": {
+          "path": [
+            "body",
+            "table",
+            0,
+            "row",
+            1,
+            "cell",
+            1,
+            "p",
+            0
+          ],
+          "start": 1,
+          "end": 6
+        }
+      },
+      "values": {
+        "party_a": "Northwind Holdings LLC",
+        "total": "$2,950",
+        "has_non_solicit": true
+      },
+      "expected": [
+        {
+          "code": "core.form.deviation",
+          "expected": "",
+          "found": "Either party may terminate on thirty days' notice.",
+          "path": [
+            "body",
+            "p",
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "name": "no repeated rows at all, missing part, hole without a claim, option without a value",
+      "form": "FORM",
+      "spec": {
+        "holes": {
+          "tag:party_a": "party_a",
+          "tag:total": "total"
+        },
+        "optional_sections": {
+          "tag:non_solicit": "has_non_solicit"
+        },
+        "repeated_rows": [
+          "tag:unit_row"
+        ]
+      },
+      "document": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "MUTUAL NONDISCLOSURE AGREEMENT",
+                "runs": [
+                  {
+                    "text": "MUTUAL NONDISCLOSURE AGREEMENT"
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "This Agreement is between Northwind Holdings LLC and Contoso Ltd.",
+                "runs": [
+                  {
+                    "text": "This Agreement is between Northwind Holdings LLC and Contoso Ltd."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "Neither party will solicit the other's employees.",
+                "runs": [
+                  {
+                    "text": "Neither party will solicit the other's employees."
+                  }
+                ]
+              },
+              {
+                "kind": "table",
+                "rows": [
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "Unit",
+                            "runs": [
+                              {
+                                "text": "Unit"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "Rent",
+                            "runs": [
+                              {
+                                "text": "Rent"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "Total",
+                            "runs": [
+                              {
+                                "text": "Total"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "$0",
+                            "runs": [
+                              {
+                                "text": "$0"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "Signed.",
+                "runs": [
+                  {
+                    "text": "Signed."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "locations": {
+        "party_a": {
+          "path": [
+            "body",
+            "p",
+            1
+          ],
+          "start": 26,
+          "end": 48
+        }
+      },
+      "values": {
+        "party_a": "Northwind Holdings LLC"
+      },
+      "expected": [
+        {
+          "code": "core.form.option",
+          "expected": "has_non_solicit",
+          "found": null,
+          "path": null
+        },
+        {
+          "code": "core.form.hole",
+          "expected": "total",
+          "found": null,
+          "path": null
+        },
+        {
+          "code": "core.form.repeat",
+          "expected": "[unit]\t$[rent]",
+          "found": null,
+          "path": [
+            "body",
+            "table",
+            0,
+            "row",
+            1
+          ]
+        },
+        {
+          "code": "core.form.deviation",
+          "expected": "Total\t{…}",
+          "found": "Total\t$0",
+          "path": [
+            "body",
+            "table",
+            0,
+            "row",
+            1
+          ]
+        },
+        {
+          "code": "core.form.missing_part",
+          "expected": "header:1",
+          "found": null,
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "anchored document walks hole to hole",
+      "form": "FORM",
+      "spec": {
+        "holes": {
+          "tag:party_a": "party_a",
+          "tag:total": "total",
+          "tag:non_solicit": "non_solicit",
+          "tag:unit": "unit",
+          "tag:rent": "rent"
+        },
+        "repeated_rows": [
+          "tag:unit_row"
+        ]
+      },
+      "document": {
+        "reader": "docx",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "MUTUAL NONDISCLOSURE AGREEMENT",
+                "runs": [
+                  {
+                    "text": "MUTUAL NONDISCLOSURE AGREEMENT"
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "This Agreement is between Northwind Holdings LLC and Contoso Ltd.",
+                "runs": [
+                  {
+                    "text": "This Agreement is between Northwind Holdings LLC and Contoso Ltd."
+                  }
+                ]
+              },
+              {
+                "kind": "section",
+                "anchor": "tag:non_solicit",
+                "blocks": [
+                  {
+                    "kind": "p",
+                    "text": "Anything at all in the hole.",
+                    "runs": [
+                      {
+                        "text": "Anything at all in the hole."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "table",
+                "rows": [
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "Unit",
+                            "runs": [
+                              {
+                                "text": "Unit"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "Rent",
+                            "runs": [
+                              {
+                                "text": "Rent"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "1A",
+                            "runs": [
+                              {
+                                "text": "1A"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "$1,450",
+                            "runs": [
+                              {
+                                "text": "$1,450"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "Total",
+                            "runs": [
+                              {
+                                "text": "Total"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "$1,450",
+                            "runs": [
+                              {
+                                "text": "$1,450"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "Signed.",
+                "runs": [
+                  {
+                    "text": "Signed."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "header:1",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Form NDA-1",
+                "runs": [
+                  {
+                    "text": "Form NDA-1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [
+          {
+            "name": "tag:party_a",
+            "path": [
+              "body",
+              "p",
+              1
+            ],
+            "start": 26,
+            "end": 48
+          },
+          {
+            "name": "tag:non_solicit",
+            "path": [
+              "body",
+              "section",
+              0
+            ]
+          },
+          {
+            "name": "tag:unit",
+            "path": [
+              "body",
+              "table",
+              0,
+              "row",
+              1,
+              "cell",
+              0,
+              "p",
+              0
+            ],
+            "start": 0,
+            "end": 2
+          },
+          {
+            "name": "tag:rent",
+            "path": [
+              "body",
+              "table",
+              0,
+              "row",
+              1,
+              "cell",
+              1,
+              "p",
+              0
+            ],
+            "start": 1,
+            "end": 6
+          },
+          {
+            "name": "tag:total",
+            "path": [
+              "body",
+              "table",
+              0,
+              "row",
+              2,
+              "cell",
+              1,
+              "p",
+              0
+            ],
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "sheets": []
+      },
+      "locations": {
+        "party_a": {
+          "anchor": "tag:party_a"
+        },
+        "total": {
+          "anchor": "tag:total"
+        },
+        "non_solicit": {
+          "anchor": "tag:non_solicit"
+        },
+        "unit": {
+          "anchor": "tag:unit"
+        },
+        "rent": {
+          "anchor": "tag:rent"
+        }
+      },
+      "values": {
+        "party_a": "Northwind Holdings LLC",
+        "total": "$1,450"
+      },
+      "expected": []
+    },
+    {
+      "name": "structure differs: a table where the form has a paragraph",
+      "form": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Title",
+                "runs": [
+                  {
+                    "text": "Title"
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "Body",
+                "runs": [
+                  {
+                    "text": "Body"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "spec": {},
+      "document": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Title",
+                "runs": [
+                  {
+                    "text": "Title"
+                  }
+                ]
+              },
+              {
+                "kind": "table",
+                "rows": []
+              },
+              {
+                "kind": "p",
+                "text": "Body",
+                "runs": [
+                  {
+                    "text": "Body"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "locations": {},
+      "values": {},
+      "expected": [
+        {
+          "code": "core.form.deviation",
+          "expected": "Body",
+          "found": "",
+          "path": [
+            "body",
+            "table",
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "form anchors missing and document claim not where the IR says",
+      "form": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "x",
+                "runs": [
+                  {
+                    "text": "x"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "spec": {
+        "holes": {
+          "tag:gone": "gone"
+        },
+        "optional_sections": {
+          "tag:opt": "flag"
+        },
+        "repeated_rows": [
+          "tag:rows"
+        ]
+      },
+      "document": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "x",
+                "runs": [
+                  {
+                    "text": "x"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "locations": {
+        "gone": {
+          "path": [
+            "body",
+            "p",
+            5
+          ]
+        }
+      },
+      "values": {
+        "flag": false
+      },
+      "expected": [
+        {
+          "code": "core.form.hole",
+          "expected": "tag:gone",
+          "found": null,
+          "path": null
+        },
+        {
+          "code": "core.form.hole",
+          "expected": "tag:opt",
+          "found": null,
+          "path": null
+        },
+        {
+          "code": "core.form.hole",
+          "expected": "tag:rows",
+          "found": null,
+          "path": null
+        },
+        {
+          "code": "core.form.hole",
+          "expected": "gone",
+          "found": null,
+          "path": null
+        }
+      ]
+    }
+  ]
+}
