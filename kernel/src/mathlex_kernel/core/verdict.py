@@ -31,11 +31,7 @@ LEVELS = ("Matched", "Attested", "Assumed", "Open")
 BASE_LEVEL = {"attested": "Attested", "decided": "Assumed", "assumed": "Assumed"}
 #: Claim types whose evidence is a source document (HR-8 applies to them).
 SOURCED = frozenset({"value", "copied", "embedded"})
-RECORD_LISTS = {
-    "signoff": "signoffs",
-    "assumption": "assumptions",
-    "attestation": "attestations",
-}
+RECORD_LISTS = {kind: kind + "s" for kind in records.KINDS}
 CLOSES_WITH = {
     "value_vs_source": "a corrected value, a corrected source, or a sign-off covering the claim",
     "spec_or_mapping": "a corrected claim or document type, or a sign-off covering the claim",
@@ -89,9 +85,6 @@ class Run:
         }
     )
     statuses: dict[str, dict[str, records.Status]] = field(default_factory=dict)
-
-    def rely(self, kind: str, address: str) -> None:
-        self.relied_on[RECORD_LISTS[kind]].add(address)
 
 
 def check(root: Path, readers: Readers) -> Result:
@@ -319,18 +312,21 @@ def _document(run: Run, entry: Obj) -> Obj:
         outcomes = claims.check_document(ir, document, run.sources, scope)
 
     if typedef is not None:
-        if typedef.package not in run.verified.approvals:
+        for package in _closure(run.verified.manifests, typedef.package):
+            if package in run.verified.approvals:
+                run.relied_on[RECORD_LISTS["signoff"]].add(
+                    run.verified.approvals[package]
+                )
+                continue
             failures.append(
                 _fail(
                     "unapproved_package",
                     "spec_or_mapping",
-                    f"package {typedef.package!r} has no approval in force; every claim is capped at Assumed",
-                    found=typedef.package,
+                    f"package {package!r} has no approval in force; every claim is capped at Assumed",
+                    found=package,
                 )
             )
             caps["*"] = "Assumed"
-        else:
-            run.rely("signoff", run.verified.approvals[typedef.package])
         failures.extend(rules.check_schema(ir, typedef.schema))
         failures.extend(rules.check_rules(typedef.schema.rules, scope))
         if (
@@ -362,7 +358,7 @@ def _document(run: Run, entry: Obj) -> Obj:
         failures.append(currency)
         caps["sourced"] = "Assumed"
     else:
-        run.rely("assumption", currency)
+        run.relied_on[RECORD_LISTS["assumption"]].add(currency)
 
     accepted = records.accepted_goals(document_id, run.verified.records, statuses)
     certificates = [
@@ -385,7 +381,7 @@ def _document(run: Run, entry: Obj) -> Obj:
         if goal_id is None:
             blocking.append(failure)
         elif goal_id in accepted:
-            run.rely("signoff", accepted[goal_id])
+            run.relied_on[RECORD_LISTS["signoff"]].add(accepted[goal_id])
         else:
             goals.append(
                 _goal(
@@ -435,7 +431,7 @@ def _form(
         if accepted is None:
             yield failure
         else:
-            run.rely("signoff", accepted)
+            run.relied_on[RECORD_LISTS["signoff"]].add(accepted)
 
 
 def _goal_id(document_id: str, failure: Failure) -> str | None:
@@ -492,7 +488,7 @@ def _certificate(
         failure = _record_backing(run, document_id, outcome, kind, address, statuses)
         if failure is None:
             cited[RECORD_LISTS[kind]].append(address)
-            run.rely(kind, address)
+            run.relied_on[RECORD_LISTS[kind]].add(address)
         else:
             outcome.failures.append(failure)
     level = BASE_LEVEL.get(outcome.type, "Matched")
@@ -502,14 +498,14 @@ def _certificate(
         caps.get("sourced") if outcome.type in SOURCED else None,
     ):
         if cap is not None:
-            level = _weaker(level, cap)
+            level = LEVELS[max(LEVELS.index(level), LEVELS.index(cap))]
     if outcome.failures:
         level = "Open"
         goal_id = f"{document_id}:{outcome.claim}"
         if goal_id in accepted:
             level = "Assumed"
             cited["signoffs"].append(accepted[goal_id])
-            run.rely("signoff", accepted[goal_id])
+            run.relied_on[RECORD_LISTS["signoff"]].add(accepted[goal_id])
     certificate: Obj = {
         "claim": outcome.claim,
         "type": outcome.type,
@@ -561,8 +557,13 @@ def _strs(values: Iterable[str]) -> list[Json]:
     return cast(list[Json], sorted(set(values)))
 
 
-def _weaker(a: str, b: str) -> str:
-    return LEVELS[max(LEVELS.index(a), LEVELS.index(b))]
+def _closure(manifests: Mapping[str, Obj], package: str) -> list[str]:
+    """The package and everything it imports, transitively, in first-seen order."""
+    seen = [package]
+    for name in seen:
+        imports = cast(list[Obj], manifests[name].get("imports", []))
+        seen += [cast(str, e["package"]) for e in imports if e["package"] not in seen]
+    return seen
 
 
 # --------------------------------------------------------------------------

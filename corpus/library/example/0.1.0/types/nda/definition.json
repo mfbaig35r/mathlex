@@ -1,0 +1,94 @@
+{
+  "claims": {
+    "title": {
+      "kind": "core.text",
+      "required": true
+    },
+    "party_a": {
+      "kind": "core.party.name",
+      "required": true
+    },
+    "counterparty": {
+      "kind": "core.party.name",
+      "required": true
+    },
+    "term_years": {
+      "kind": "core.integer",
+      "required": true
+    },
+    "governing_law": {
+      "kind": "core.text",
+      "required": true
+    },
+    "party_a_signature": {
+      "kind": "core.party.name",
+      "required": true
+    },
+    "non_solicit_scope": {
+      "kind": "core.text"
+    }
+  },
+  "rules": [
+    {
+      "id": "example.term-at-most-three-years",
+      "holds": {
+        "op": "core.le",
+        "args": [
+          {
+            "claim": "term_years"
+          },
+          {
+            "number": "3"
+          }
+        ]
+      },
+      "explain": "The confidentiality term is at most three years."
+    },
+    {
+      "id": "example.governing-law-from-the-list",
+      "holds": {
+        "op": "core.or",
+        "args": [
+          {
+            "op": "core.eq",
+            "args": [
+              {
+                "claim": "governing_law"
+              },
+              {
+                "text": "New York"
+              }
+            ]
+          },
+          {
+            "op": "core.eq",
+            "args": [
+              {
+                "claim": "governing_law"
+              },
+              {
+                "text": "Delaware"
+              }
+            ]
+          }
+        ]
+      },
+      "explain": "Governing law is New York or Delaware."
+    },
+    {
+      "id": "example.first-party-named-consistently",
+      "holds": {
+        "op": "core.eq",
+        "args": [
+          {
+            "claim": "party_a"
+          },
+          {
+            "claim": "party_a_signature"
+          }
+        ]
+      },
+      "explain": "The first party is named the same way in the signature block as at the start."
+    }
+  ]
+}

@@ -36,10 +36,11 @@ these blobs like any other; a missing or mismatched one is fatal there.
 A type no listed package defines is `core.verdict.unknown_type`
 (`spec_or_mapping`) on the document, which is then Draft; its claims are
 still located and checked. A definition that does not load is
-`core.verdict.library`. A type's package with no approval in force
-(`bundle.md` §2 step 9) is `core.verdict.unapproved_package`, and every
-claim of the document is capped at Assumed; the approving sign-off of an
-approved package is relied on.
+`core.verdict.library`. A type's package, or any package it imports
+transitively, with no approval in force (`bundle.md` §2 step 9) is
+`core.verdict.unapproved_package`, and every claim of the document is capped
+at Assumed; the approving sign-off of each approved package in that closure
+is relied on.
 
 ## 3. Check levels
 
@@ -52,7 +53,7 @@ Each claim gets one level, the weakest of:
 | an `attested` claim whose attestation is in force and answers its value | Attested, never higher (MV-6) |
 | a `decided` or `assumed` claim whose record is in force and covers it | Assumed |
 | the claim stage's cap (a formula cell, K-13) | Assumed |
-| the document's package unapproved | Assumed |
+| the document's package, or one it imports, unapproved | Assumed |
 | no source currency for the document (§5), on a sourced claim | Assumed |
 
 `Matched` is stronger than `Attested`, which is stronger than `Assumed`,

@@ -27,7 +27,7 @@ def test_vector(name: str) -> None:
         "rehearsal": result.bundle.rehearsal if result.bundle else None,
         "failures": sorted(failure.code for failure in result.failures),
         "unrostered": sorted(result.bundle.unrostered) if result.bundle else [],
-        "approved": sorted(result.bundle.approved) if result.bundle else [],
+        "approved": sorted(result.bundle.approvals) if result.bundle else [],
     }
     assert got == expected, [str(f.message) for f in result.failures]
 

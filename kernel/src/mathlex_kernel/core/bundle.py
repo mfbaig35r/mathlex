@@ -64,10 +64,6 @@ class Verified:
     approvals: dict[str, str]
 
     @property
-    def approved(self) -> frozenset[str]:
-        return frozenset(self.approvals)
-
-    @property
     def rehearsal(self) -> bool:
         authority = cast(Obj, self.trust_root["authority"])
         return authority["kind"] == "rehearsal"

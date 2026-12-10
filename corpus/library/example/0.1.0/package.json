@@ -1,0 +1,17 @@
+{
+  "package": "example",
+  "version": "0.1.0",
+  "imports": [
+    {
+      "package": "core",
+      "version": "1.0.0"
+    }
+  ],
+  "policy": "policy.json",
+  "types": [
+    {
+      "name": "example.nda",
+      "definition": "types/nda/definition.json"
+    }
+  ]
+}

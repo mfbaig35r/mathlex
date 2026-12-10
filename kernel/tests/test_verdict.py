@@ -98,9 +98,8 @@ def test_clean_is_final_eligible_with_the_expected_levels() -> None:
     assert whole["rehearsal"] is False
     assert whole["failures"] == []
     relied = cast(Obj, whole["relied_on"])
-    assert (
-        len(cast(list[Json], relied["signoffs"])) == 3
-    )  # the law sign-off and two approvals
+    # two claim sign-offs, and the approvals of example and of core, which it imports
+    assert len(cast(list[Json], relied["signoffs"])) == 4
     assert len(cast(list[Json], relied["assumptions"])) == 2
     assert len(cast(list[Json], relied["attestations"])) == 1
     assert cast(Obj, whole["kernel"])["readers"] == ["text"]
@@ -395,11 +394,6 @@ def test_a_claim_without_a_value_has_no_value_in_its_certificate(
     assert "value" not in certificate
     assert certificate["level"] == "Open"
     assert _codes(cast(list[Obj], document["failures"])) == ["core.schema.unknown"]
-
-
-def test_weaker_level() -> None:
-    assert verdict._weaker("Matched", "Assumed") == "Assumed"
-    assert verdict._weaker("Open", "Attested") == "Open"
 
 
 def test_goal_id_for_other_failures_is_none() -> None:

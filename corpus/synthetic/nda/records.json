@@ -1,0 +1,63 @@
+{
+  "title": {
+    "signoff": "1",
+    "by": "reviewer@example.com",
+    "role": "approver",
+    "at": "2026-12-09T15:00:00Z",
+    "covers": {
+      "kind": "claim",
+      "document": "nda",
+      "claim": "title",
+      "value": "Mutual Nondisclosure Agreement"
+    },
+    "bound": {
+      "type": "example.nda@0.1.0"
+    },
+    "note": "Agreed title for the mutual form."
+  },
+  "currency": {
+    "assumption": "1",
+    "name": "core.source_currency",
+    "by": "associate@example.com",
+    "role": "associate",
+    "at": "2026-12-09T15:00:00Z",
+    "statement": "The term sheet dated 2026-12-08 is the current version.",
+    "covers": {
+      "documents": [
+        "nda"
+      ],
+      "sources": [
+        "@file:term_sheet"
+      ]
+    }
+  },
+  "non_solicit": {
+    "attestation": "1",
+    "model": {
+      "name": "example-model",
+      "version": "2026-06"
+    },
+    "template": {
+      "id": "example.non_solicit_scope",
+      "version": "1.0.0"
+    },
+    "at": "2026-12-09T15:00:00Z",
+    "covers": {
+      "document": "nda",
+      "claim": "non_solicit_scope"
+    },
+    "source": "@file:nda",
+    "locator": {
+      "path": [
+        "body",
+        "p",
+        4
+      ],
+      "start": 0,
+      "end": 57
+    },
+    "question": "Whose staff may neither party hire?",
+    "answer": "the other's staff",
+    "quote": "may hire the other's staff"
+  }
+}
