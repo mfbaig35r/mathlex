@@ -28,6 +28,29 @@ any code.
 
 M6 to M8 can overlap once M5 has started, because they touch different code.
 
+## Three products, three tracks
+
+The charter's thesis (§4) says Mathlex is a standard with an institution behind
+it, not an application. The milestones above build three products, and each
+piece of work should know which one it serves:
+
+| Track | What it is | Open or ours | Milestones |
+|---|---|---|---|
+| **The standard** | the specifications in `kernel/spec/`, the published schemas, the conformance vectors, a versioning policy, and the reference kernel that implements them | open, early (D1, after M2) | M0, M1, M6, M8 |
+| **The authority** | trust roots, approver enrolment, the ledger and its audit log, re-checking when sources change, the statement of what an authority warrants (ADR 0015) | ours; the institution the thesis depends on | M2 (the producer's own log), M4, M9, M10 |
+| **The library** | `core`, public forms, and the governance that lets a firm publish private packages whose certificates anyone can verify | `core` and public packages open with the standard; firm packages private | M3, M5, M6, M7 |
+
+Two deliverables follow from the tracks and are not yet in any milestone:
+
+- **The conformance suite as its own artefact.** The vectors exist but are
+  filed as the Python kernel's tests. Move them under `conformance/` with a
+  README written for someone building a second kernel from the specifications
+  alone, before D1 and well before M8.
+- **A target for M5 before it starts.** On the public negotiated agreements
+  in the M5 corpus, the acceptable Open rate for a model-proposed IR is agreed
+  with the supervising lawyers first, so elaboration is done when it is useful
+  rather than when it works.
+
 ## M0. Foundations
 
 The repository, CI and kernel guards, before any kernel logic. Detail in
@@ -117,6 +140,9 @@ happens in both repositories, and its PRs follow its own repository's rules.
 
 ## M4. Ledger, API and MCP
 
+0. The authority's shape is decided first (ADR 0015, Fahad's questions
+   answered) and its statement of what it warrants is written and schematised
+   before the ledger issues a non-rehearsal root.
 1. PostgreSQL: records (sign-offs, assumptions, attestations, revocations),
    verdicts and library approvals. Append-only triggers and a hash-chained
    audit log. The ledger issues trust roots (ADR 0013).
@@ -160,6 +186,8 @@ happens in both repositories, and its PRs follow its own repository's rules.
      checks.
 6. A **blind review pilot**: lawyers review synthetic human drafts without
    seeing verdicts, and their findings are captured in structured form (HR-7).
+7. The **Open-rate target** for model-proposed IR on the public agreements is
+   agreed with the supervising lawyers before items 1 and 2 are built.
 
 **Exit:** the requirements' phase 2b gate: miss and false-alarm rates on human
 drafts, agreed with the supervising lawyers.
@@ -201,8 +229,8 @@ silent, fix the spec first. CI runs both kernels over every corpus, Mathlex's
 and the library's, and fails on any difference in verdict bytes.
 
 **Exit:**
-- The two kernels agree everywhere.
-- Fahad decides D1 (publishing).
+- The two kernels agree everywhere, on the conformance suite and both corpora.
+- The specification is amended wherever the second kernel found it silent.
 
 ## M9. Portfolio views and routing
 
@@ -238,7 +266,7 @@ but the call is Fahad's.
 
 | | Decision | When | Recommendation |
 |---|---|---|---|
-| D1 | Open-source the kernel, specifications and shared library? | before external use; at M8 at the latest | Publish the specifications and kernel (Apache-2.0) after M8 agreement. Keep the platform proprietary, and the library private until its governance is proven (ADR 0012). |
+| D1 | Open-source the kernel, specifications and shared library? | after the M2 exit (moved from M8 at the M1 exit) | Publish the standard first: specifications, schemas and the conformance suite, then the reference kernel, under a licence that keeps the name, once M2 has proved the IR against a real producer (M1 changed two published schemas; after publication each such change is a standards change). Keep the platform and the authority proprietary; publish `core` and public-form packages with the standard and keep firm packages private (ADR 0012, ADR 0015). |
 | D2 | Who approves shared library packages, and who are the supervising lawyers for the gates? | M2 exit / M3 | Two named lawyers. Until then, Fahad approves synthetic and public packages marked *rehearsal*, which cannot pass a real final. |
 | D3 | Does the first producer require a Final-eligible verdict before making a final? | M2 exit | Yes, once the M2 gate is passed. |
 | D4 | Where do review views live: Mathlex's own web app, or the first producer's? | M9 | Mathlex's own small app, because Mathlex serves more than one producer. |
@@ -247,6 +275,7 @@ but the call is Fahad's.
 | D7 | The second practice area for M6 | M6 | Commercial contracts against a playbook (NDA/MSA), because openly licensed standard forms make a corpus with no client data. |
 | D8 | Production deployment | M10 | Alongside the first producer, on whatever cloud subscription the firm running it approves. |
 | D9 | Accept the kernel budgets in ADR 0001 | M0 | **Decided 2026-12-09: accepted.** **Amendment 1 accepted the same evening: core 4,000; Amendment 2 at the M1 exit review: core 4,500 (ADR 0001).** Core 2,500; docx 900; xlsx 300; text 150; html 600, with `explain` outside the kernel, the core count reviewed at the M1 exit, and a docx raise expected by ADR at M3 when numbering and styles land. |
+| D11 | The shape of the authority (ADR 0015): who runs the first non-rehearsal one, who enrols approvers, what it keeps, whether a shared authority is a goal | before M4 | Per-firm authorities first, each with a published statement; a shared authority named but not built; the project warrants the specification and the reference kernel's conformance, nothing about any authority's operation. |
 | D10 | Which MCP hosts first, and is Harvey one of them? | M4 | **Decided 2026-12-09: accepted as recommended.** Claude Code and Claude Desktop through the local mode from M1; the first producer's assistant through the remote mode in M4. Confirm whether Harvey can act as an MCP client and on what terms before M4; if not, Harvey receives goal lists and explanations as documents through its upload path. |
 
 ## Requirements traceability

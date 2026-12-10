@@ -96,7 +96,57 @@ These are non-negotiable. A design that breaks one is wrong even if it works.
    never enter a code repository, the test corpus or the issue tracker. Tests
    and the corpus use public forms and synthetic deals only.
 
-## 4. Glossary
+## 4. Thesis
+
+The long-term ambition for Mathlex is to become an underlying trust primitive
+that legal platforms can embed, rather than another application competing with
+them. Its open specification, deterministic kernel and portable certificates
+should establish a producer-agnostic standard for independently verifiable
+legal artefacts. The kernel is a reference implementation of the protocol, not
+the protocol itself: an alternative implementation written from the
+specifications must produce equivalent verdicts. The library should grow into
+a composable ecosystem of lawyer-governed, executable legal knowledge, much as
+Mathlib did for mathematics. At maturity, Mathlex's greatest value is
+institutional trust in its verification standard, whichever platform produced
+the document.
+
+Four things the thesis asks for that the artefact does not yet give, kept here
+so that the argument and its gaps are read together:
+
+1. **The kernel is still the protocol.** The specifications were written with
+   the code, and twice in M1 a published schema changed because the kernel
+   needed it. A standard exists when a kernel change the specification does not
+   license is a bug. The second kernel (M8) and a conformance suite that stands
+   on its own make that true; until then, treat every schema change as a
+   standards change (roadmap, D1).
+2. **The authority is the trust primitive, not the kernel.** A verdict is worth
+   what the trust root behind it is worth, and the only authority that exists
+   today is `rehearsal`. Who issues roots, who enrols approvers and signers, and
+   who stands behind their rosters is an institution, with liability, that no
+   code supplies ([ADR 0015](architecture/decisions/0015-the-authority.md)).
+   It is the critical path of this thesis.
+3. **"Whichever platform produced the document" holds for anchored documents
+   today.** For prose from other platforms, an untrusted elaborator proposes
+   the claims and a wrong proposal fails rather than passes, which is the right
+   failure mode; but the verdict is then a verdict on the proposal, and its
+   Open rate decides whether platforms find it useful. M5 sets that target
+   before it builds.
+4. **The library's trust is social, not mechanical.** Mathlib's contributions
+   are checked by Lean. A library rule here is checked for type and evaluation,
+   not for legal correctness: the kernel checks that a document satisfies a
+   rule a lawyer wrote. Governance therefore comes from named approvers,
+   revocation and provenance (ADR 0011, ADR 0013), not from the checker, and
+   most of the valuable rules will stay in private firm packages. The
+   standard's value is that a private package still produces a certificate
+   anyone can verify.
+
+The thesis also says where the value accrues. If the kernel is a reference
+implementation, it earns nothing directly. What a platform pays for is a trust
+root it can cite, approved packages it can rely on, and re-checking when
+sources change: the authority and the library, not the kernel. The roadmap's
+three tracks follow from this.
+
+## 5. Glossary
 
 Use these terms, and only these terms, in code, UI, docs and conversation.
 Producers keep their own vocabulary; their adapters translate into these terms.
@@ -133,7 +183,7 @@ Producers keep their own vocabulary; their adapters translate into these terms.
 | **Ledger** | The platform's append-only store of verdicts, sign-offs, assumptions, attestations, library approvals and the dependency graph. |
 | **Error class** | The kind of defect: value vs source, spec or mapping, form text, presentation, stale source. |
 
-## 5. Naming
+## 6. Naming
 
 | Thing | Name |
 |---|---|
@@ -151,7 +201,7 @@ Before Mathlex is sold outside the firm, run a trademark search. Other
 software projects already use the name (math parsers on npm, crates.io and
 GitHub), though no legal-tech product does.
 
-## 6. Architecture in one paragraph
+## 7. Architecture in one paragraph
 
 The **core kernel** is a pure function from a bundle to a verdict, with no
 network, database, model or legal vocabulary. It works on an abstract document
@@ -169,7 +219,7 @@ Around it, the untrusted **platform**:
 Details are in [ARCHITECTURE.md](architecture/ARCHITECTURE.md) and the
 decision records.
 
-## 7. Repository layout
+## 8. Repository layout
 
 ```
 mathlex/
@@ -205,7 +255,7 @@ mathlex-library/     separate repository (from M3), like Mathlib
 Client library packages and client documents live outside both repositories,
 in firm-controlled storage.
 
-## 8. Engineering conventions
+## 9. Engineering conventions
 
 - Python 3.13, `uv` with a hash-pinned lock, ruff, strict mypy, pytest; `main`
   is the only long-lived branch; pull requests with required checks; squash
@@ -222,7 +272,7 @@ in firm-controlled storage.
 - Files are written with LF line endings; a repository test fails on CRLF.
 - Architecture decisions are short documents in `docs/architecture/decisions/`.
 
-## 9. Open questions
+## 10. Open questions
 
 Decisions that wait for a milestone are listed in the
 [roadmap](ROADMAP.md#decisions-for-fahad), each with a recommendation.
