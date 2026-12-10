@@ -81,7 +81,7 @@ alone (EV-1).
 ## 5. Document failures, goals and status
 
 The document's failures are the schema findings (`schema-rules.md` §2), the
-rule findings (§3), the form deviations not accepted (§6), the type and
+rule findings (§3), the presentation findings (`presentation.md`, M2), the form deviations not accepted (§6), the type and
 package findings (§2 above) and the source-currency finding: the document
 needs an in-force `core.source_currency` assumption covering it and every
 source its `value`, `copied` and `embedded` claims use (`records.md` §6),

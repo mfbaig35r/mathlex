@@ -1,0 +1,536 @@
+{
+  "spec": "presentation.md",
+  "cases": [
+    {
+      "name": "clean: set properties match, unset properties pass, capitals by text pass",
+      "document": {
+        "reader": "docx",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Lease Summary",
+                "runs": [
+                  {
+                    "text": "Lease ",
+                    "size": "14",
+                    "bold": true
+                  },
+                  {
+                    "text": "Summary"
+                  }
+                ],
+                "style": "Title"
+              },
+              {
+                "kind": "p",
+                "text": "ARTICLE ONE",
+                "runs": [
+                  {
+                    "text": "ARTICLE ONE"
+                  }
+                ],
+                "style": "Heading1"
+              },
+              {
+                "kind": "p",
+                "text": "Body text.",
+                "runs": [
+                  {
+                    "text": "Body text.",
+                    "font": "Times New Roman"
+                  }
+                ],
+                "style": "Body"
+              },
+              {
+                "kind": "section",
+                "anchor": "tag:notice",
+                "blocks": [
+                  {
+                    "kind": "p",
+                    "text": "Notices go to Main Street.",
+                    "runs": [
+                      {
+                        "text": "Notices go to Main Street."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "Unstyled paragraph with any look.",
+                "runs": [
+                  {
+                    "text": "Unstyled paragraph with any look.",
+                    "size": "7",
+                    "bold": true
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [
+          {
+            "name": "tag:notice",
+            "path": [
+              "body",
+              "section",
+              0
+            ]
+          }
+        ],
+        "sheets": []
+      },
+      "spec": {
+        "styles": {
+          "Title": {
+            "size": "14",
+            "bold": true
+          },
+          "Heading1": {
+            "caps": true
+          },
+          "Body": {
+            "font": "Times New Roman",
+            "italic": false
+          }
+        },
+        "text_only": [
+          "tag:notice"
+        ]
+      },
+      "expected": []
+    },
+    {
+      "name": "a run sets a property to another value: one failure per property per paragraph",
+      "document": {
+        "reader": "docx",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Lease Summary",
+                "runs": [
+                  {
+                    "text": "Lease ",
+                    "size": "12",
+                    "bold": true
+                  },
+                  {
+                    "text": "Summary",
+                    "size": "12",
+                    "bold": false
+                  }
+                ],
+                "style": "Title"
+              },
+              {
+                "kind": "p",
+                "text": "Body text.",
+                "runs": [
+                  {
+                    "text": "Body text.",
+                    "font": "Arial",
+                    "italic": true
+                  }
+                ],
+                "style": "Body"
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "spec": {
+        "styles": {
+          "Title": {
+            "size": "14",
+            "bold": true
+          },
+          "Heading1": {
+            "caps": true
+          },
+          "Body": {
+            "font": "Times New Roman",
+            "italic": false
+          }
+        }
+      },
+      "expected": [
+        {
+          "code": "core.presentation.style",
+          "expected": "14",
+          "found": "12",
+          "path": [
+            "body",
+            "p",
+            0
+          ]
+        },
+        {
+          "code": "core.presentation.style",
+          "expected": "true",
+          "found": "false",
+          "path": [
+            "body",
+            "p",
+            0
+          ]
+        },
+        {
+          "code": "core.presentation.style",
+          "expected": "Times New Roman",
+          "found": "Arial",
+          "path": [
+            "body",
+            "p",
+            1
+          ]
+        },
+        {
+          "code": "core.presentation.style",
+          "expected": "false",
+          "found": "true",
+          "path": [
+            "body",
+            "p",
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "capitals: a caps run passes, mixed-case text without the property fails, a caps-off run fails",
+      "document": {
+        "reader": "docx",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Article Two",
+                "runs": [
+                  {
+                    "text": "Article Two",
+                    "caps": true
+                  }
+                ],
+                "style": "Heading1"
+              },
+              {
+                "kind": "p",
+                "text": "Article Three",
+                "runs": [
+                  {
+                    "text": "Article Three"
+                  }
+                ],
+                "style": "Heading1"
+              },
+              {
+                "kind": "p",
+                "text": "ARTICLE FOUR",
+                "runs": [
+                  {
+                    "text": "ARTICLE FOUR",
+                    "caps": false
+                  }
+                ],
+                "style": "Heading1"
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "spec": {
+        "styles": {
+          "Heading1": {
+            "caps": true
+          }
+        }
+      },
+      "expected": [
+        {
+          "code": "core.presentation.style",
+          "expected": "true",
+          "found": "false",
+          "path": [
+            "body",
+            "p",
+            1
+          ]
+        },
+        {
+          "code": "core.presentation.style",
+          "expected": "true",
+          "found": "false",
+          "path": [
+            "body",
+            "p",
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paragraphs inside tables, sections and other parts are visited with their paths",
+      "document": {
+        "reader": "docx",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "table",
+                "rows": [
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "Cell title",
+                            "runs": [
+                              {
+                                "text": "Cell title",
+                                "size": "11"
+                              }
+                            ],
+                            "style": "Title"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "section",
+                "anchor": "tag:s",
+                "blocks": [
+                  {
+                    "kind": "p",
+                    "text": "Nested",
+                    "runs": [
+                      {
+                        "text": "Nested",
+                        "bold": false
+                      }
+                    ],
+                    "style": "Title"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "footer:1",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Footer",
+                "runs": [
+                  {
+                    "text": "Footer",
+                    "size": "9"
+                  }
+                ],
+                "style": "Title"
+              }
+            ]
+          }
+        ],
+        "anchors": [
+          {
+            "name": "tag:s",
+            "path": [
+              "body",
+              "section",
+              0
+            ]
+          }
+        ],
+        "sheets": []
+      },
+      "spec": {
+        "styles": {
+          "Title": {
+            "size": "14",
+            "bold": true
+          }
+        }
+      },
+      "expected": [
+        {
+          "code": "core.presentation.style",
+          "expected": "14",
+          "found": "11",
+          "path": [
+            "body",
+            "table",
+            0,
+            "row",
+            0,
+            "cell",
+            0,
+            "p",
+            0
+          ]
+        },
+        {
+          "code": "core.presentation.style",
+          "expected": "true",
+          "found": "false",
+          "path": [
+            "body",
+            "section",
+            0,
+            "p",
+            0
+          ]
+        },
+        {
+          "code": "core.presentation.style",
+          "expected": "14",
+          "found": "9",
+          "path": [
+            "footer:1",
+            "p",
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "text_only: an image under the anchor fails, a missing anchor is reported, a row anchor is walked",
+      "document": {
+        "reader": "docx",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "section",
+                "anchor": "tag:notice",
+                "blocks": [
+                  {
+                    "kind": "p",
+                    "text": "Map: ￼",
+                    "runs": [
+                      {
+                        "text": "Map: ￼"
+                      }
+                    ],
+                    "objects": [
+                      "sha256:abababababababababababababababababababababababababababababababab"
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "table",
+                "rows": [
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "￼",
+                            "runs": [
+                              {
+                                "text": "￼"
+                              }
+                            ],
+                            "objects": [
+                              "sha256:abababababababababababababababababababababababababababababababab"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [
+          {
+            "name": "tag:notice",
+            "path": [
+              "body",
+              "section",
+              0
+            ]
+          },
+          {
+            "name": "tag:row",
+            "path": [
+              "body",
+              "table",
+              0,
+              "row",
+              0
+            ]
+          }
+        ],
+        "sheets": []
+      },
+      "spec": {
+        "text_only": [
+          "tag:notice",
+          "tag:ghost",
+          "tag:row"
+        ]
+      },
+      "expected": [
+        {
+          "code": "core.presentation.image",
+          "expected": null,
+          "found": null,
+          "path": [
+            "body",
+            "section",
+            0,
+            "p",
+            0
+          ]
+        },
+        {
+          "code": "core.presentation.anchor",
+          "expected": "tag:ghost",
+          "found": null,
+          "path": null
+        },
+        {
+          "code": "core.presentation.image",
+          "expected": null,
+          "found": null,
+          "path": [
+            "body",
+            "table",
+            0,
+            "row",
+            0,
+            "cell",
+            0,
+            "p",
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

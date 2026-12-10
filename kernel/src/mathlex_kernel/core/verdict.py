@@ -17,7 +17,16 @@ from pathlib import Path
 from typing import cast
 
 from mathlex_kernel import __version__
-from mathlex_kernel.core import bundle, canonical, claims, forms, model, records, rules
+from mathlex_kernel.core import (
+    bundle,
+    canonical,
+    claims,
+    forms,
+    model,
+    presentation,
+    records,
+    rules,
+)
 from mathlex_kernel.core.canonical import CanonicalError, Json
 from mathlex_kernel.core.failures import Failure
 
@@ -64,6 +73,7 @@ class TypeDef:
     policy: records.Policy
     form: model.Document | None = None
     spec: forms.FormSpec | None = None
+    presentation: presentation.Spec = field(default_factory=presentation.Spec)
 
 
 @dataclass
@@ -204,8 +214,10 @@ def _load_type(
 ) -> TypeDef | None:
     blobs = run.verified.blobs
     try:
-        schema = rules.TypeSchema.from_json(
-            canonical.loads(blobs[cast(str, entry["definition"])])
+        definition = canonical.loads(blobs[cast(str, entry["definition"])])
+        schema = rules.TypeSchema.from_json(definition)
+        looks = presentation.Spec.from_json(
+            cast(Obj, definition).get("presentation", {})
         )
         policy_address = manifest.get("policy")
         policy = (
@@ -237,7 +249,7 @@ def _load_type(
             )
         )
         return None
-    return TypeDef(package, schema, policy, form, spec)
+    return TypeDef(package, schema, policy, form, spec, looks)
 
 
 def _statuses(run: Run, policy: records.Policy, key: str) -> dict[str, records.Status]:
@@ -329,6 +341,8 @@ def _document(run: Run, entry: Obj) -> Obj:
             caps["*"] = "Assumed"
         failures.extend(rules.check_schema(ir, typedef.schema))
         failures.extend(rules.check_rules(typedef.schema.rules, scope))
+        if document is not None:
+            failures.extend(presentation.check(document, typedef.presentation))
         if (
             typedef.form is not None
             and typedef.spec is not None

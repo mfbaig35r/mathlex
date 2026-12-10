@@ -96,6 +96,7 @@ def currency(documents: list[str], sources: list[str]) -> Obj:
 class Seg:
     text: str
     tag: str | None = None
+    rpr: str = ""
 
 
 @dataclass
@@ -103,6 +104,7 @@ class Para:
     """A paragraph as segments; tagged segments become inline content controls."""
 
     segs: list[Seg]
+    ppr: str = ""
 
     @property
     def text(self) -> str:
@@ -119,7 +121,11 @@ class Para:
 
     def xml(self) -> str:
         return p(
-            *[sdt(s.tag, run(s.text)) if s.tag else run(s.text) for s in self.segs]
+            *[
+                sdt(s.tag, run(s.text, s.rpr)) if s.tag else run(s.text, s.rpr)
+                for s in self.segs
+            ],
+            ppr=self.ppr,
         )
 
 
@@ -200,6 +206,7 @@ class Lease:
     unrostered: list[str] = field(default_factory=list)
     unapproved: list[str] = field(default_factory=list)
     purpose: str = "draft"
+    title_half_points: str = "28"
 
     def build(self, folder: Path) -> Obj:
         """Write the case files; return the case.json value."""
@@ -208,8 +215,8 @@ class Lease:
         paths: dict[str, list[Json]] = {}
         spans: dict[str, tuple[int, int]] = {}
 
-        def para(name: str, *segs: Seg) -> None:
-            para = Para(list(segs))
+        def para(name: str, *segs: Seg, ppr: str = "") -> None:
+            para = Para(list(segs), ppr)
             paths[name] = body.add("p", para.xml())
             for tag, (s, e) in para.spans().items():
                 spans[tag] = (s, e)
@@ -217,7 +224,13 @@ class Lease:
 
         if self.draft:
             para("draft", Seg("DRAFT"))
-        para("title", Seg("Lease Summary: "), Seg(self.property_name, "property_name"))
+        title_rpr = f'<w:sz w:val="{self.title_half_points}"/><w:b/>'
+        para(
+            "title",
+            Seg("Lease Summary: ", rpr=title_rpr),
+            Seg(self.property_name, "property_name", rpr=title_rpr),
+            ppr='<w:pStyle w:val="Title"/>',
+        )
         para("tenant", Seg("Tenant: "), Seg(self.tenant, "tenant"), Seg("."))
         para("rent", Seg("Monthly rent: "), Seg(self.rent_text, "rent"), Seg("."))
         para(
@@ -676,6 +689,10 @@ LEASE_DEFINITION: Obj = {
         "total_rent": {"kind": "core.money.usd", "required": True},
         "loop_a": {"kind": "core.text"},
         "loop_b": {"kind": "core.text"},
+    },
+    "presentation": {
+        "styles": {"Title": {"size": "14", "bold": True}},
+        "text_only": ["tag:property_name"],
     },
     "rules": [
         {
@@ -1148,6 +1165,7 @@ LEASE_CASES: dict[str, Lease] = {
         closing_text="This summary is binding.", purpose="final"
     ),
     "lease_unrostered_assumption": Lease(unrostered=["riders"]),
+    "lease_wrong_font": Lease(title_half_points="24"),
 }
 
 

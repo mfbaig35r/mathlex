@@ -65,6 +65,17 @@
       "kind": "core.text"
     }
   },
+  "presentation": {
+    "styles": {
+      "Title": {
+        "size": "14",
+        "bold": true
+      }
+    },
+    "text_only": [
+      "tag:property_name"
+    ]
+  },
   "rules": [
     {
       "id": "example.term-at-most-five-years",

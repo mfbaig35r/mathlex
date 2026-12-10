@@ -17,6 +17,7 @@ is a bug. The specification changes in the same PR as the code.
 | [schema-rules.md](schema-rules.md) | document-type schema: required claims, kinds, repeats; rules as boolean derivations over a document or a set | `vectors/rules/` |
 | [records.md](records.md) | sign-offs, assumptions, attestations: in force, binding, policy, quotes, coverage, source currency | `vectors/records/` |
 | [verdict.md](verdict.md) | levels, status, goals, certificates and the verdict; reading by media type; the library in the bundle | `vectors/verdict/` |
+| [presentation.md](presentation.md) | presentation invariants: run properties per paragraph style, text-only places | `vectors/presentation/` |
 | [opc.md](opc.md) | the shared zip-and-XML container of docx and xlsx: limits, DTD refusal, relationships | (exercised by both readers' vectors) |
 | [readers/text.md](readers/text.md) | the text reader: UTF-8 plain text and Markdown | `vectors/readers/text/` |
 | [readers/docx.md](readers/docx.md) | the docx reader: parts, blocks, controls as anchors, fields, pictures, text boxes, refusals | `vectors/readers/docx/` |
