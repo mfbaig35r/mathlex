@@ -61,6 +61,10 @@ which is stronger than `Open`. A record-backed claim whose record the trust
 root does not roster is Open with `core.verdict.record` (`stale_source`); one
 whose record does not cover it is Open with the records stage's failure.
 
+**Why a claim is capped** is stated in its certificate's `capped_by`, in this
+order: `formula_cell`, `unapproved_package`, `source_currency`, and
+`accepted_open_item` (below). It is empty when nothing capped the level.
+
 **Accepted open items (HR-4).** An Open claim becomes Assumed when an in-force
 sign-off covers `kind: open_item` for the document with goal `<document
 id>:<claim id>`. Its certificate keeps the failures and lists the sign-off.
@@ -68,6 +72,7 @@ id>:<claim id>`. Its certificate keeps the failures and lists the sign-off.
 ## 4. Certificates
 
 One per claim, in IR order: the claim id, type, kind and level; its value;
+`capped_by` (§3);
 its evidence exactly as the IR gave it; the normalizations the match used;
 its dependencies; the sign-offs, assumptions and attestations it rests on;
 and its failures. A certificate is re-checkable offline from the bundle

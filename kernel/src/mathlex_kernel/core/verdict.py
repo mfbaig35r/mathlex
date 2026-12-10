@@ -491,19 +491,22 @@ def _certificate(
             run.relied_on[RECORD_LISTS[kind]].add(address)
         else:
             outcome.failures.append(failure)
+    sourced = caps.get("sourced") if outcome.type in SOURCED else None
+    reasons = (
+        ("formula_cell", outcome.cap),
+        ("unapproved_package", caps.get("*")),
+        ("source_currency", sourced),
+    )
+    capped_by = [reason for reason, cap in reasons if cap is not None]
     level = BASE_LEVEL.get(outcome.type, "Matched")
-    for cap in (
-        outcome.cap,
-        caps.get("*"),
-        caps.get("sourced") if outcome.type in SOURCED else None,
-    ):
-        if cap is not None:
-            level = LEVELS[max(LEVELS.index(level), LEVELS.index(cap))]
+    if capped_by:
+        level = LEVELS[max(LEVELS.index(level), LEVELS.index("Assumed"))]
     if outcome.failures:
         level = "Open"
         goal_id = f"{document_id}:{outcome.claim}"
         if goal_id in accepted:
             level = "Assumed"
+            capped_by.append("accepted_open_item")
             cited["signoffs"].append(accepted[goal_id])
             run.relied_on[RECORD_LISTS["signoff"]].add(accepted[goal_id])
     certificate: Obj = {
@@ -511,6 +514,7 @@ def _certificate(
         "type": outcome.type,
         "kind": outcome.kind,
         "level": level,
+        "capped_by": cast(list[Json], capped_by),
         "evidence": evidence,
         "normalizations": _strs(outcome.normalizations),
         "depends_on": _strs(outcome.depends_on),

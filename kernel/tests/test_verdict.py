@@ -396,6 +396,22 @@ def test_a_claim_without_a_value_has_no_value_in_its_certificate(
     assert _codes(cast(list[Obj], document["failures"])) == ["core.schema.unknown"]
 
 
+def test_capped_by_names_every_reason() -> None:
+    def caps(name: str) -> dict[str, list[str]]:
+        document = _document(name)
+        return {
+            cast(str, c["claim"]): cast(list[str], c["capped_by"])
+            for c in cast(list[Obj], document["certificates"])
+        }
+
+    assert all(v == [] for v in caps("clean").values())
+    currency = caps("no_source_currency")
+    assert currency["party_a"] == ["source_currency"]
+    assert currency["title"] == []
+    assert set(caps("unapproved_package")["party_a"]) == {"unapproved_package"}
+    assert caps("accepted_open_item")["party_a"] == ["accepted_open_item"]
+
+
 def test_goal_id_for_other_failures_is_none() -> None:
     assert (
         verdict._goal_id("nda", Failure("core.schema.kind", "spec_or_mapping", "m"))
