@@ -13,7 +13,7 @@ from mathlex_kernel.__main__ import main
 
 
 def test_version_is_set() -> None:
-    assert mathlex_kernel.__version__ == "0.0.1"
+    assert mathlex_kernel.__version__ == "0.2.0"
 
 
 def test_check_emits_the_vector_verdict(
