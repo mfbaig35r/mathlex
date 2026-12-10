@@ -1,8 +1,8 @@
 # 0015. The authority: who stands behind a trust root
 
-Status: Proposed (2026-12-09). Drafted at the M1 exit from Fahad's thesis for
-Mathlex; the questions in §5 are his to answer, and the ADR stays Proposed until
-he accepts a shape.
+Status: Accepted (2026-12-10, Fahad Baig). Drafted at the M1 exit from Fahad's
+thesis for Mathlex; the five questions in §5 were answered on 2026-12-10 and the
+answers are recorded there. D11 in the roadmap points here.
 
 ## Context
 
@@ -24,7 +24,7 @@ that claim. That is an institution, with enrolment, revocation and liability,
 and no code can supply it. It is the critical path of the thesis, and it has
 to be designed before M4 builds machinery that verdicts will cite forever.
 
-## Decision (proposed shape)
+## Decision
 
 - **An authority is a named party that issues trust roots and publishes a
   statement of what it warrants.** The statement is a document, versioned and
@@ -43,7 +43,9 @@ to be designed before M4 builds machinery that verdicts will cite forever.
   - **rehearsal**, which warrants nothing and says so.
   A fourth kind, a **shared authority** run for more than one firm, is the
   institution the thesis points at. It is not built in M4; this ADR names it
-  so that nothing in M4 forecloses it.
+  so that nothing in M4 forecloses it. When it exists it is a **separate
+  entity from the project**, as the Lean FRO is separate from Mathlib, so the
+  project's warranty (§5, answer 5) never silently extends to operating one.
 - **Enrolment is the authority's act, never the host's.** A person becomes an
   approver or a signer because the authority's identity provider says who they
   are and the authority's administrator grants the role. An MCP host, a model
@@ -102,15 +104,61 @@ to be designed before M4 builds machinery that verdicts will cite forever.
   authority warrants is part of the standard and is published with it; the
   operation of any particular authority is not.
 
-## Questions for Fahad
+## Questions for Fahad, and his answers (2026-12-10)
 
-1. Does the firm that runs the first producer run its own authority in M4, or
-   is the first non-rehearsal authority one Mathlex operates for it?
-2. Who, by role, may enrol approvers and signers? One administrator, or two
-   people acting together?
-3. What is the minimum evidence an authority keeps per record (the identity
-   provider's assertion, the time, the channel), and for how long?
-4. Should a shared authority be a goal in this roadmap at all, or a decision
-   left to whoever adopts the standard?
-5. What does the project itself warrant, in writing, about the reference
-   kernel and the specification, and under what licence?
+Each answer is the recommendation he was given, accepted as put, with the
+pushback he heard recorded beside it.
+
+1. **Who runs the first non-rehearsal authority?** The firm that runs the
+   first producer, in M4, on its own ledger instance behind its own identity
+   provider: its people, its enrolments, its liability. Mathlex operates no
+   authority before it has a statement, an entity to stand behind it and a
+   second customer. Until M4 the producer's own `producer` root carries M2 and
+   M3. *Pushback recorded:* the first real trust root is issued by an
+   institution Mathlex does not control, which is the thesis working, and
+   Mathlex has no authority of its own until a shared one is justified.
+2. **Who may enrol?** Two people acting together for approver enrolment and
+   for withdrawing any role, since an approver can put a package into force
+   for every document of a type; one administrator for signer enrolment,
+   since a signer's act is scoped to one claim and leaves its own record.
+   Every enrolment and withdrawal is itself a record on the authority's
+   roster, so the kernel can audit enrolment as it audits anything else.
+   *Pushback recorded:* two-person enrolment slows a small firm on day one.
+3. **What evidence is kept, and for how long?** Per record: the identity
+   provider's assertion for the person, the time, the channel the record came
+   through, and the content address of what was signed. Not the document
+   bytes, which travel in the bundle and belong to the matter. Kept for as
+   long as any verdict that relied on the record is kept, plus the firm's
+   retention period for the matter; until the dependency graph exists (M4),
+   that means indefinitely.
+4. **Is a shared authority a goal?** Named as the destination, not built, and
+   not before two firms run their own and want to recognise each other's
+   verdicts. M4 builds the recognition mechanism (a host chooses which
+   authorities it trusts, as a browser does with certificate authorities), so
+   a shared authority later needs no kernel or schema change. It is a separate
+   entity from the project. *Pushback recorded:* the thesis's institutional
+   trust lives here and stays untested until then.
+5. **What does the project warrant, and under what licence?** Two things and
+   nothing else: that the specification is complete enough for an independent
+   implementation, proven by the second kernel (M8), and that the reference
+   kernel conforms to it, proven by `conformance/`. Nothing about any
+   document, any package's legal content, or any authority's operation,
+   including one the project might one day run. Licence at D1: Apache-2.0 for
+   the specification, schemas, conformance suite and reference kernel, with a
+   trademark notice that keeps the name for conforming implementations; the
+   platform and library governance stay proprietary. *Pushback recorded:*
+   Apache-2.0 lets a platform embed the kernel and never contribute back,
+   which is the thesis.
+
+## What Lean's precedents say
+
+Lean has no authority: a proof is self-certifying and `#print axioms` lists
+what it rests on, so trust is in the checker. Mathlex cannot copy that for a
+person's act, which is why this ADR exists. Lean's "small trusted kernel" claim
+rests on independent checkers over exported proofs and Mathlib's CI running
+one, which is M8 and `conformance/` (answer 5). Mathlib's maintainers enrol
+maintainers by agreement, and the history is immutable, which is answers 2 and
+3. The Lean FRO, a nonprofit steward set up after the language and library had
+users, is the precedent for answer 4 and for keeping the shared authority a
+separate entity. Everything in Mathlex that depends on a person has no Lean
+equivalent, and this ADR keeps saying so.
