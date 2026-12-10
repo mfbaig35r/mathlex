@@ -141,6 +141,31 @@ def _fields(b: DocxBuilder) -> None:
         )
         + p(field(" IF ", run("outer "), field(" REF x ", run("inner")), run(" tail")))
         + p(r('<w:instrText xml:space="preserve"> stray </w:instrText>'), run("ok"))
+        + p(
+            run("See "),
+            '<w:fldSimple w:instr=" REF _Ref1 \\h ">'
+            + run("Section 3.02")
+            + "</w:fldSimple>",
+            run("."),
+        )
+        + p(field(" DATE ", run("")), run("empty result"))
+    )
+
+
+def _smart_tags(b: DocxBuilder) -> None:
+    b.document(
+        p(
+            run("Offices in "),
+            '<w:smartTag w:uri="urn:schemas-microsoft-com:office:smarttags" w:element="City">'
+            '<w:smartTagPr><w:attr w:name="ProductID" w:val="x"/></w:smartTagPr>'
+            + run("Springfield")
+            + "</w:smartTag>"
+            + run(", ")
+            + '<w:smartTag w:uri="urn:schemas-microsoft-com:office:smarttags" w:element="State">'
+            + run("Illinois")
+            + "</w:smartTag>"
+            + run("."),
+        )
     )
 
 
@@ -333,6 +358,7 @@ CASES: dict[str, tuple[Callable[[DocxBuilder], None], str | None]] = {
     "block-controls": (_block_controls, None),
     "tables": (_tables, None),
     "fields": (_fields, None),
+    "smart-tags": (_smart_tags, None),
     "pictures": (_pictures, None),
     "textboxes": (_textboxes, None),
     "headers-footers-notes": (_headers_footers_notes, None),

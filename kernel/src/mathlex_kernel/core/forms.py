@@ -298,7 +298,8 @@ def _blocks(
         if mask[0] == "hole":
             units.append(Unit("hole", HOLE, path))
         elif isinstance(block, model.Paragraph):
-            units.append(Unit("p", _masked(block.text, mask[1]), path))
+            spans = [*mask[1], *block.fields]
+            units.append(Unit("p", _masked(block.text, spans), path))
         elif isinstance(block, model.Section):
             _blocks(block.blocks, path, masks, units)
         else:

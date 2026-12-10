@@ -18,7 +18,9 @@ produce the same model for the same bytes, so this document fixes it exactly.
 - A **block** is one of:
   - a **paragraph** (`p`): canonical text (§2), its **runs**, and optional
     `style`, `label` (the computed numbering label, such as `Section 1.05`),
-    `indent` (a decimal string), and `objects` (the hash of each embedded
+    `indent` (a decimal string), `fields` (the `[start, end)` spans of text a
+    format computed rather than an author wrote, such as a field result), and
+    `objects` (the hash of each embedded
     object, in order);
   - a **table**: rows of cells, each cell an ordered list of blocks;
   - a **section**: an anchor name and an ordered list of blocks. A section is

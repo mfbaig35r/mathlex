@@ -1,0 +1,23 @@
+{
+  "document": {
+    "reader": "docx",
+    "parts": [
+      {
+        "name": "body",
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Offices in Springfield, Illinois.",
+            "runs": [
+              {
+                "text": "Offices in Springfield, Illinois."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "anchors": [],
+    "sheets": []
+  }
+}

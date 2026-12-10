@@ -46,7 +46,7 @@ content control:
 | `w:sdt` with a `w:tag` | a **section** with anchor `tag:<val>` holding its `w:sdtContent` blocks |
 | `w:sdt` without a tag | transparent: its content blocks join the parent |
 | `w:customXml`, `w:smartTag`, `w:hyperlink`, `w:fldSimple`, `w:dir`, `w:bdo` | transparent |
-| `w:sectPr`, `w:bookmarkStart`, `w:bookmarkEnd`, `w:proofErr`, `w:tblPr`, `w:tblGrid`, `w:trPr`, `w:tblPrEx`, `w:tcPr`, `w:pPr`, `w:sdtPr`, `w:sdtEndPr`, comment range marks | ignored |
+| `w:sectPr`, `w:bookmarkStart`, `w:bookmarkEnd`, `w:proofErr`, `w:tblPr`, `w:tblGrid`, `w:trPr`, `w:tblPrEx`, `w:tcPr`, `w:pPr`, `w:sdtPr`, `w:sdtEndPr`, `w:smartTagPr`, comment range marks | ignored |
 | anything else | refused: `unsupported_element` |
 
 Inside a table, a `w:sdt` wrapping rows yields, when tagged, an anchor on the
@@ -107,6 +107,15 @@ counts only while every open field is in its result state, so field codes
 never reach canonical text and a field with no result contributes nothing.
 `w:fldSimple` is transparent: its children are the result. `w:instrText` is
 never text.
+
+The **result span** of every outermost field that produced text, `[start,
+end)` in the paragraph's canonical text, is recorded in the paragraph's
+`fields` (`model.md` §2), in document order; a `w:fldSimple` counts as a field.
+Nested fields are inside their parent's span and are not recorded separately.
+A field whose result is empty records nothing. The form check treats field
+spans as holes on both sides (`forms.md` §2), so a page number, a
+cross-reference or a table-of-contents entry that Word computes never
+counts as form text. (M2 PR 2.3, from the template survey.)
 
 ## 7. Refusals that apply anywhere in a part
 

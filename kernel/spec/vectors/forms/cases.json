@@ -1935,6 +1935,195 @@
           "path": null
         }
       ]
+    },
+    {
+      "name": "field spans are holes on both sides: a computed page number never deviates",
+      "form": {
+        "reader": "docx",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Terms",
+                "runs": [
+                  {
+                    "text": "Terms"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "footer:1",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Form 12 – Page 1",
+                "runs": [
+                  {
+                    "text": "Form 12 – Page 1"
+                  }
+                ],
+                "fields": [
+                  [
+                    15,
+                    16
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "spec": {},
+      "document": {
+        "reader": "docx",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Terms",
+                "runs": [
+                  {
+                    "text": "Terms"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "footer:1",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Form 12 – Page 7",
+                "runs": [
+                  {
+                    "text": "Form 12 – Page 7"
+                  }
+                ],
+                "fields": [
+                  [
+                    15,
+                    16
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "locations": {},
+      "values": {},
+      "expected": []
+    },
+    {
+      "name": "field spans do not hide the text around them",
+      "form": {
+        "reader": "docx",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Terms",
+                "runs": [
+                  {
+                    "text": "Terms"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "footer:1",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Form 12 – Page 1",
+                "runs": [
+                  {
+                    "text": "Form 12 – Page 1"
+                  }
+                ],
+                "fields": [
+                  [
+                    15,
+                    16
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "spec": {},
+      "document": {
+        "reader": "docx",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Terms",
+                "runs": [
+                  {
+                    "text": "Terms"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "footer:1",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Form 13 – Page 7",
+                "runs": [
+                  {
+                    "text": "Form 13 – Page 7"
+                  }
+                ],
+                "fields": [
+                  [
+                    15,
+                    16
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "locations": {},
+      "values": {},
+      "expected": [
+        {
+          "code": "core.form.deviation",
+          "expected": "Form 12 – Page {…}",
+          "found": "Form 13 – Page {…}",
+          "path": [
+            "footer:1",
+            "p",
+            0
+          ]
+        }
+      ]
     }
   ]
 }

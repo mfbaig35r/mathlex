@@ -185,12 +185,21 @@ def test_tables_rows_cells_and_control_anchors() -> None:
 
 
 def test_fields_keep_results_only() -> None:
-    assert _text(_read("fields")) == [
+    document = _read("fields")
+    assert _text(document) == [
         "Page 3 of 9",
         "BeforeAfter",
         "outer inner tail",
         "ok",
+        "See Section 3.02.",
+        "empty result",
     ]
+    spans = [
+        block.fields
+        for block in document.part("body").blocks
+        if isinstance(block, model.Paragraph)
+    ]
+    assert spans == [((5, 6), (10, 11)), (), ((0, 16),), (), ((4, 16),), ()]
 
 
 def test_pictures_are_marks_with_hashes() -> None:
@@ -315,3 +324,37 @@ def test_build_case_is_deterministic() -> None:
     assert build_case("tables") == build_case("tables")
     archive = zipfile.ZipFile(io.BytesIO(build_case("tables")))
     assert all(info.date_time == (1980, 1, 1, 0, 0, 0) for info in archive.infolist())
+
+
+PUBLIC_FORMS = (
+    "corpus/public/freddie-mac/loan_agreement_sbl.docx",
+    "corpus/public/fannie-mae/form_6001nr.docx",
+)
+
+
+@pytest.mark.parametrize("relative", PUBLIC_FORMS)
+def test_public_forms_read_without_refusal(relative: str) -> None:
+    """The template survey's two public forms (M2 PR 2.2) read in full."""
+    repo = Path(__file__).resolve().parents[2]
+    document = docx.read((repo / relative).read_bytes())
+    body = next(part for part in document.parts if part.name == "body")
+    assert len(body.blocks) > 1000
+    footers = [part for part in document.parts if part.name.startswith("footer")]
+    assert any(
+        paragraph.fields for part in footers for paragraph in _paragraphs(part.blocks)
+    ), "footer page numbers are recorded as field spans"
+
+
+def _paragraphs(blocks: tuple[model.Block, ...]) -> list[model.Paragraph]:
+    """Every paragraph under these blocks, through tables and sections."""
+    found: list[model.Paragraph] = []
+    for block in blocks:
+        if isinstance(block, model.Paragraph):
+            found.append(block)
+        elif isinstance(block, model.Table):
+            for row in block.rows:
+                for cell in row.cells:
+                    found.extend(_paragraphs(cell.blocks))
+        else:
+            found.extend(_paragraphs(block.blocks))
+    return found

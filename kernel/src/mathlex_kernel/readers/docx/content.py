@@ -63,6 +63,7 @@ BLOCK_IGNORE = frozenset(
         "tblPrEx",
         "sdtPr",
         "sdtEndPr",
+        "smartTagPr",
         "pPr",
     }
     | COMMENT_MARKS
@@ -120,8 +121,15 @@ class _ParagraphState:
     pieces: list[tuple[str, _Props]] = field(default_factory=list)
     objects: list[str] = field(default_factory=list)
     fields: list[str] = field(default_factory=list)
+    spans: list[tuple[int, int]] = field(default_factory=list)
+    result_start: int | None = None
     style: str | None = None
     indent: str | None = None
+
+    def close_span(self, start: int | None) -> None:
+        """Record an outermost field result's span, when it produced text."""
+        if start is not None and self.length() > start:
+            self.spans.append((start, self.length()))
 
     def length(self) -> int:
         return sum(len(text) for text, _ in self.pieces)
@@ -338,6 +346,7 @@ class Reader:
             style=state.style,
             indent=state.indent,
             objects=tuple(state.objects),
+            fields=tuple(state.spans),
         )
 
     def _inline(
@@ -354,7 +363,9 @@ class Reader:
                 if tag is not None:
                     self._anchor(tag, path, start, state.length())
             elif local in TRANSPARENT and namespace == W:
+                simple = state.length() if local == "fldSimple" else None
                 self._inline(list(child), state, path, part)
+                state.close_span(simple)
             elif local == "AlternateContent" and namespace == MC:
                 self._inline(_fallback(child), state, path, part)
             elif local in BLOCK_IGNORE and namespace == W:
@@ -470,8 +481,13 @@ def _field(kind: str, state: _ParagraphState) -> None:
         state.fields.append("instr")
     elif kind == "separate" and state.fields:
         state.fields[-1] = "result"
+        if len(state.fields) == 1:
+            state.result_start = state.length()
     elif kind == "end" and state.fields:
         state.fields.pop()
+        if not state.fields:
+            state.close_span(state.result_start)
+            state.result_start = None
 
 
 def _toggle(properties: ET.Element, name: str) -> bool | None:

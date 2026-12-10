@@ -12,6 +12,16 @@
               {
                 "text": "Page 3 of 9"
               }
+            ],
+            "fields": [
+              [
+                5,
+                6
+              ],
+              [
+                10,
+                11
+              ]
             ]
           },
           {
@@ -30,6 +40,12 @@
               {
                 "text": "outer inner tail"
               }
+            ],
+            "fields": [
+              [
+                0,
+                16
+              ]
             ]
           },
           {
@@ -38,6 +54,30 @@
             "runs": [
               {
                 "text": "ok"
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "See Section 3.02.",
+            "runs": [
+              {
+                "text": "See Section 3.02."
+              }
+            ],
+            "fields": [
+              [
+                4,
+                16
+              ]
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "empty result",
+            "runs": [
+              {
+                "text": "empty result"
               }
             ]
           }

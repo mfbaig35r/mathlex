@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import pytest
 
@@ -184,3 +184,17 @@ def test_from_json_accepts_bool_path_elements_as_strings_only() -> None:
         model.from_json(
             {"reader": "t", "parts": [], "anchors": [{"name": "a", "path": [True]}]}
         )
+
+
+def test_field_spans_round_trip_and_are_checked() -> None:
+    paragraph = model.Paragraph("Page 7", (model.Run("Page 7"),), fields=((5, 6),))
+    document = model.Document("docx", (model.Part("body", (paragraph,)),))
+    data = cast(dict[str, Any], model.to_json(document))
+    block = data["parts"][0]["blocks"][0]
+    assert block["fields"] == [[5, 6]]
+    assert model.from_json(data) == document
+    with pytest.raises(ValueError, match="field span must lie within"):
+        model.Paragraph("Page 7", (model.Run("Page 7"),), fields=((5, 9),))
+    block["fields"] = [[5]]
+    with pytest.raises(ValueError, match="two integers"):
+        model.from_json(data)

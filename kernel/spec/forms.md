@@ -51,7 +51,7 @@ Each part of each side is turned into a list of **units**, in document order:
 
 | Unit | From | Text |
 |---|---|---|
-| `p` | a paragraph | its canonical text with each hole span replaced by one hole mark |
+| `p` | a paragraph | its canonical text with each hole span, and each of the paragraph's field spans (`model.md` §2), replaced by one hole mark |
 | `hole` | a paragraph or section that is wholly a hole | a hole mark |
 | `table-start`, `table-end` | a table | (none) |
 | `row` | a table row | the cells' texts joined with `\t`; a cell's blocks joined with `\n`; holes masked |

@@ -52,12 +52,15 @@ class Paragraph:
     label: str | None = None
     indent: str | None = None
     objects: tuple[str, ...] = ()
+    fields: tuple[tuple[int, int], ...] = ()
 
     def __post_init__(self) -> None:
         if "".join(run.text for run in self.runs) != self.text:
             raise ValueError("a paragraph's runs must concatenate to its text")
         if self.text.count(OBJECT_MARK) != len(self.objects):
             raise ValueError("a paragraph has one object hash per object mark")
+        if any(not 0 <= s <= e <= len(self.text) for s, e in self.fields):
+            raise ValueError("a field span must lie within the paragraph's text")
 
 
 @dataclass(frozen=True)
@@ -227,6 +230,8 @@ def _block_json(block: Block) -> dict[str, Json]:
         _properties(out, block, ("style", "label", "indent"))
         if block.objects:
             out["objects"] = list(block.objects)
+        if block.fields:
+            out["fields"] = [[s, e] for s, e in block.fields]
         return out
     if isinstance(block, Table):
         return {
@@ -320,6 +325,15 @@ def _blocks(value: Json) -> tuple[Block, ...]:
     return tuple(_block(b) for b in _list(value, "blocks"))
 
 
+def _span_pair(value: Json) -> tuple[int, int]:
+    pair = _list(value, "field span")
+    if len(pair) != 2 or not all(
+        isinstance(x, int) and not isinstance(x, bool) for x in pair
+    ):
+        raise ValueError("a field span is two integers")
+    return cast(int, pair[0]), cast(int, pair[1])
+
+
 def _block(value: Json) -> Block:
     block = _obj(value, "block")
     kind = block.get("kind")
@@ -335,6 +349,9 @@ def _block(value: Json) -> Block:
             label=_opt_str(block.get("label"), "label"),
             indent=_opt_str(block.get("indent"), "indent"),
             objects=objects,
+            fields=tuple(
+                _span_pair(f) for f in _list(block.get("fields", []), "fields")
+            ),
         )
     if kind == "table":
         return Table(
