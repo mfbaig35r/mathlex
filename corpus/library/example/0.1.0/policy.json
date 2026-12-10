@@ -8,6 +8,9 @@
     ],
     "deviation": [
       "approver"
+    ],
+    "final_without_verdict": [
+      "approver"
     ]
   },
   "assumption_roles": {

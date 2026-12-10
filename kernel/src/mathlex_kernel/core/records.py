@@ -482,6 +482,24 @@ def accepted_goals(
     return accepted
 
 
+def overrides(
+    document: str, records: Mapping[str, Obj], statuses: Mapping[str, Status]
+) -> list[str]:
+    """In-force final_without_verdict sign-offs covering the document (D3), sorted."""
+    found = []
+    for address, status in statuses.items():
+        covers = (
+            cast(Obj, records[address]["covers"]) if status.kind == "signoff" else {}
+        )
+        if (
+            status.in_force
+            and covers.get("kind") == "final_without_verdict"
+            and covers.get("document") == document
+        ):
+            found.append(address)
+    return sorted(found)
+
+
 def _fail(
     code: str,
     error_class: str,

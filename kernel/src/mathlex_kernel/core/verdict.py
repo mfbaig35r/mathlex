@@ -375,6 +375,8 @@ def _document(run: Run, entry: Obj) -> Obj:
         run.relied_on[RECORD_LISTS["assumption"]].add(currency)
 
     accepted = records.accepted_goals(document_id, run.verified.records, statuses)
+    overrides = records.overrides(document_id, run.verified.records, statuses)
+    run.relied_on["signoffs"].update(overrides)
     certificates = [
         _certificate(run, document_id, c, o, caps, statuses, accepted)
         for c, o in zip(ir_claims, outcomes, strict=True)
@@ -424,6 +426,7 @@ def _document(run: Run, entry: Obj) -> Obj:
         and document is not None,
         "certificates": cast(list[Json], certificates),
         "goals": cast(list[Json], goals),
+        "overrides": cast(list[Json], overrides),
         "failures": [f.to_json() for f in failures],
     }
 

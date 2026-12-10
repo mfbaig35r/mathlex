@@ -74,6 +74,11 @@ so the reader sees that an acceptance existed and why it no longer counts.
 
 ## 4. Certificates
 
+Each document's verdict also lists its **overrides**: the in-force sign-offs
+of kind `final_without_verdict` that cover it (`records.md` §7, D3). They do
+not change any level or status; they record, and are relied on, so a final
+made without a final-eligible verdict is never silent.
+
 One per claim, in IR order: the claim id, type, kind and level; its value;
 `capped_by` (§3);
 its evidence exactly as the IR gave it; the normalizations the match used;
@@ -145,7 +150,9 @@ term, on the type defined without its form, since the form has no hole for
 the term),
 `wrong_attestation`, `unknown_type`, `unreadable_document`,
 `form_deviation`, `accepted_deviation`, `document_set` (a set rule that
-wants three documents over two clean ones) and `unknown_set`.
+wants three documents over two clean ones), `unknown_set` and
+`final_without_verdict` (a clean document with an in-force override sign-off
+listed in its `overrides`).
 
 The text reader anchors only headings, so the vectors' form has one hole,
 the title; forms with inline holes are exercised by the corpus (PR 1.14).

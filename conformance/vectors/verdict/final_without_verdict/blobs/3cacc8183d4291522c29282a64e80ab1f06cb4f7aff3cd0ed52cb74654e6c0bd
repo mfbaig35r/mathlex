@@ -1,0 +1,1 @@
+{"at":"2026-12-09T15:00:00Z","bound":{"type":"example.nda@0.1.0"},"by":"reviewer@example.com","covers":{"document":"nda","kind":"final_without_verdict","reason":"Client instructed delivery before the term sheet was countersigned."},"role":"approver","signoff":"1"}

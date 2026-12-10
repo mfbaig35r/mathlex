@@ -1,0 +1,1 @@
+{"at":"2026-12-09T15:00:00Z","bound":{},"by":"owner@example.com","covers":{"kind":"package","manifest":"sha256:46a5872fa38829d7d07edd1153b43e89ea15b4755114e353c98d587ce5241dd4","package":"example","version":"0.1.0"},"role":"library-owner","signoff":"1"}

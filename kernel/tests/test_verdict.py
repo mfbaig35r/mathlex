@@ -548,3 +548,14 @@ def test_a_lapsed_acceptance_of_a_rule_keeps_the_goal_and_says_why(
         "core.record.lapsed",
         "core.rule.false",
     ]
+
+
+def test_an_override_is_listed_and_relied_on_and_changes_nothing() -> None:
+    document = _document("final_without_verdict")
+    assert document["status"] == "final_eligible"
+    overrides = cast(list[str], document["overrides"])
+    assert len(overrides) == 1
+    whole = _verdict("final_without_verdict")
+    assert overrides[0] in cast(list[str], cast(Obj, whole["relied_on"])["signoffs"])
+    assert _levels(document) == _levels(_document("clean"))
+    assert _document("clean")["overrides"] == []

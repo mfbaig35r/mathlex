@@ -48,7 +48,7 @@
     "document_verdict": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "file", "type", "status", "form_checked", "certificates", "goals", "failures"],
+      "required": ["id", "file", "type", "status", "form_checked", "certificates", "goals", "overrides", "failures"],
       "properties": {
         "id": { "$ref": "urn:mathlex:schemas:common:1#/$defs/document_id" },
         "file": { "$ref": "urn:mathlex:schemas:common:1#/$defs/hash" },
@@ -57,6 +57,7 @@
         "form_checked": { "description": "False when the document type has no approved form (architecture section 6).", "type": "boolean" },
         "certificates": { "type": "array", "items": { "$ref": "#/$defs/certificate" } },
         "goals": { "type": "array", "items": { "$ref": "#/$defs/goal" } },
+        "overrides": { "description": "In-force sign-offs of kind final_without_verdict covering this document (D3): a final may be made without a final-eligible verdict only under one of these, and it is never silent.", "type": "array", "uniqueItems": true, "items": { "$ref": "urn:mathlex:schemas:common:1#/$defs/hash" } },
         "failures": { "type": "array", "items": { "$ref": "#/$defs/failure" } }
       }
     },

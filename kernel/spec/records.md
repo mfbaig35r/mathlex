@@ -88,6 +88,13 @@ open item) it no longer covers, so a lapsed acceptance is never silent. An open 
 in-force sign-off covers `kind: open_item` for the document with the goal's
 id; the verdict then makes that item Assumed with the sign-off as evidence.
 
+A sign-off of kind **`final_without_verdict`** (D3) covers a document and
+carries a reason. It accepts nothing and changes no level or status; when in
+force it is listed in the document's verdict as an override and relied on, so
+that a producer which makes a final without a final-eligible verdict does so
+under a named person's record that every reader of the verdict sees. Policy
+says which roles may sign one (`approver`, in the corpus).
+
 ## 8. Vectors
 
 `conformance/vectors/records/cases.json`: each case gives `as_of`, `documents` (id →

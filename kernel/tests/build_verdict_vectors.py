@@ -73,6 +73,7 @@ class Parts:
                     "claim": ["approver"],
                     "open_item": ["approver"],
                     "deviation": ["approver"],
+                    "final_without_verdict": ["approver"],
                     "package": ["library-owner"],
                 },
                 "assumption_roles": {"core.source_currency": ["associate"]},
@@ -654,6 +655,20 @@ def document_set(p: Parts) -> Obj:
     )
 
 
+def final_without_verdict(p: Parts) -> Obj:
+    """A clean document with an in-force override sign-off (D3), listed in overrides."""
+    override = p.b.add_json(
+        p.signoff(
+            {
+                "kind": "final_without_verdict",
+                "document": "nda",
+                "reason": "Client instructed delivery before the term sheet was countersigned.",
+            }
+        )
+    )
+    return p.bundle(p.with_records(signoffs=[override]))
+
+
 def unknown_set(p: Parts) -> Obj:
     return p.bundle(set_type="example.closing_set@0.1.0")
 
@@ -675,6 +690,7 @@ CASES: dict[str, Callable[[Parts], Obj]] = {
     "accepted_deviation": accepted_deviation,
     "document_set": document_set,
     "unknown_set": unknown_set,
+    "final_without_verdict": final_without_verdict,
 }
 
 
