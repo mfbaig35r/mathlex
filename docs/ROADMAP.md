@@ -5,8 +5,9 @@ library, any producer and any practice area, delivered in eleven milestones.
 Each milestone ends at an exit gate, and the next one starts only when the
 gate is met or Fahad waives it.
 
-The first two milestones have PR-level plans in `docs/roadmap/M0.md` and
-`docs/roadmap/M1.md`. Each later milestone gets its own `docs/roadmap/Mn.md`
+The first three milestones have PR-level plans in `docs/roadmap/M0.md`,
+`docs/roadmap/M1.md` and `docs/roadmap/M2.md` (M2's is a draft awaiting
+Fahad's agreement). Each later milestone gets its own `docs/roadmap/Mn.md`
 when it starts, written from the outline below and agreed with Fahad before
 any code.
 
@@ -81,6 +82,7 @@ finance and not anchored (ADR 0009). Detail in [M1.md](roadmap/M1.md).
 The first producer (ADR 0009) is a drafting system that tags every claim's
 location with a content control and keeps an authenticated decision log. Work
 happens in both repositories, and its PRs follow its own repository's rules.
+Detail in [M2.md](roadmap/M2.md).
 
 1. Producer SDK: `mathlex.ir` installable by the producer, pinned by commit
    until a private index exists.
