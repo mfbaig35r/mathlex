@@ -14,6 +14,7 @@ is a bug. The specification changes in the same PR as the code.
 | [prelude.md](prelude.md) | the derivation language: values, types, every prelude operation and its errors | `vectors/prelude/` |
 | [claims.md](claims.md) | claim checks: location and shown text, normalizations, evidence by type, dependencies and cycles | `vectors/claims/` |
 | [forms.md](forms.md) | the form-text check: holes, allowances, linearization, deviations | `vectors/forms/` |
+| [schema-rules.md](schema-rules.md) | document-type schema: required claims, kinds, repeats; rules as boolean derivations over a document or a set | `vectors/rules/` |
 | [opc.md](opc.md) | the shared zip-and-XML container of docx and xlsx: limits, DTD refusal, relationships | (exercised by both readers' vectors) |
 | [readers/text.md](readers/text.md) | the text reader: UTF-8 plain text and Markdown | `vectors/readers/text/` |
 | [readers/docx.md](readers/docx.md) | the docx reader: parts, blocks, controls as anchors, fields, pictures, text boxes, refusals | `vectors/readers/docx/` |

@@ -17,6 +17,7 @@ ERROR_CLASSES = (
     "presentation",
     "stale_source",
     "bundle",
+    "rule",
 )
 
 

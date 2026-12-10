@@ -1,0 +1,117 @@
+{
+  "spec": "schema-rules.md",
+  "cases": [
+    {
+      "name": "all required claims present, kinds right, rules hold",
+      "claims": [
+        { "id": "party_a", "kind": "core.party.name", "value": "Northwind Holdings LLC" },
+        { "id": "closing_date", "kind": "core.date", "value": "2026-12-15" },
+        { "id": "outside_date", "kind": "core.date", "value": "2026-12-31" },
+        { "id": "mutual", "kind": "core.flag", "value": true }
+      ],
+      "schema": {
+        "claims": {
+          "party_a": { "kind": "core.party.name", "required": true },
+          "closing_date": { "kind": "core.date", "required": true },
+          "outside_date": { "kind": "core.date", "required": true },
+          "mutual": { "kind": "core.flag" },
+          "notice_address": { "kind": "core.text" }
+        },
+        "rules": [
+          { "id": "example.closing-before-outside", "holds": { "op": "core.le", "args": [ { "op": "core.parse_date", "args": [ { "claim": "closing_date" } ] }, { "op": "core.parse_date", "args": [ { "claim": "outside_date" } ] } ] }, "explain": "The closing date must not be after the outside date." },
+          { "id": "example.mutual", "holds": { "claim": "mutual" } }
+        ]
+      },
+      "expected": []
+    },
+    {
+      "name": "missing obligation, wrong kind, unknown claim",
+      "claims": [
+        { "id": "party_a", "kind": "core.text", "value": "Northwind" },
+        { "id": "extra", "kind": "core.text", "value": "x" }
+      ],
+      "schema": {
+        "claims": {
+          "party_a": { "kind": "core.party.name", "required": true },
+          "closing_date": { "kind": "core.date", "required": true },
+          "optional_note": { "kind": "core.text" }
+        }
+      },
+      "expected": [
+        { "code": "core.schema.kind", "claim": "party_a", "rule": null, "expected": "core.party.name", "found": "core.text" },
+        { "code": "core.schema.unknown", "claim": "extra", "rule": null, "expected": null, "found": null },
+        { "code": "core.schema.obligation", "claim": "closing_date", "rule": null, "expected": null, "found": null }
+      ]
+    },
+    {
+      "name": "repeating claims within bounds",
+      "claims": [
+        { "id": "unit[0].rent", "kind": "core.money.usd", "value": "$1,450" },
+        { "id": "unit[1].rent", "kind": "core.money.usd", "value": "$1,500" },
+        { "id": "unit[0].name", "kind": "core.text", "value": "1A" },
+        { "id": "unit[1].name", "kind": "core.text", "value": "2B" }
+      ],
+      "schema": { "claims": { "unit[].rent": { "kind": "core.money.usd", "repeat": { "min": 1, "max": 56 } }, "unit[].name": { "kind": "core.text", "repeat": { "min": 1 } } } },
+      "expected": []
+    },
+    {
+      "name": "repeating claims below the minimum and above the maximum",
+      "claims": [
+        { "id": "unit[0].rent", "kind": "core.money.usd", "value": "$1" },
+        { "id": "unit[1].rent", "kind": "core.money.usd", "value": "$2" },
+        { "id": "unit[2].rent", "kind": "core.money.usd", "value": "$3" }
+      ],
+      "schema": { "claims": { "unit[].rent": { "kind": "core.money.usd", "repeat": { "min": 0, "max": 2 } }, "guarantor[]": { "kind": "core.party.name", "repeat": { "min": 1 } } } },
+      "expected": [
+        { "code": "core.schema.repeat", "claim": "unit[].rent", "rule": null, "expected": "0 to 2", "found": "3" },
+        { "code": "core.schema.repeat", "claim": "guarantor[]", "rule": null, "expected": "1", "found": "0" }
+      ]
+    },
+    {
+      "name": "a repeating claim with the wrong kind",
+      "claims": [ { "id": "unit[0].rent", "kind": "core.text", "value": "x" } ],
+      "schema": { "claims": { "unit[].rent": { "kind": "core.money.usd", "repeat": { "min": 0 } } } },
+      "expected": [ { "code": "core.schema.kind", "claim": "unit[0].rent", "rule": null, "expected": "core.money.usd", "found": "core.text" } ]
+    },
+    {
+      "name": "a rule that is false and one that does not run",
+      "claims": [
+        { "id": "closing_date", "kind": "core.date", "value": "2027-01-15" },
+        { "id": "outside_date", "kind": "core.date", "value": "2026-12-31" },
+        { "id": "count", "kind": "core.integer", "value": 3 }
+      ],
+      "schema": {
+        "claims": { "closing_date": { "kind": "core.date" }, "outside_date": { "kind": "core.date" }, "count": { "kind": "core.integer" } },
+        "rules": [
+          { "id": "example.closing-before-outside", "holds": { "op": "core.le", "args": [ { "op": "core.parse_date", "args": [ { "claim": "closing_date" } ] }, { "op": "core.parse_date", "args": [ { "claim": "outside_date" } ] } ] }, "explain": "The closing date must not be after the outside date." },
+          { "id": "example.not-a-bool", "holds": { "claim": "count" } },
+          { "id": "example.broken", "holds": { "op": "core.and", "args": [ { "claim": "count" }, { "bool": true } ] } },
+          { "id": "example.missing-claim", "holds": { "claim": "nowhere" } }
+        ]
+      },
+      "expected": [
+        { "code": "core.rule.false", "claim": null, "rule": "example.closing-before-outside", "expected": "true", "found": "false" },
+        { "code": "core.rule.false", "claim": null, "rule": "example.not-a-bool", "expected": "true", "found": "3" },
+        { "code": "core.rule.invalid", "claim": null, "rule": "example.broken", "expected": null, "found": null },
+        { "code": "core.rule.invalid", "claim": null, "rule": "example.missing-claim", "expected": null, "found": null }
+      ]
+    },
+    {
+      "name": "a set rule over every document",
+      "claims": [ { "id": "party_a", "kind": "core.party.name", "value": "Northwind" } ],
+      "others": { "note": [ { "id": "party_a", "value": "Northwind" } ], "guaranty": [ { "id": "party_a", "value": "Northwind Holdings" } ] },
+      "schema": {
+        "claims": { "party_a": { "kind": "core.party.name" } },
+        "rules": [ { "id": "example.same-party-across-set", "holds": { "op": "core.all_equal", "args": [ { "claim": "*:party_a" } ] }, "explain": "Every document names the same first party." } ]
+      },
+      "expected": [ { "code": "core.rule.false", "claim": null, "rule": "example.same-party-across-set", "expected": "true", "found": "false" } ]
+    },
+    {
+      "name": "a rule that evaluates to a list is false",
+      "claims": [ { "id": "party_a", "kind": "core.text", "value": "x" } ],
+      "others": { "note": [ { "id": "party_a", "value": "x" } ] },
+      "schema": { "claims": { "party_a": { "kind": "core.text" } }, "rules": [ { "id": "example.list", "holds": { "claim": "*:party_a" } } ] },
+      "expected": [ { "code": "core.rule.false", "claim": null, "rule": "example.list", "expected": "true", "found": "a list" } ]
+    }
+  ]
+}
