@@ -1,0 +1,142 @@
+"""The derivation language, part 1 (prelude.md): the vectors, plus Python-side edges."""
+
+from __future__ import annotations
+
+import datetime
+import json
+from decimal import Decimal
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from mathlex_kernel.core import derive
+from mathlex_kernel.core.canonical import Json
+
+VECTORS = json.loads(
+    (
+        Path(__file__).resolve().parents[1]
+        / "spec"
+        / "vectors"
+        / "prelude"
+        / "part1.json"
+    ).read_text("utf-8")
+)
+CASES: list[dict[str, Any]] = VECTORS["cases"]
+
+
+def _scope(case: dict[str, Any]) -> derive.Scope:
+    scope = case.get("scope", {})
+    claims = {
+        ref: derive.value_from_json(value)
+        for ref, value in scope.get("claims", {}).items()
+    }
+    return derive.Scope(scope.get("quote"), claims)
+
+
+@pytest.mark.parametrize("case", CASES, ids=[c["name"] for c in CASES])
+def test_vector(case: dict[str, Any]) -> None:
+    scope = _scope(case)
+    if "error" in case:
+        with pytest.raises(derive.DeriveError) as info:
+            derive.run(case["expression"], scope)
+        assert info.value.code == case["error"]
+        if "path" in case:
+            assert info.value.path == case["path"]
+        return
+    declared = derive.check(case["expression"], scope)
+    value = derive.evaluate(case["expression"], scope)
+    assert derive.value_to_json(value) == case["result"]
+    assert derive.type_of(value) == declared or (
+        declared.startswith("list:") and value == []
+    )
+
+
+def test_every_case_is_a_result_or_an_error_not_both() -> None:
+    for case in CASES:
+        assert ("result" in case) != ("error" in case), case["name"]
+
+
+def test_every_prelude_operation_has_a_vector() -> None:
+    used: set[str] = set()
+
+    def walk(expression: Json) -> None:
+        if isinstance(expression, dict):
+            if "op" in expression and isinstance(expression["op"], str):
+                used.add(expression["op"])
+            for child in expression.values():
+                walk(child)
+        elif isinstance(expression, list):
+            for child in expression:
+                walk(child)
+
+    for case in CASES:
+        walk(case["expression"])
+    assert set(derive.OPERATIONS) <= used, sorted(set(derive.OPERATIONS) - used)
+
+
+# --------------------------------------------------------------------------
+# Edges the vectors cannot express
+# --------------------------------------------------------------------------
+
+
+def test_type_of_and_render() -> None:
+    assert derive.type_of(Decimal("1.0")) == "number"
+    assert derive.type_of(True) == "bool"
+    assert derive.type_of("x") == "text"
+    assert derive.type_of(datetime.date(2026, 12, 9)) == "date"
+    assert derive.type_of([Decimal(1)]) == "list:number"
+    assert derive.type_of([]) == "list:any"
+    assert derive.render(Decimal("1.50")) == "1.50"
+    assert derive.render(False) == "false"
+    with pytest.raises(derive.DeriveError, match="list has no text form"):
+        derive.render([Decimal(1)])
+
+
+@pytest.mark.parametrize(
+    "data",
+    [
+        {"number": "1", "text": "x"},
+        [],
+        {"number": 1},
+        {"number": "1."},
+        {"text": 1},
+        {"bool": "yes"},
+        {"list": "x"},
+        {"other": 1},
+    ],
+)
+def test_value_from_json_rejects_malformed(data: Json) -> None:
+    with pytest.raises(derive.DeriveError):
+        derive.value_from_json(data)
+
+
+def test_value_json_round_trip() -> None:
+    value: derive.Value = [Decimal("1.50"), [True, "x"], datetime.date(2026, 1, 2)]
+    assert derive.value_from_json(derive.value_to_json(value)) == value
+
+
+def test_evaluate_without_check_still_names_unknown_operations() -> None:
+    with pytest.raises(derive.DeriveError) as info:
+        derive.evaluate({"op": "core.nope", "args": []}, derive.Scope())
+    assert info.value.code == "unknown_op"
+
+
+def test_ordering_helper_refuses_other_types() -> None:
+    with pytest.raises(derive.DeriveError, match="only numbers and dates"):
+        derive._ordered("a", "b", strict=True)
+
+
+def test_error_message_names_code_and_path() -> None:
+    error = derive.DeriveError("type", "wrong", "/args/1")
+    assert str(error) == "type at /args/1: wrong"
+    assert str(derive.DeriveError("syntax", "bad")) == "syntax at /: bad"
+
+
+def test_scope_lookup() -> None:
+    scope = derive.Scope("q", {"a": Decimal(1)})
+    assert scope.claim("a", "") == Decimal(1)
+    with pytest.raises(derive.DeriveError) as info:
+        scope.claim("b", "/x")
+    assert info.value.code == "claim"
+    assert info.value.path == "/x"

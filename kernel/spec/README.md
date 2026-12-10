@@ -11,6 +11,7 @@ is a bug. The specification changes in the same PR as the code.
 | [json-schema-subset.md](json-schema-subset.md) | the JSON Schema subset the kernel validates with | (exercised by `vectors/bundle/`) |
 | [bundle.md](bundle.md) | bundle layout and verification: blobs, roster, references, library closure, approvals | `vectors/bundle/` |
 | [model.md](model.md) | the abstract document model: parts, blocks, canonical text, runs, anchors, paths, sheets, JSON form | `vectors/model/` |
+| [prelude.md](prelude.md) | the derivation language: values, types, every prelude operation and its errors | `vectors/prelude/` |
 | [opc.md](opc.md) | the shared zip-and-XML container of docx and xlsx: limits, DTD refusal, relationships | (exercised by both readers' vectors) |
 | [readers/text.md](readers/text.md) | the text reader: UTF-8 plain text and Markdown | `vectors/readers/text/` |
 | [readers/docx.md](readers/docx.md) | the docx reader: parts, blocks, controls as anchors, fields, pictures, text boxes, refusals | `vectors/readers/docx/` |
