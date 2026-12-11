@@ -1,0 +1,20 @@
+{
+  "package": "us.fannie-mae.form-6001nr",
+  "version": "0.2.1",
+  "imports": [
+    {
+      "package": "core",
+      "version": "1.0.0"
+    }
+  ],
+  "policy": "policy.json",
+  "types": [
+    {
+      "name": "us.fannie-mae.form-6001nr.loan-and-security-agreement",
+      "definition": "types/loan-and-security-agreement/definition.json",
+      "form": "types/loan-and-security-agreement/form.docx",
+      "form_media_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "form_spec": "types/loan-and-security-agreement/form_spec.json"
+    }
+  ]
+}

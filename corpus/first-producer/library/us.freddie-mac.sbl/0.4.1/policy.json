@@ -1,0 +1,35 @@
+{
+  "signoff_roles": {
+    "claim": [
+      "approver",
+      "legal"
+    ],
+    "deviation": [
+      "approver"
+    ],
+    "open_item": [
+      "approver"
+    ],
+    "final_without_verdict": [
+      "approver"
+    ]
+  },
+  "assumption_roles": {
+    "core.source_currency": [
+      "approver",
+      "deal-admin"
+    ],
+    "us.freddie-mac.sbl.no_value": [
+      "approver",
+      "deal-admin"
+    ],
+    "us.freddie-mac.sbl.left_to_a_person": [
+      "approver",
+      "deal-admin"
+    ],
+    "us.freddie-mac.sbl.unexpressed": [
+      "approver",
+      "deal-admin"
+    ]
+  }
+}

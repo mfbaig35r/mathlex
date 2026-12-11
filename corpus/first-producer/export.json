@@ -1,0 +1,12 @@
+{
+  "as_of": "2026-12-10",
+  "cases": [
+    "cedar-hollow",
+    "juniper-ridge",
+    "sycamore-portfolio"
+  ],
+  "producer": [
+    "generic",
+    "1.2.0"
+  ]
+}

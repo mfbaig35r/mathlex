@@ -1,0 +1,280 @@
+{
+  "claims": {
+    "additional_capital_replacements_required": {
+      "kind": "core.text",
+      "required": true
+    },
+    "borrower_entity_type.co_borrowers": {
+      "kind": "core.text",
+      "required": true
+    },
+    "borrower_entity_type.individual": {
+      "kind": "core.text",
+      "required": true
+    },
+    "borrower_entity_type.restricted_multiple_asset_entity": {
+      "kind": "core.text",
+      "required": true
+    },
+    "borrower_entity_type.revocable_trust": {
+      "kind": "core.text",
+      "required": true
+    },
+    "borrower_entity_type.single_asset_entity": {
+      "kind": "core.text",
+      "required": true
+    },
+    "borrower_entity_type.tenancy_in_common": {
+      "kind": "core.text",
+      "required": true
+    },
+    "capital_replacement_one_time_deposit.required": {
+      "kind": "core.text",
+      "required": true
+    },
+    "insurance_reserve.collected": {
+      "kind": "core.text",
+      "required": true
+    },
+    "insurance_reserve.deferred": {
+      "kind": "core.text",
+      "required": true
+    },
+    "modifications_in_exhibit_b": {
+      "kind": "core.text",
+      "required": true
+    },
+    "om_other_programs[]": {
+      "kind": "core.text",
+      "repeat": {
+        "min": 0,
+        "max": 2
+      }
+    },
+    "om_programs.asbestos": {
+      "kind": "core.text",
+      "required": true
+    },
+    "om_programs.drinking_water": {
+      "kind": "core.text",
+      "required": true
+    },
+    "om_programs.hazardous_materials": {
+      "kind": "core.text",
+      "required": true
+    },
+    "om_programs.lead_based_paint": {
+      "kind": "core.text",
+      "required": true
+    },
+    "om_programs.moisture_management_plan": {
+      "kind": "core.text",
+      "required": true
+    },
+    "om_programs.neighborhood_waste_sites": {
+      "kind": "core.text",
+      "required": true
+    },
+    "om_programs.pcbs": {
+      "kind": "core.text",
+      "required": true
+    },
+    "om_programs.prior_use": {
+      "kind": "core.text",
+      "required": true
+    },
+    "om_programs.radon": {
+      "kind": "core.text",
+      "required": true
+    },
+    "om_programs.storage_tanks": {
+      "kind": "core.text",
+      "required": true
+    },
+    "priority_repairs_completion_date_required": {
+      "kind": "core.text",
+      "required": true
+    },
+    "priority_repairs_one_time_deposit.required": {
+      "kind": "core.text",
+      "required": true
+    },
+    "priority_repairs_required": {
+      "kind": "core.text",
+      "required": true
+    },
+    "property_features.aluminum_wiring": {
+      "kind": "core.text",
+      "required": true
+    },
+    "property_features.galvanized_polybutylene_piping": {
+      "kind": "core.text",
+      "required": true
+    },
+    "property_features.stab_lok": {
+      "kind": "core.text",
+      "required": true
+    },
+    "property_management.affiliate_manager": {
+      "kind": "core.text",
+      "required": true
+    },
+    "property_management.self_managed": {
+      "kind": "core.text",
+      "required": true
+    },
+    "property_management.third_party_manager": {
+      "kind": "core.text",
+      "required": true
+    },
+    "repairs[].completion_days.d365": {
+      "kind": "core.text",
+      "repeat": {
+        "min": 0,
+        "max": 11
+      }
+    },
+    "repairs[].completion_days.d90": {
+      "kind": "core.text",
+      "repeat": {
+        "min": 0,
+        "max": 11
+      }
+    },
+    "replacement_reserve.collected": {
+      "kind": "core.text",
+      "required": true
+    },
+    "replacement_reserve.deferred": {
+      "kind": "core.text",
+      "required": true
+    },
+    "riders": {
+      "kind": "core.text",
+      "required": true
+    },
+    "special_purpose_reserve_deposit.required": {
+      "kind": "core.text",
+      "required": true
+    },
+    "tax_reserve.collected": {
+      "kind": "core.text",
+      "required": true
+    },
+    "tax_reserve.deferred": {
+      "kind": "core.text",
+      "required": true
+    },
+    "additional_capital_replacements_completion_days": {
+      "kind": "core.integer",
+      "required": true
+    },
+    "base_recourse_percent": {
+      "kind": "core.percent",
+      "required": true
+    },
+    "borrower_name": {
+      "kind": "core.text",
+      "required": true
+    },
+    "borrower_notice_address": {
+      "kind": "core.text",
+      "required": true
+    },
+    "capital_replacement_one_time_deposit": {
+      "kind": "core.money.usd",
+      "required": true
+    },
+    "effective_date": {
+      "kind": "core.date",
+      "required": true
+    },
+    "freddie_mac_loan_number": {
+      "kind": "core.text",
+      "required": true
+    },
+    "freddie_mac_loan_number_header": {
+      "kind": "core.text",
+      "required": true
+    },
+    "guarantor_notice_address": {
+      "kind": "core.text",
+      "required": true
+    },
+    "guarantors[].name": {
+      "kind": "core.text",
+      "repeat": {
+        "min": 0,
+        "max": 3
+      }
+    },
+    "lender_name": {
+      "kind": "core.text",
+      "required": true
+    },
+    "lender_notice_address": {
+      "kind": "core.text",
+      "required": true
+    },
+    "loan_amount": {
+      "kind": "core.money.usd",
+      "required": true
+    },
+    "om_other_programs[].description": {
+      "kind": "core.text",
+      "repeat": {
+        "min": 0,
+        "max": 2
+      }
+    },
+    "priority_repairs_one_time_deposit": {
+      "kind": "core.money.usd",
+      "required": true
+    },
+    "property_name": {
+      "kind": "core.text",
+      "required": true
+    },
+    "property_name_header": {
+      "kind": "core.text",
+      "required": true
+    },
+    "repairs[].cost": {
+      "kind": "core.money.usd",
+      "repeat": {
+        "min": 0,
+        "max": 11
+      }
+    },
+    "repairs[].description": {
+      "kind": "core.text",
+      "repeat": {
+        "min": 0,
+        "max": 11
+      }
+    },
+    "repairs[].pr90": {
+      "kind": "core.text",
+      "repeat": {
+        "min": 0,
+        "max": 11
+      }
+    },
+    "replacement_reserve_monthly_deposit": {
+      "kind": "core.money.usd",
+      "required": true
+    },
+    "rider_names": {
+      "kind": "core.text",
+      "required": true
+    },
+    "special_purpose_reserve_deposit": {
+      "kind": "core.money.usd",
+      "required": true
+    },
+    "special_purpose_reserve_termination_days": {
+      "kind": "core.integer",
+      "required": true
+    }
+  }
+}

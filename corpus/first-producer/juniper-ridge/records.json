@@ -1,0 +1,57 @@
+{
+  "asset-999000301:currency": {
+    "assumption": "1",
+    "at": "2026-12-10T09:00:00Z",
+    "by": "rehearsal@example.com",
+    "covers": {
+      "documents": [
+        "asset-999000301"
+      ],
+      "sources": [
+        "@file:commitment.docx"
+      ]
+    },
+    "name": "core.source_currency",
+    "role": "deal-admin",
+    "statement": "The deal's registered sources are the current versions."
+  },
+  "asset-999000301:decision-1-representation_exceptions": {
+    "at": "2026-12-10T10:00:00Z",
+    "bound": {},
+    "by": "lawyer@example.com",
+    "covers": {
+      "claim": "representation_exceptions",
+      "document": "asset-999000301",
+      "kind": "claim",
+      "value": "None."
+    },
+    "role": "legal",
+    "signoff": "1"
+  },
+  "asset-999000301:left_to_a_person": {
+    "assumption": "1",
+    "at": "2026-12-10T09:00:00Z",
+    "by": "rehearsal@example.com",
+    "covers": {
+      "documents": [
+        "asset-999000301"
+      ]
+    },
+    "name": "us.fannie-mae.form-6001nr.left_to_a_person",
+    "role": "deal-admin",
+    "statement": "These slots are left for a person to complete, as the kit says: replacement_schedule, schedule_1_definitions, schedule_2_summary_of_loan_terms, schedule_3_interest_rate_provisions, schedule_4_prepayment_premium."
+  },
+  "asset-999000301:unexpressed": {
+    "assumption": "1",
+    "at": "2026-12-10T09:00:00Z",
+    "by": "rehearsal@example.com",
+    "covers": {
+      "documents": [
+        "asset-999000301"
+      ]
+    },
+    "name": "us.fannie-mae.form-6001nr.unexpressed",
+    "role": "deal-admin",
+    "statement": "These slots show values whose derivation the prelude cannot express: borrower_signature_block, lender_signature_block, repairs[0].maximum_cost, repairs[1].maximum_cost, repairs[2].maximum_cost."
+  }
+}

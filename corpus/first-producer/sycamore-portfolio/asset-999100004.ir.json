@@ -1,0 +1,3572 @@
+{
+  "claims": [
+    {
+      "at": {
+        "anchor": "tag:additional_capital_replacements_completion_days"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:no_value"
+      },
+      "id": "additional_capital_replacements_completion_days",
+      "kind": "core.integer",
+      "type": "assumed",
+      "value": "___"
+    },
+    {
+      "at": {
+        "anchor": "tag:additional_capital_replacements_required"
+      },
+      "evidence": {
+        "derivation": {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "[x]"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "checked"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "true"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "x"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "y"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "yes"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "☑"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "☒"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "✓"
+                    }
+                  ],
+                  "op": "core.eq"
+                }
+              ],
+              "op": "core.or"
+            }
+          ],
+          "op": "core.yes_no",
+          "opts": {
+            "no": "☐",
+            "yes": "☒"
+          }
+        },
+        "locator": {
+          "path": [
+            "sheet",
+            "Properties",
+            "J5"
+          ]
+        },
+        "normalize": [
+          "whitespace"
+        ],
+        "quote": "No",
+        "source": "@file:property-workbook.xlsx"
+      },
+      "id": "additional_capital_replacements_required",
+      "kind": "core.text",
+      "type": "value",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:base_recourse_percent"
+      },
+      "evidence": {
+        "locator": {
+          "end": 2,
+          "path": [
+            "body",
+            "table",
+            0,
+            "row",
+            1,
+            "cell",
+            1,
+            "p",
+            0
+          ],
+          "start": 0
+        },
+        "normalize": [
+          "whitespace"
+        ],
+        "quote": "0%",
+        "source": "@file:commitment-letter.docx"
+      },
+      "id": "base_recourse_percent",
+      "kind": "core.percent",
+      "type": "value",
+      "value": "0%"
+    },
+    {
+      "at": {
+        "anchor": "tag:borrower_entity_type.co_borrowers"
+      },
+      "evidence": {
+        "derivation": {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "collection of borrowers that are not tenants in common but have common ownership"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "co borrowers"
+                    }
+                  ],
+                  "op": "core.eq"
+                }
+              ],
+              "op": "core.or"
+            }
+          ],
+          "op": "core.yes_no",
+          "opts": {
+            "no": "☐",
+            "yes": "☒"
+          }
+        },
+        "locator": {
+          "path": [
+            "body",
+            "table",
+            2,
+            "row",
+            0,
+            "cell",
+            1
+          ]
+        },
+        "normalize": [
+          "whitespace"
+        ],
+        "quote": "Restricted Multiple Asset Entity",
+        "source": "@file:commitment-letter.docx"
+      },
+      "id": "borrower_entity_type.co_borrowers",
+      "kind": "core.text",
+      "type": "value",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:borrower_entity_type.individual"
+      },
+      "evidence": {
+        "derivation": {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "individual"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "individual"
+                    }
+                  ],
+                  "op": "core.eq"
+                }
+              ],
+              "op": "core.or"
+            }
+          ],
+          "op": "core.yes_no",
+          "opts": {
+            "no": "☐",
+            "yes": "☒"
+          }
+        },
+        "locator": {
+          "path": [
+            "body",
+            "table",
+            2,
+            "row",
+            0,
+            "cell",
+            1
+          ]
+        },
+        "normalize": [
+          "whitespace"
+        ],
+        "quote": "Restricted Multiple Asset Entity",
+        "source": "@file:commitment-letter.docx"
+      },
+      "id": "borrower_entity_type.individual",
+      "kind": "core.text",
+      "type": "value",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:borrower_entity_type.restricted_multiple_asset_entity"
+      },
+      "evidence": {
+        "derivation": {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "restricted multiple asset entity"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "restricted multiple asset entity"
+                    }
+                  ],
+                  "op": "core.eq"
+                }
+              ],
+              "op": "core.or"
+            }
+          ],
+          "op": "core.yes_no",
+          "opts": {
+            "no": "☐",
+            "yes": "☒"
+          }
+        },
+        "locator": {
+          "path": [
+            "body",
+            "table",
+            2,
+            "row",
+            0,
+            "cell",
+            1
+          ]
+        },
+        "normalize": [
+          "whitespace"
+        ],
+        "quote": "Restricted Multiple Asset Entity",
+        "source": "@file:commitment-letter.docx"
+      },
+      "id": "borrower_entity_type.restricted_multiple_asset_entity",
+      "kind": "core.text",
+      "type": "value",
+      "value": "☒"
+    },
+    {
+      "at": {
+        "anchor": "tag:borrower_entity_type.revocable_trust"
+      },
+      "evidence": {
+        "derivation": {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "revocable trust"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "revocable trust"
+                    }
+                  ],
+                  "op": "core.eq"
+                }
+              ],
+              "op": "core.or"
+            }
+          ],
+          "op": "core.yes_no",
+          "opts": {
+            "no": "☐",
+            "yes": "☒"
+          }
+        },
+        "locator": {
+          "path": [
+            "body",
+            "table",
+            2,
+            "row",
+            0,
+            "cell",
+            1
+          ]
+        },
+        "normalize": [
+          "whitespace"
+        ],
+        "quote": "Restricted Multiple Asset Entity",
+        "source": "@file:commitment-letter.docx"
+      },
+      "id": "borrower_entity_type.revocable_trust",
+      "kind": "core.text",
+      "type": "value",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:borrower_entity_type.single_asset_entity"
+      },
+      "evidence": {
+        "derivation": {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "single asset entity"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "single asset entity"
+                    }
+                  ],
+                  "op": "core.eq"
+                }
+              ],
+              "op": "core.or"
+            }
+          ],
+          "op": "core.yes_no",
+          "opts": {
+            "no": "☐",
+            "yes": "☒"
+          }
+        },
+        "locator": {
+          "path": [
+            "body",
+            "table",
+            2,
+            "row",
+            0,
+            "cell",
+            1
+          ]
+        },
+        "normalize": [
+          "whitespace"
+        ],
+        "quote": "Restricted Multiple Asset Entity",
+        "source": "@file:commitment-letter.docx"
+      },
+      "id": "borrower_entity_type.single_asset_entity",
+      "kind": "core.text",
+      "type": "value",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:borrower_entity_type.tenancy_in_common"
+      },
+      "evidence": {
+        "derivation": {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "tenancy in common made up of multiple co-owner borrowers"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "tenancy in common"
+                    }
+                  ],
+                  "op": "core.eq"
+                }
+              ],
+              "op": "core.or"
+            }
+          ],
+          "op": "core.yes_no",
+          "opts": {
+            "no": "☐",
+            "yes": "☒"
+          }
+        },
+        "locator": {
+          "path": [
+            "body",
+            "table",
+            2,
+            "row",
+            0,
+            "cell",
+            1
+          ]
+        },
+        "normalize": [
+          "whitespace"
+        ],
+        "quote": "Restricted Multiple Asset Entity",
+        "source": "@file:commitment-letter.docx"
+      },
+      "id": "borrower_entity_type.tenancy_in_common",
+      "kind": "core.text",
+      "type": "value",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:borrower_name"
+      },
+      "evidence": {
+        "locator": {
+          "end": 185,
+          "path": [
+            "body",
+            "p",
+            3
+          ],
+          "start": 119
+        },
+        "normalize": [
+          "whitespace"
+        ],
+        "quote": "Sycamore Portfolio Owner LLC, a Delaware limited liability company",
+        "source": "@file:commitment-letter.docx"
+      },
+      "id": "borrower_name",
+      "kind": "core.text",
+      "type": "value",
+      "value": "Sycamore Portfolio Owner LLC, a Delaware limited liability company"
+    },
+    {
+      "at": {
+        "anchor": "tag:borrower_notice_address"
+      },
+      "evidence": {
+        "locator": {
+          "path": [
+            "body",
+            "table",
+            3,
+            "row",
+            1,
+            "cell",
+            1
+          ]
+        },
+        "normalize": [
+          "whitespace"
+        ],
+        "quote": "Sycamore Portfolio Owner LLC\n1200 Example Parkway\nColumbus, OH 43215\nAttention: Asset Manager (owner@example.com)",
+        "source": "@file:commitment-letter.docx"
+      },
+      "id": "borrower_notice_address",
+      "kind": "core.text",
+      "type": "value",
+      "value": "Sycamore Portfolio Owner LLC\n1200 Example Parkway\nColumbus, OH 43215\nAttention: Asset Manager (owner@example.com)"
+    },
+    {
+      "at": {
+        "anchor": "tag:capital_replacement_one_time_deposit"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:no_value"
+      },
+      "id": "capital_replacement_one_time_deposit",
+      "kind": "core.money.usd",
+      "type": "assumed",
+      "value": "$__________"
+    },
+    {
+      "at": {
+        "anchor": "tag:capital_replacement_one_time_deposit.required"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:unexpressed"
+      },
+      "id": "capital_replacement_one_time_deposit.required",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:effective_date"
+      },
+      "evidence": {
+        "locator": {
+          "path": [
+            "body",
+            "table",
+            0,
+            "row",
+            0,
+            "cell",
+            1
+          ]
+        },
+        "normalize": [
+          "whitespace"
+        ],
+        "quote": "November 18, 2026",
+        "source": "@file:commitment-letter.docx"
+      },
+      "id": "effective_date",
+      "kind": "core.date",
+      "type": "value",
+      "value": "November 18, 2026"
+    },
+    {
+      "at": {
+        "anchor": "tag:freddie_mac_loan_number"
+      },
+      "evidence": {
+        "locator": {
+          "path": [
+            "sheet",
+            "Properties",
+            "A5"
+          ]
+        },
+        "normalize": [
+          "whitespace"
+        ],
+        "quote": "999100004",
+        "source": "@file:property-workbook.xlsx"
+      },
+      "id": "freddie_mac_loan_number",
+      "kind": "core.text",
+      "type": "value",
+      "value": "999100004"
+    },
+    {
+      "at": {
+        "anchor": "tag:freddie_mac_loan_number_header"
+      },
+      "evidence": {
+        "locator": {
+          "path": [
+            "sheet",
+            "Properties",
+            "A5"
+          ]
+        },
+        "normalize": [
+          "whitespace"
+        ],
+        "quote": "999100004",
+        "source": "@file:property-workbook.xlsx"
+      },
+      "id": "freddie_mac_loan_number_header",
+      "kind": "core.text",
+      "type": "value",
+      "value": "999100004"
+    },
+    {
+      "at": {
+        "anchor": "tag:guarantor_notice_address"
+      },
+      "evidence": {
+        "locator": {
+          "path": [
+            "body",
+            "table",
+            4,
+            "row",
+            0,
+            "cell",
+            1
+          ]
+        },
+        "normalize": [
+          "whitespace"
+        ],
+        "quote": "Jordan A. Example\n88 Placeholder Lane\nColumbus, OH 43220",
+        "source": "@file:commitment-letter.docx"
+      },
+      "id": "guarantor_notice_address",
+      "kind": "core.text",
+      "type": "value",
+      "value": "Jordan A. Example\n88 Placeholder Lane\nColumbus, OH 43220"
+    },
+    {
+      "at": {
+        "anchor": "tag:guarantors.1.name"
+      },
+      "evidence": {
+        "locator": {
+          "path": [
+            "body",
+            "table",
+            1,
+            "row",
+            1,
+            "cell",
+            0
+          ]
+        },
+        "normalize": [
+          "whitespace"
+        ],
+        "quote": "Jordan A. Example",
+        "source": "@file:commitment-letter.docx"
+      },
+      "id": "guarantors[0].name",
+      "kind": "core.text",
+      "type": "value",
+      "value": "Jordan A. Example"
+    },
+    {
+      "at": {
+        "anchor": "tag:guarantors.2.name"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:no_value"
+      },
+      "id": "guarantors[1].name",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": ""
+    },
+    {
+      "at": {
+        "anchor": "tag:guarantors.3.name"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:no_value"
+      },
+      "id": "guarantors[2].name",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": ""
+    },
+    {
+      "at": {
+        "anchor": "tag:insurance_reserve.collected"
+      },
+      "evidence": {
+        "derivation": {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "collected"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "collected"
+                    }
+                  ],
+                  "op": "core.eq"
+                }
+              ],
+              "op": "core.or"
+            }
+          ],
+          "op": "core.yes_no",
+          "opts": {
+            "no": "☐",
+            "yes": "☒"
+          }
+        },
+        "locator": {
+          "path": [
+            "sheet",
+            "Properties",
+            "F5"
+          ]
+        },
+        "normalize": [
+          "whitespace"
+        ],
+        "quote": "Deferred",
+        "source": "@file:property-workbook.xlsx"
+      },
+      "id": "insurance_reserve.collected",
+      "kind": "core.text",
+      "type": "value",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:insurance_reserve.deferred"
+      },
+      "evidence": {
+        "derivation": {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "deferred"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "deferred"
+                    }
+                  ],
+                  "op": "core.eq"
+                }
+              ],
+              "op": "core.or"
+            }
+          ],
+          "op": "core.yes_no",
+          "opts": {
+            "no": "☐",
+            "yes": "☒"
+          }
+        },
+        "locator": {
+          "path": [
+            "sheet",
+            "Properties",
+            "F5"
+          ]
+        },
+        "normalize": [
+          "whitespace"
+        ],
+        "quote": "Deferred",
+        "source": "@file:property-workbook.xlsx"
+      },
+      "id": "insurance_reserve.deferred",
+      "kind": "core.text",
+      "type": "value",
+      "value": "☒"
+    },
+    {
+      "at": {
+        "anchor": "tag:lender_name"
+      },
+      "evidence": {
+        "locator": {
+          "end": 27,
+          "path": [
+            "body",
+            "p",
+            3
+          ],
+          "start": 0
+        },
+        "normalize": [
+          "whitespace"
+        ],
+        "quote": "Example Capital Lending LLC",
+        "source": "@file:commitment-letter.docx"
+      },
+      "id": "lender_name",
+      "kind": "core.text",
+      "type": "value",
+      "value": "Example Capital Lending LLC"
+    },
+    {
+      "at": {
+        "anchor": "tag:lender_notice_address"
+      },
+      "evidence": {
+        "locator": {
+          "path": [
+            "body",
+            "table",
+            3,
+            "row",
+            0,
+            "cell",
+            1
+          ]
+        },
+        "normalize": [
+          "whitespace"
+        ],
+        "quote": "Example Capital Lending LLC\n500 Sample Street, Suite 900\nChicago, IL 60601\nAttention: Loan Servicing (servicing@example.com)",
+        "source": "@file:commitment-letter.docx"
+      },
+      "id": "lender_notice_address",
+      "kind": "core.text",
+      "type": "value",
+      "value": "Example Capital Lending LLC\n500 Sample Street, Suite 900\nChicago, IL 60601\nAttention: Loan Servicing (servicing@example.com)"
+    },
+    {
+      "at": {
+        "anchor": "tag:loan_amount"
+      },
+      "evidence": {
+        "derivation": {
+          "args": [
+            {
+              "quote": true
+            }
+          ],
+          "op": "core.money"
+        },
+        "locator": {
+          "path": [
+            "sheet",
+            "Properties",
+            "D5"
+          ]
+        },
+        "normalize": [
+          "whitespace"
+        ],
+        "quote": "2550000.00",
+        "source": "@file:property-workbook.xlsx"
+      },
+      "id": "loan_amount",
+      "kind": "core.money.usd",
+      "type": "value",
+      "value": "$2,550,000.00"
+    },
+    {
+      "at": {
+        "anchor": "tag:modifications_in_exhibit_b"
+      },
+      "evidence": {
+        "derivation": {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "[x]"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "checked"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "true"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "x"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "y"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "yes"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "☑"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "☒"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "✓"
+                    }
+                  ],
+                  "op": "core.eq"
+                }
+              ],
+              "op": "core.or"
+            }
+          ],
+          "op": "core.yes_no",
+          "opts": {
+            "no": "☐",
+            "yes": "☒"
+          }
+        },
+        "locator": {
+          "path": [
+            "body",
+            "table",
+            0,
+            "row",
+            2,
+            "cell",
+            1
+          ]
+        },
+        "normalize": [
+          "whitespace"
+        ],
+        "quote": "No",
+        "source": "@file:commitment-letter.docx"
+      },
+      "id": "modifications_in_exhibit_b",
+      "kind": "core.text",
+      "type": "value",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:om_other_programs.1"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:unexpressed"
+      },
+      "id": "om_other_programs[0]",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:om_other_programs.1.description"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:no_value"
+      },
+      "id": "om_other_programs[0].description",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "_______________"
+    },
+    {
+      "at": {
+        "anchor": "tag:om_other_programs.2"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:unexpressed"
+      },
+      "id": "om_other_programs[1]",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:om_other_programs.2.description"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:no_value"
+      },
+      "id": "om_other_programs[1].description",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "_______________"
+    },
+    {
+      "at": {
+        "anchor": "tag:om_programs.asbestos"
+      },
+      "evidence": {
+        "derivation": {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "asbestos"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "asbestos"
+                    }
+                  ],
+                  "op": "core.eq"
+                }
+              ],
+              "op": "core.or"
+            }
+          ],
+          "op": "core.yes_no",
+          "opts": {
+            "no": "☐",
+            "yes": "☒"
+          }
+        },
+        "locator": {
+          "path": [
+            "sheet",
+            "Properties",
+            "O5"
+          ]
+        },
+        "normalize": [
+          "whitespace"
+        ],
+        "quote": "Asbestos",
+        "source": "@file:property-workbook.xlsx"
+      },
+      "id": "om_programs.asbestos",
+      "kind": "core.text",
+      "type": "value",
+      "value": "☒"
+    },
+    {
+      "at": {
+        "anchor": "tag:om_programs.drinking_water"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:unexpressed"
+      },
+      "id": "om_programs.drinking_water",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:om_programs.hazardous_materials"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:unexpressed"
+      },
+      "id": "om_programs.hazardous_materials",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:om_programs.lead_based_paint"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:unexpressed"
+      },
+      "id": "om_programs.lead_based_paint",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:om_programs.moisture_management_plan"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:unexpressed"
+      },
+      "id": "om_programs.moisture_management_plan",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:om_programs.neighborhood_waste_sites"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:unexpressed"
+      },
+      "id": "om_programs.neighborhood_waste_sites",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:om_programs.pcbs"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:unexpressed"
+      },
+      "id": "om_programs.pcbs",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:om_programs.prior_use"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:unexpressed"
+      },
+      "id": "om_programs.prior_use",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:om_programs.radon"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:unexpressed"
+      },
+      "id": "om_programs.radon",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:om_programs.storage_tanks"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:unexpressed"
+      },
+      "id": "om_programs.storage_tanks",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:priority_repairs_completion_date_required"
+      },
+      "evidence": {
+        "derivation": {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "[x]"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "checked"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "true"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "x"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "y"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "yes"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "☑"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "☒"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "✓"
+                    }
+                  ],
+                  "op": "core.eq"
+                }
+              ],
+              "op": "core.or"
+            }
+          ],
+          "op": "core.yes_no",
+          "opts": {
+            "no": "☐",
+            "yes": "☒"
+          }
+        },
+        "locator": {
+          "path": [
+            "sheet",
+            "Properties",
+            "L5"
+          ]
+        },
+        "normalize": [
+          "whitespace"
+        ],
+        "quote": "No",
+        "source": "@file:property-workbook.xlsx"
+      },
+      "id": "priority_repairs_completion_date_required",
+      "kind": "core.text",
+      "type": "value",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:priority_repairs_one_time_deposit"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:no_value"
+      },
+      "id": "priority_repairs_one_time_deposit",
+      "kind": "core.money.usd",
+      "type": "assumed",
+      "value": "$____________"
+    },
+    {
+      "at": {
+        "anchor": "tag:priority_repairs_one_time_deposit.required"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:unexpressed"
+      },
+      "id": "priority_repairs_one_time_deposit.required",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:priority_repairs_required"
+      },
+      "evidence": {
+        "derivation": {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "[x]"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "checked"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "true"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "x"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "y"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "yes"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "☑"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "☒"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "✓"
+                    }
+                  ],
+                  "op": "core.eq"
+                }
+              ],
+              "op": "core.or"
+            }
+          ],
+          "op": "core.yes_no",
+          "opts": {
+            "no": "☐",
+            "yes": "☒"
+          }
+        },
+        "locator": {
+          "path": [
+            "sheet",
+            "Properties",
+            "K5"
+          ]
+        },
+        "normalize": [
+          "whitespace"
+        ],
+        "quote": "No",
+        "source": "@file:property-workbook.xlsx"
+      },
+      "id": "priority_repairs_required",
+      "kind": "core.text",
+      "type": "value",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:property_features.aluminum_wiring"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:unexpressed"
+      },
+      "id": "property_features.aluminum_wiring",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:property_features.galvanized_polybutylene_piping"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:unexpressed"
+      },
+      "id": "property_features.galvanized_polybutylene_piping",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:property_features.stab_lok"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:unexpressed"
+      },
+      "id": "property_features.stab_lok",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:property_management.affiliate_manager"
+      },
+      "evidence": {
+        "derivation": {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "managed by a property manager that is an affiliate of borrower"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "affiliate manager"
+                    }
+                  ],
+                  "op": "core.eq"
+                }
+              ],
+              "op": "core.or"
+            }
+          ],
+          "op": "core.yes_no",
+          "opts": {
+            "no": "☐",
+            "yes": "☒"
+          }
+        },
+        "locator": {
+          "path": [
+            "sheet",
+            "Properties",
+            "M5"
+          ]
+        },
+        "normalize": [
+          "whitespace"
+        ],
+        "quote": "Managed by a Property Manager that is not an Affiliate of Borrower",
+        "source": "@file:property-workbook.xlsx"
+      },
+      "id": "property_management.affiliate_manager",
+      "kind": "core.text",
+      "type": "value",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:property_management.self_managed"
+      },
+      "evidence": {
+        "derivation": {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "self-managed by borrower"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "self managed"
+                    }
+                  ],
+                  "op": "core.eq"
+                }
+              ],
+              "op": "core.or"
+            }
+          ],
+          "op": "core.yes_no",
+          "opts": {
+            "no": "☐",
+            "yes": "☒"
+          }
+        },
+        "locator": {
+          "path": [
+            "sheet",
+            "Properties",
+            "M5"
+          ]
+        },
+        "normalize": [
+          "whitespace"
+        ],
+        "quote": "Managed by a Property Manager that is not an Affiliate of Borrower",
+        "source": "@file:property-workbook.xlsx"
+      },
+      "id": "property_management.self_managed",
+      "kind": "core.text",
+      "type": "value",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:property_management.third_party_manager"
+      },
+      "evidence": {
+        "derivation": {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "managed by a property manager that is not an affiliate of borrower"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "third party manager"
+                    }
+                  ],
+                  "op": "core.eq"
+                }
+              ],
+              "op": "core.or"
+            }
+          ],
+          "op": "core.yes_no",
+          "opts": {
+            "no": "☐",
+            "yes": "☒"
+          }
+        },
+        "locator": {
+          "path": [
+            "sheet",
+            "Properties",
+            "M5"
+          ]
+        },
+        "normalize": [
+          "whitespace"
+        ],
+        "quote": "Managed by a Property Manager that is not an Affiliate of Borrower",
+        "source": "@file:property-workbook.xlsx"
+      },
+      "id": "property_management.third_party_manager",
+      "kind": "core.text",
+      "type": "value",
+      "value": "☒"
+    },
+    {
+      "at": {
+        "anchor": "tag:property_name"
+      },
+      "evidence": {
+        "locator": {
+          "path": [
+            "sheet",
+            "Properties",
+            "B5"
+          ]
+        },
+        "normalize": [
+          "whitespace"
+        ],
+        "quote": "Dogwood Court Apartments",
+        "source": "@file:property-workbook.xlsx"
+      },
+      "id": "property_name",
+      "kind": "core.text",
+      "type": "value",
+      "value": "Dogwood Court Apartments"
+    },
+    {
+      "at": {
+        "anchor": "tag:property_name_header"
+      },
+      "evidence": {
+        "locator": {
+          "path": [
+            "sheet",
+            "Properties",
+            "B5"
+          ]
+        },
+        "normalize": [
+          "whitespace"
+        ],
+        "quote": "Dogwood Court Apartments",
+        "source": "@file:property-workbook.xlsx"
+      },
+      "id": "property_name_header",
+      "kind": "core.text",
+      "type": "value",
+      "value": "Dogwood Court Apartments"
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.1.completion_days.d365"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:unexpressed"
+      },
+      "id": "repairs[0].completion_days.d365",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.1.completion_days.d90"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:unexpressed"
+      },
+      "id": "repairs[0].completion_days.d90",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.1.cost"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:no_value"
+      },
+      "id": "repairs[0].cost",
+      "kind": "core.money.usd",
+      "type": "assumed",
+      "value": "$"
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.1.description"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:no_value"
+      },
+      "id": "repairs[0].description",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": ""
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.1.pr90"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:no_value"
+      },
+      "id": "repairs[0].pr90",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "yes/no"
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.10.completion_days.d365"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:unexpressed"
+      },
+      "id": "repairs[9].completion_days.d365",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.10.completion_days.d90"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:unexpressed"
+      },
+      "id": "repairs[9].completion_days.d90",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.10.cost"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:no_value"
+      },
+      "id": "repairs[9].cost",
+      "kind": "core.money.usd",
+      "type": "assumed",
+      "value": "$"
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.10.description"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:no_value"
+      },
+      "id": "repairs[9].description",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": ""
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.10.pr90"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:no_value"
+      },
+      "id": "repairs[9].pr90",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "yes/no"
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.11.completion_days.d365"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:unexpressed"
+      },
+      "id": "repairs[10].completion_days.d365",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.11.completion_days.d90"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:unexpressed"
+      },
+      "id": "repairs[10].completion_days.d90",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.11.cost"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:no_value"
+      },
+      "id": "repairs[10].cost",
+      "kind": "core.money.usd",
+      "type": "assumed",
+      "value": "$"
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.11.description"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:no_value"
+      },
+      "id": "repairs[10].description",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": ""
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.11.pr90"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:no_value"
+      },
+      "id": "repairs[10].pr90",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "yes/no"
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.2.completion_days.d365"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:unexpressed"
+      },
+      "id": "repairs[1].completion_days.d365",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.2.completion_days.d90"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:unexpressed"
+      },
+      "id": "repairs[1].completion_days.d90",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.2.cost"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:no_value"
+      },
+      "id": "repairs[1].cost",
+      "kind": "core.money.usd",
+      "type": "assumed",
+      "value": "$"
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.2.description"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:no_value"
+      },
+      "id": "repairs[1].description",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": ""
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.2.pr90"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:no_value"
+      },
+      "id": "repairs[1].pr90",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "yes/no"
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.3.completion_days.d365"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:unexpressed"
+      },
+      "id": "repairs[2].completion_days.d365",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.3.completion_days.d90"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:unexpressed"
+      },
+      "id": "repairs[2].completion_days.d90",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.3.cost"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:no_value"
+      },
+      "id": "repairs[2].cost",
+      "kind": "core.money.usd",
+      "type": "assumed",
+      "value": "$"
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.3.description"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:no_value"
+      },
+      "id": "repairs[2].description",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": ""
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.3.pr90"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:no_value"
+      },
+      "id": "repairs[2].pr90",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "yes/no"
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.4.completion_days.d365"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:unexpressed"
+      },
+      "id": "repairs[3].completion_days.d365",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.4.completion_days.d90"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:unexpressed"
+      },
+      "id": "repairs[3].completion_days.d90",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.4.cost"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:no_value"
+      },
+      "id": "repairs[3].cost",
+      "kind": "core.money.usd",
+      "type": "assumed",
+      "value": "$"
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.4.description"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:no_value"
+      },
+      "id": "repairs[3].description",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": ""
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.4.pr90"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:no_value"
+      },
+      "id": "repairs[3].pr90",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "yes/no"
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.5.completion_days.d365"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:unexpressed"
+      },
+      "id": "repairs[4].completion_days.d365",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.5.completion_days.d90"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:unexpressed"
+      },
+      "id": "repairs[4].completion_days.d90",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.5.cost"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:no_value"
+      },
+      "id": "repairs[4].cost",
+      "kind": "core.money.usd",
+      "type": "assumed",
+      "value": "$"
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.5.description"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:no_value"
+      },
+      "id": "repairs[4].description",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": ""
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.5.pr90"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:no_value"
+      },
+      "id": "repairs[4].pr90",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "yes/no"
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.6.completion_days.d365"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:unexpressed"
+      },
+      "id": "repairs[5].completion_days.d365",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.6.completion_days.d90"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:unexpressed"
+      },
+      "id": "repairs[5].completion_days.d90",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.6.cost"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:no_value"
+      },
+      "id": "repairs[5].cost",
+      "kind": "core.money.usd",
+      "type": "assumed",
+      "value": "$"
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.6.description"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:no_value"
+      },
+      "id": "repairs[5].description",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": ""
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.6.pr90"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:no_value"
+      },
+      "id": "repairs[5].pr90",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "yes/no"
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.7.completion_days.d365"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:unexpressed"
+      },
+      "id": "repairs[6].completion_days.d365",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.7.completion_days.d90"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:unexpressed"
+      },
+      "id": "repairs[6].completion_days.d90",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.7.cost"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:no_value"
+      },
+      "id": "repairs[6].cost",
+      "kind": "core.money.usd",
+      "type": "assumed",
+      "value": "$"
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.7.description"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:no_value"
+      },
+      "id": "repairs[6].description",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": ""
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.7.pr90"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:no_value"
+      },
+      "id": "repairs[6].pr90",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "yes/no"
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.8.completion_days.d365"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:unexpressed"
+      },
+      "id": "repairs[7].completion_days.d365",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.8.completion_days.d90"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:unexpressed"
+      },
+      "id": "repairs[7].completion_days.d90",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.8.cost"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:no_value"
+      },
+      "id": "repairs[7].cost",
+      "kind": "core.money.usd",
+      "type": "assumed",
+      "value": "$"
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.8.description"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:no_value"
+      },
+      "id": "repairs[7].description",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": ""
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.8.pr90"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:no_value"
+      },
+      "id": "repairs[7].pr90",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "yes/no"
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.9.completion_days.d365"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:unexpressed"
+      },
+      "id": "repairs[8].completion_days.d365",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.9.completion_days.d90"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:unexpressed"
+      },
+      "id": "repairs[8].completion_days.d90",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.9.cost"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:no_value"
+      },
+      "id": "repairs[8].cost",
+      "kind": "core.money.usd",
+      "type": "assumed",
+      "value": "$"
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.9.description"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:no_value"
+      },
+      "id": "repairs[8].description",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": ""
+    },
+    {
+      "at": {
+        "anchor": "tag:repairs.9.pr90"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:no_value"
+      },
+      "id": "repairs[8].pr90",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "yes/no"
+    },
+    {
+      "at": {
+        "anchor": "tag:replacement_reserve.collected"
+      },
+      "evidence": {
+        "derivation": {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "collected"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "collected"
+                    }
+                  ],
+                  "op": "core.eq"
+                }
+              ],
+              "op": "core.or"
+            }
+          ],
+          "op": "core.yes_no",
+          "opts": {
+            "no": "☐",
+            "yes": "☒"
+          }
+        },
+        "locator": {
+          "path": [
+            "sheet",
+            "Properties",
+            "H5"
+          ]
+        },
+        "normalize": [
+          "whitespace"
+        ],
+        "quote": "Collected",
+        "source": "@file:property-workbook.xlsx"
+      },
+      "id": "replacement_reserve.collected",
+      "kind": "core.text",
+      "type": "value",
+      "value": "☒"
+    },
+    {
+      "at": {
+        "anchor": "tag:replacement_reserve.deferred"
+      },
+      "evidence": {
+        "derivation": {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "deferred"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "deferred"
+                    }
+                  ],
+                  "op": "core.eq"
+                }
+              ],
+              "op": "core.or"
+            }
+          ],
+          "op": "core.yes_no",
+          "opts": {
+            "no": "☐",
+            "yes": "☒"
+          }
+        },
+        "locator": {
+          "path": [
+            "sheet",
+            "Properties",
+            "H5"
+          ]
+        },
+        "normalize": [
+          "whitespace"
+        ],
+        "quote": "Collected",
+        "source": "@file:property-workbook.xlsx"
+      },
+      "id": "replacement_reserve.deferred",
+      "kind": "core.text",
+      "type": "value",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:replacement_reserve_monthly_deposit"
+      },
+      "evidence": {
+        "derivation": {
+          "args": [
+            {
+              "quote": true
+            }
+          ],
+          "op": "core.money"
+        },
+        "locator": {
+          "path": [
+            "sheet",
+            "Properties",
+            "G5"
+          ]
+        },
+        "normalize": [
+          "whitespace"
+        ],
+        "quote": "2000.00",
+        "source": "@file:property-workbook.xlsx"
+      },
+      "id": "replacement_reserve_monthly_deposit",
+      "kind": "core.money.usd",
+      "type": "value",
+      "value": "$2,000.00"
+    },
+    {
+      "at": {
+        "anchor": "tag:rider_names"
+      },
+      "evidence": {
+        "signoff": "@record:asset-999100004:decision-1-rider_names"
+      },
+      "id": "rider_names",
+      "kind": "core.text",
+      "type": "decided",
+      "value": ""
+    },
+    {
+      "at": {
+        "anchor": "tag:riders"
+      },
+      "evidence": {
+        "signoff": "@record:asset-999100004:decision-2-riders"
+      },
+      "id": "riders",
+      "kind": "core.text",
+      "type": "decided",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:special_purpose_reserve_deposit"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:no_value"
+      },
+      "id": "special_purpose_reserve_deposit",
+      "kind": "core.money.usd",
+      "type": "assumed",
+      "value": "$________"
+    },
+    {
+      "at": {
+        "anchor": "tag:special_purpose_reserve_deposit.required"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:unexpressed"
+      },
+      "id": "special_purpose_reserve_deposit.required",
+      "kind": "core.text",
+      "type": "assumed",
+      "value": "☐"
+    },
+    {
+      "at": {
+        "anchor": "tag:special_purpose_reserve_termination_days"
+      },
+      "evidence": {
+        "assumption": "@record:asset-999100004:no_value"
+      },
+      "id": "special_purpose_reserve_termination_days",
+      "kind": "core.integer",
+      "type": "assumed",
+      "value": "___"
+    },
+    {
+      "at": {
+        "anchor": "tag:tax_reserve.collected"
+      },
+      "evidence": {
+        "derivation": {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "collected"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "collected"
+                    }
+                  ],
+                  "op": "core.eq"
+                }
+              ],
+              "op": "core.or"
+            }
+          ],
+          "op": "core.yes_no",
+          "opts": {
+            "no": "☐",
+            "yes": "☒"
+          }
+        },
+        "locator": {
+          "path": [
+            "sheet",
+            "Properties",
+            "E5"
+          ]
+        },
+        "normalize": [
+          "whitespace"
+        ],
+        "quote": "Collected",
+        "source": "@file:property-workbook.xlsx"
+      },
+      "id": "tax_reserve.collected",
+      "kind": "core.text",
+      "type": "value",
+      "value": "☒"
+    },
+    {
+      "at": {
+        "anchor": "tag:tax_reserve.deferred"
+      },
+      "evidence": {
+        "derivation": {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "deferred"
+                    }
+                  ],
+                  "op": "core.eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "quote": true
+                            }
+                          ],
+                          "op": "core.trim"
+                        }
+                      ],
+                      "op": "core.lower"
+                    },
+                    {
+                      "text": "deferred"
+                    }
+                  ],
+                  "op": "core.eq"
+                }
+              ],
+              "op": "core.or"
+            }
+          ],
+          "op": "core.yes_no",
+          "opts": {
+            "no": "☐",
+            "yes": "☒"
+          }
+        },
+        "locator": {
+          "path": [
+            "sheet",
+            "Properties",
+            "E5"
+          ]
+        },
+        "normalize": [
+          "whitespace"
+        ],
+        "quote": "Collected",
+        "source": "@file:property-workbook.xlsx"
+      },
+      "id": "tax_reserve.deferred",
+      "kind": "core.text",
+      "type": "value",
+      "value": "☐"
+    }
+  ],
+  "document_type": "us.freddie-mac.sbl.loan-agreement@0.4.1",
+  "ir": "1",
+  "producer": {
+    "name": "generic",
+    "version": "1.2.0"
+  }
+}

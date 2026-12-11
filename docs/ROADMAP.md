@@ -134,6 +134,10 @@ Detail in [M2.md](roadmap/M2.md).
 8. Document-set types and cross-document rules (a closing set; a portfolio
    where every agreement names the same borrower).
 
+- **Presentation invariants from producer templates** (from the M2 gate's
+  two listed misses): the first producer's compiler emits style invariants
+  from its templates, so a changed font in its drafts is caught.
+
 **Exit:**
 - Library CI is green.
 - `core` and two public packages are approved by the lawyers named in D2,

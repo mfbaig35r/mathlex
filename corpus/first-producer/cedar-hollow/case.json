@@ -1,0 +1,30 @@
+{
+  "as_of": "2026-12-10",
+  "documents": [
+    {
+      "file": "freddie-mac-sbl-loan-agreement_999000101.docx",
+      "id": "asset-999000101",
+      "ir": "asset-999000101.ir.json",
+      "media_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "type": "us.freddie-mac.sbl.loan-agreement@0.4.1"
+    }
+  ],
+  "library": "../library",
+  "purpose": "draft",
+  "records": "records.json",
+  "set_type": null,
+  "sources": [
+    {
+      "class": "commitment_letter",
+      "file": "commitment-letter.docx",
+      "media_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "name": "commitment-letter.docx"
+    },
+    {
+      "class": "property_data",
+      "file": "property-data.xlsx",
+      "media_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "name": "property-data.xlsx"
+    }
+  ]
+}

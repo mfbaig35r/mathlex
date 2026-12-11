@@ -1,0 +1,24 @@
+{
+  "as_of": "2026-12-10",
+  "documents": [
+    {
+      "file": "fannie-mae-6001-nr_999000301.docx",
+      "id": "asset-999000301",
+      "ir": "asset-999000301.ir.json",
+      "media_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "type": "us.fannie-mae.form-6001nr.loan-and-security-agreement@0.2.1"
+    }
+  ],
+  "library": "../library",
+  "purpose": "draft",
+  "records": "records.json",
+  "set_type": null,
+  "sources": [
+    {
+      "class": "commitment",
+      "file": "commitment.docx",
+      "media_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "name": "commitment.docx"
+    }
+  ]
+}

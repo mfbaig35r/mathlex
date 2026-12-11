@@ -1,0 +1,35 @@
+{
+  "signoff_roles": {
+    "claim": [
+      "approver",
+      "legal"
+    ],
+    "deviation": [
+      "approver"
+    ],
+    "open_item": [
+      "approver"
+    ],
+    "final_without_verdict": [
+      "approver"
+    ]
+  },
+  "assumption_roles": {
+    "core.source_currency": [
+      "approver",
+      "deal-admin"
+    ],
+    "us.fannie-mae.form-6001nr.no_value": [
+      "approver",
+      "deal-admin"
+    ],
+    "us.fannie-mae.form-6001nr.left_to_a_person": [
+      "approver",
+      "deal-admin"
+    ],
+    "us.fannie-mae.form-6001nr.unexpressed": [
+      "approver",
+      "deal-admin"
+    ]
+  }
+}

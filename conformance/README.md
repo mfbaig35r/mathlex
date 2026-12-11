@@ -48,7 +48,8 @@ Mathlex code is needed to read them.
 `bundle/<case>/expected.json` says whether the bundle loads and which failure
 codes it produces. `verdict/<case>/verdict.json` is the exact canonical JSON
 the kernel must emit for that bundle: same bytes, or the kernel does not
-conform. The repository's corpus (`corpus/synthetic/*/expected_verdict.json`,
+conform. The repository's corpus (`corpus/synthetic/` and `corpus/first-producer/`, each
+case with its `expected_verdict.json`,
 built by `mathlex corpus run --out DIR`) is a second, larger set of the same
 kind.
 

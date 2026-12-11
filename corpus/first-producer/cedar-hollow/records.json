@@ -1,0 +1,71 @@
+{
+  "asset-999000101:currency": {
+    "assumption": "1",
+    "at": "2026-12-10T09:00:00Z",
+    "by": "rehearsal@example.com",
+    "covers": {
+      "documents": [
+        "asset-999000101"
+      ],
+      "sources": [
+        "@file:commitment-letter.docx",
+        "@file:property-data.xlsx"
+      ]
+    },
+    "name": "core.source_currency",
+    "role": "deal-admin",
+    "statement": "The deal's registered sources are the current versions."
+  },
+  "asset-999000101:decision-1-rider_names": {
+    "at": "2026-12-10T10:00:00Z",
+    "bound": {},
+    "by": "lawyer@example.com",
+    "covers": {
+      "claim": "rider_names",
+      "document": "asset-999000101",
+      "kind": "claim",
+      "value": ""
+    },
+    "role": "legal",
+    "signoff": "1"
+  },
+  "asset-999000101:decision-2-riders": {
+    "at": "2026-12-10T10:00:00Z",
+    "bound": {},
+    "by": "lawyer@example.com",
+    "covers": {
+      "claim": "riders",
+      "document": "asset-999000101",
+      "kind": "claim",
+      "value": "☐"
+    },
+    "role": "legal",
+    "signoff": "1"
+  },
+  "asset-999000101:no_value": {
+    "assumption": "1",
+    "at": "2026-12-10T09:00:00Z",
+    "by": "rehearsal@example.com",
+    "covers": {
+      "documents": [
+        "asset-999000101"
+      ]
+    },
+    "name": "us.freddie-mac.sbl.no_value",
+    "role": "deal-admin",
+    "statement": "The sources give no value for these optional slots, which show the form's own text: additional_capital_replacements_completion_days, capital_replacement_one_time_deposit, guarantors[1].name, guarantors[2].name, om_other_programs[0].description, om_other_programs[1].description, repairs[9].cost, repairs[9].description, repairs[9].pr90, repairs[10].cost, repairs[10].description, repairs[10].pr90, repairs[3].cost, repairs[3].description, repairs[3].pr90, repairs[4].cost, repairs[4].description, repairs[4].pr90, repairs[5].cost, repairs[5].description, repairs[5].pr90, repairs[6].cost, repairs[6].description, repairs[6].pr90, repairs[7].cost, repairs[7].description, repairs[7].pr90, repairs[8].cost, repairs[8].description, repairs[8].pr90, special_purpose_reserve_deposit, special_purpose_reserve_termination_days."
+  },
+  "asset-999000101:unexpressed": {
+    "assumption": "1",
+    "at": "2026-12-10T09:00:00Z",
+    "by": "rehearsal@example.com",
+    "covers": {
+      "documents": [
+        "asset-999000101"
+      ]
+    },
+    "name": "us.freddie-mac.sbl.unexpressed",
+    "role": "deal-admin",
+    "statement": "These slots show values whose derivation the prelude cannot express: capital_replacement_one_time_deposit.required, om_other_programs[0], om_other_programs[1], om_programs.asbestos, om_programs.drinking_water, om_programs.hazardous_materials, om_programs.lead_based_paint, om_programs.moisture_management_plan, om_programs.neighborhood_waste_sites, om_programs.pcbs, om_programs.prior_use, om_programs.radon, om_programs.storage_tanks, property_features.aluminum_wiring, property_features.galvanized_polybutylene_piping, property_features.stab_lok, repairs[9].completion_days.d365, repairs[9].completion_days.d90, repairs[10].completion_days.d365, repairs[10].completion_days.d90, repairs[3].completion_days.d365, repairs[3].completion_days.d90, repairs[4].completion_days.d365, repairs[4].completion_days.d90, repairs[5].completion_days.d365, repairs[5].completion_days.d90, repairs[6].completion_days.d365, repairs[6].completion_days.d90, repairs[7].completion_days.d365, repairs[7].completion_days.d90, repairs[8].completion_days.d365, repairs[8].completion_days.d90, replacement_reserve.collected, special_purpose_reserve_deposit.required."
+  }
+}
