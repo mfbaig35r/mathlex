@@ -5,11 +5,11 @@ library, any producer and any practice area, delivered in eleven milestones.
 Each milestone ends at an exit gate, and the next one starts only when the
 gate is met or Fahad waives it.
 
-The first three milestones have PR-level plans in `docs/roadmap/M0.md`,
-`docs/roadmap/M1.md` and `docs/roadmap/M2.md` (M2's is a draft awaiting
-Fahad's agreement). Each later milestone gets its own `docs/roadmap/Mn.md`
-when it starts, written from the outline below and agreed with Fahad before
-any code.
+Each milestone gets a PR-level plan when it starts, written from the outline
+below and agreed with Fahad before any code. The plans are working documents
+kept with the platform, in the private `mathlex-platform` repository; this
+outline is the public record of what each milestone delivers and its exit
+gate.
 
 ## Milestones at a glance
 
@@ -54,8 +54,7 @@ Two deliverables follow from the tracks and are not yet in any milestone:
 
 ## M0. Foundations
 
-The repository, CI and kernel guards, before any kernel logic. Detail in
-[M0.md](roadmap/M0.md).
+The repository, CI and kernel guards, before any kernel logic.
 
 **Exit:** CI green with every kernel guard in place. The ADRs were accepted
 and D9 decided on 2026-12-09, before the repository existed.
@@ -66,7 +65,7 @@ and D9 decided on 2026-12-09, before the repository existed.
 prelude, forms, rules, records, trust roots, check levels and the goal list;
 `explain` in the platform; the `mathlex-check` CLI; and `mathlex-mcp --stdio`,
 the local-mode MCP server (ADR 0014). The demonstration document type is deliberately not real-estate
-finance and not anchored (ADR 0009). Detail in [M1.md](roadmap/M1.md).
+finance and not anchored (ADR 0009).
 
 **Exit:**
 - `mathlex corpus run` gives exactly the expected verdict for every corpus
@@ -82,7 +81,6 @@ finance and not anchored (ADR 0009). Detail in [M1.md](roadmap/M1.md).
 The first producer (ADR 0009) is a drafting system that tags every claim's
 location with a content control and keeps an authenticated decision log. Work
 happens in both repositories, and its PRs follow its own repository's rules.
-Detail in [M2.md](roadmap/M2.md).
 
 1. Producer SDK: `mathlex.ir` installable by the producer, pinned by commit
    until a private index exists.
@@ -170,8 +168,8 @@ Detail in [M2.md](roadmap/M2.md).
 6. The repair loop: when a check fails, a tactic proposes a fix, and the fixed
    bundle is checked again from scratch.
 7. Host walk-throughs: the first producer's assistant and Claude Desktop check a
-   synthetic document set, and Fahad decides D10 with Harvey's client support
-   confirmed or ruled out.
+   synthetic document set, and Fahad decides D10 with any other host's client
+   support confirmed or ruled out.
 
 **Exit:**
 - Changing a source re-checks exactly the verdicts that depend on it.
@@ -213,7 +211,7 @@ drafts, agreed with the supervising lawyers.
    claims located in the ingested contract, its proposal decisions become
    records, and it issues `producer` roots for its own users' decisions. An
    MCP client first (ADR 0014); its adapter lives in its own public
-   repository and depends on Mathlex, never the reverse. Avvoka or another
+   repository and depends on Mathlex, never the reverse. Another
    drafting system follows if a customer brings one.
 4. The **second practice area**: commercial contracts (NDA, MSA) against a
    playbook, on Twenty CLM's public synthetic corpus and openly licensed
@@ -262,7 +260,7 @@ Scale benchmarks: a 5,000-document portfolio in batch (NF-6), and incremental
 re-checks after one change.
 
 **Exit:**
-- The benchmarks meet the targets set in M9.md.
+- The benchmarks meet the targets set in M9's plan.
 - Reviewer time per document is measured with and without triage.
 
 ## M10. Production and breadth
@@ -281,7 +279,7 @@ but the call is Fahad's.
 
 | | Decision | When | Recommendation |
 |---|---|---|---|
-| D1 | Open-source the kernel, specifications and shared library? | after the M2 exit (moved from M8 at the M1 exit) | **Decided 2026-12-10: yes, published when the M2 gate passes.** The standard (kernel and specifications, schemas, conformance suite, synthetic corpus, `core` and public-form packages, charter, requirements, architecture, ADRs) goes to a public `mfbaig35r/mathlex` under Apache-2.0 with a trademark notice; this repository becomes `mathlex-platform` and stays private with the platform and library governance; firm packages are never published. Plan in `docs/publication.md` (ADR 0012 Amendment 1). **Publication PR landed 2026-12-10**; the split, rename and first tag are Fahad's. |
+| D1 | Open-source the kernel, specifications and shared library? | after the M2 exit (moved from M8 at the M1 exit) | **Decided 2026-12-10: yes, published when the M2 gate passes.** The standard (kernel and specifications, schemas, conformance suite, synthetic corpus, `core` and public-form packages, charter, requirements, architecture, ADRs) goes to a public `mfbaig35r/mathlex` under Apache-2.0 with a trademark notice; this repository becomes `mathlex-platform` and stays private with the platform and library governance; firm packages are never published. Plan kept with the platform (ADR 0012 Amendment 1). **Publication PR landed 2026-12-10**; the split, rename and first tag are Fahad's. |
 | D2 | Who approves shared library packages, and who are the supervising lawyers for the gates? | M2 exit / M3 | **Decided 2026-12-10: two named lawyers per namespace**, enrolled under D11's two-person rule and accountable for an approval as a signing partner is for a signature; `core` and the public-form packages need both. The people are named in M3 when the library repository exists; until then Fahad approves synthetic and public packages as rehearsal, which cannot make a real final (ADR 0011 Amendment 1). |
 | D3 | Does the first producer require a Final-eligible verdict before making a final? | M2 exit | **Decided 2026-12-10: yes, once the M2 gate passes on its three exported deals**, with one escape that is never silent: a final made without a final-eligible verdict needs a `final_without_verdict` sign-off by an approver naming the reason, rostered like any sign-off and shown in the verdict and the gate report. Until the gate passes, finals stay ungated with the verdict shown beside them (ADR 0009 Amendment 1). |
 | D4 | Where do review views live: Mathlex's own web app, or the first producer's? | M9 | Mathlex's own small app, because Mathlex serves more than one producer. |
@@ -291,7 +289,7 @@ but the call is Fahad's.
 | D8 | Production deployment | M10 | Alongside the first producer, on whatever cloud subscription the firm running it approves. |
 | D9 | Accept the kernel budgets in ADR 0001 | M0 | **Decided 2026-12-09: accepted.** **Amendment 1 accepted the same evening: core 4,000; Amendment 2 at the M1 exit review: core 4,500 (ADR 0001).** Core 2,500; docx 900; xlsx 300; text 150; html 600, with `explain` outside the kernel, the core count reviewed at the M1 exit, and a docx raise expected by ADR at M3 when numbering and styles land. |
 | D11 | The shape of the authority (ADR 0015): who runs the first non-rehearsal one, who enrols approvers, what it keeps, whether a shared authority is a goal | before M4 | **Decided 2026-12-10: all five answers as recommended (ADR 0015 §5).** The first producer's firm runs the first authority in M4; two people enrol approvers, one enrols signers, every enrolment a record; evidence kept while any verdict relies on it; a shared authority is the named destination, a separate entity, built only when two firms want mutual recognition; the project warrants the specification's implementability and the kernel's conformance, nothing else, Apache-2.0 at D1 with a trademark notice. |
-| D10 | Which MCP hosts first, and is Harvey one of them? | M4 | **Decided 2026-12-09: accepted as recommended.** Claude Code and Claude Desktop through the local mode from M1; the first producer's assistant through the remote mode in M4. Confirm whether Harvey can act as an MCP client and on what terms before M4; if not, Harvey receives goal lists and explanations as documents through its upload path. |
+| D10 | Which MCP hosts first? | M4 | **Decided 2026-12-09: accepted as recommended.** Claude Code and Claude Desktop through the local mode from M1; the first producer's assistant through the remote mode in M4. Confirm any other host's MCP client support and terms before M4; a host that cannot call tools receives goal lists and explanations as documents through its upload path. |
 
 ## Requirements traceability
 

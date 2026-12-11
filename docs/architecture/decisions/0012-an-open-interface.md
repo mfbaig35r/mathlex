@@ -39,7 +39,7 @@ name for conforming implementations. This repository becomes
 `mathlex-platform` and stays private with the platform (explain, CLI, MCP
 server, bundle writer, lint, planter, gate report, ledger, API) and library
 governance; firm packages are never published. The plan and the pre-publication
-checklist are `docs/publication.md`.
+checklist are kept with the platform.
 
 **Why not now.** M1 changed two published schemas; after publication each such
 change is a change to a public standard. The IR meets a real producer in M2,

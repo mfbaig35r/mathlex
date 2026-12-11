@@ -86,7 +86,7 @@ with the counts in hand, rather than by compressing code to fit.
 | glue | 12 | package and entry point |
 | **total** | **2,044** | |
 
-**What remains in M1**, estimated from the plans in `docs/roadmap/M1.md`:
+**What remains in M1**, estimated from the M1 plan:
 claim checks about 350; forms about 300; schema, obligations and rules about
 150; records about 200; levels, status, verdict and certificates about 300.
 That is about 1,300 more, landing near 3,350 at the M1 exit. M3 adds defined

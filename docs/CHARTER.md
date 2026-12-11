@@ -57,7 +57,7 @@ legally correct.**
   kernel also runs anywhere as a plain library or CLI, and the MCP server has
   a local mode that needs no service or database.
 - **MCP is a primary interface.** Most hosts (drafting systems' assistants,
-  Harvey, Claude, others) will reach Mathlex as tools a model calls.
+  legal AI assistants, Claude, others) will reach Mathlex as tools a model calls.
   The model is a tactic: it proposes, the kernel checks, and no tool signs
   or sets a check level
   ([ADR 0014](architecture/decisions/0014-mcp-primary-interface.md)).
@@ -229,7 +229,7 @@ mathlex/
       readers/       docx, xlsx, text, html: each specified and budgeted separately
     spec/            written specification + test vectors (both kernels implement it)
     tests/
-  platform/          mathlex: untrusted platform
+  platform/          mathlex: untrusted platform (private mathlex-platform repository from publication, ADR 0012)
     src/mathlex/
       ir/            IR and bundle models, JSON Schemas (shared with clients)
       explain/       lawyer-readable account of a verdict (outside the kernel)

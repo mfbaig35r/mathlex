@@ -1,0 +1,1 @@
+{"rules":[{"explain":"Every document in the set has the same governing law.","holds":{"args":[{"claim":"*:governing_law"}],"op":"core.all_equal"},"id":"example.same-governing-law-across-the-set"}]}

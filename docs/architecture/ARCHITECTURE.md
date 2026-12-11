@@ -386,9 +386,9 @@ SDK, or an elaborator builds the IR for it.
 | **Human drafts** of a document type with a form | form alignment plus claim finding (untrusted), checked by the kernel | M5 |
 | **Public negotiated agreements** (for example SEC EDGAR credit-agreement exhibits) | as human drafts; a real, public corpus with no client data | M5 |
 | **A contract lifecycle system** (Twenty CLM, the second producer, D7): it ingests contracts and keeps structured facts and people's decisions about them | its adapter turns facts into claims located in the ingested document and decisions into records; the kernel checks that the contract says what the record says, and the playbook holds | M6 |
-| **Other drafting systems** (Avvoka, others) | adapter if they expose structure, else as human drafts | M6 |
+| **Other drafting systems** | adapter if they expose structure, else as human drafts | M6 |
 | **Bespoke documents** without a form (contracts against a playbook, briefs citing a record) | claims and rules only; playbook packages express positions as propositions | M6 |
-| **Models in a host** (Claude, Harvey, a drafting system's assistant) over MCP | the model proposes claims through `propose_claims`; the server builds the bundle and the kernel checks it; nothing the model says sets a level | M4 |
+| **Models in a host** (Claude, a legal AI assistant, a drafting system's assistant) over MCP | the model proposes claims through `propose_claims`; the server builds the bundle and the kernel checks it; nothing the model says sets a level | M4 |
 | **Migrations** (practice-management and matter-data moves) | each migrated record is a document whose claims cite the export | M10 |
 
 ## 12. MCP: the interface most hosts will use

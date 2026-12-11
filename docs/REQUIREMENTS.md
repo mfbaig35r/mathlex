@@ -14,7 +14,7 @@ Mathlex checks legal documents against their evidence so that every conclusion c
 - Checking drafts from any producer, generated or written by people, against sources, approved forms, rules and defined terms, where every claim links to the source or rule behind it.
 - Showing open issues, assumptions and human decisions explicitly, per document and across a portfolio.
 - Re-checking only what is affected when a source, rule, form or definition changes.
-- Serving the kernel to agents and applications as MCP tools and an HTTP API, so hosts such as drafting systems, Harvey and Claude can check documents without embedding Mathlex (ADR 0014).
+- Serving the kernel to agents and applications as MCP tools and an HTTP API, so hosts such as drafting systems, legal AI assistants and Claude can check documents without embedding Mathlex (ADR 0014).
 
 **Non-goals**
 
@@ -180,7 +180,7 @@ These are requirements on producers, not on Mathlex. Mathlex owns no generator (
 
 ## Agent interface (MCP)
 
-Mathlex is most likely to be used as tools a model calls, from a drafting system's assistant, Harvey, Claude, Avvoka or another host (ADR 0014). The model on the other side is a tactic: it proposes, the kernel checks. The interface must make the kernel's answer reach people intact, keep client documents out of places they may not go, and never let the model stand in for a lawyer.
+Mathlex is most likely to be used as tools a model calls, from a drafting system's assistant, a legal AI assistant, Claude or another host (ADR 0014). The model on the other side is a tactic: it proposes, the kernel checks. The interface must make the kernel's answer reach people intact, keep client documents out of places they may not go, and never let the model stand in for a lawyer.
 
 | ID | Requirement | Priority |
 | --- | --- | --- |
@@ -315,8 +315,8 @@ The biggest risks are the mapping stage and the spec. If too much legal meaning 
 - [ ] Which checks may ever pass on Attested alone, without a human sign-off?
   *Proposed:* initially none that change a party, amount, date or obligation. Attested may close presence and structure questions ("is there a liability cap clause?"), widened only on MV-9 measurements.
 - [ ] Where do approved model endpoints and client data storage sit?
-- [x] Which MCP hosts first, and can Harvey act as an MCP client at all?
-  *Decided 2026-12-09 (D10):* Claude Code and Claude Desktop through the local mode in M1, the first producer's assistant through the remote mode in M4. Harvey's client support and terms are confirmed before M4; if it cannot call tools, it receives goal lists and explanations as documents.
+- [x] Which MCP hosts first, and which legal AI assistants can act as MCP clients at all?
+  *Decided 2026-12-09 (D10):* Claude Code and Claude Desktop through the local mode in M1, the first producer's assistant through the remote mode in M4. Any other host's client support and terms are confirmed before M4; a host that cannot call tools receives goal lists and explanations as documents.
 - [x] How does the kernel know a sign-off is genuine, and who approves `core`?
   *Decided 2026-12-09 (ADR 0013):* a trust root per bundle, issued by an authority (the ledger, or the first producer for its own bundles), lists the records and approvers the kernel may rely on. The kernel believes the root and names it in every certificate. Without an authority the verdict is marked rehearsal.
 - [x] Is this a separate product, or the validate stage of an existing generator?
@@ -338,7 +338,7 @@ The biggest risks are the mapping stage and the spec. If too much legal meaning 
 | Tactic | Tactic / playbook | Untrusted routine that proposes claims, fixes or library changes. |
 | Mathlib | Library | Versioned shared definitions, approved forms, clause patterns and rules. |
 | Trusted axioms of the environment | Trust root | The one record per bundle the kernel believes without checking: which sign-offs, assumptions and attestations count, who may approve packages, and which authority says so. |
-| (none) | Host | An application that runs a model and calls Mathlex over MCP: a drafting system, Harvey, Claude. Untrusted; approved per matter. |
+| (none) | Host | An application that runs a model and calls Mathlex over MCP: a drafting system, a legal AI assistant, Claude. Untrusted; approved per matter. |
 | (none) | Authority | The system that issues trust roots and is responsible for the authenticity of the records on them: the ledger, or a producer with its own authenticated decision log. |
 
 **Check levels:** Matched (the kernel matched the claim to its source, the approved form or a library rule; it means "matches", not "correct"), Attested (model answer with a confirmed quote), Assumed (accepted input, unchecked), Open (unresolved). **Sign-offs** (named lawyer approvals) are recorded separately and do not change a claim's check level.

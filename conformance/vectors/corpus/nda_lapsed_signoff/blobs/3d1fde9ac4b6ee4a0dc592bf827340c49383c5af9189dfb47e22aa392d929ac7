@@ -1,0 +1,1 @@
+{"at":"2026-12-09T15:00:00Z","bound":{"type":"example.nda@0.1.0"},"by":"reviewer@example.com","covers":{"claim":"title","document":"nda","kind":"claim","value":"Mutual Nondisclosure Agreement"},"role":"approver","signoff":"1","valid_until":"2026-06-30"}

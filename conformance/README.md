@@ -30,6 +30,7 @@ conformance/
     presentation/             presentation invariants                        kernel/spec/presentation.md
     bundle/                   bundle loading: one bundle directory per case  kernel/spec/bundle.md
     verdict/                  whole bundles and the exact verdict for each   kernel/spec/verdict.md
+    corpus/                   the corpus's cases, assembled, with each verdict  kernel/spec/verdict.md
 ```
 
 ## Two kinds of vector
@@ -44,14 +45,18 @@ specification has a "Vectors" section). A second kernel exposes each stage to
 its own test harness and runs the cases; the shapes are plain JSON so no
 Mathlex code is needed to read them.
 
-**End-to-end vectors** (`bundle/`, `verdict/`) are whole bundle directories.
+**End-to-end vectors** (`bundle/`, `verdict/`, `corpus/`) are whole bundle directories.
 `bundle/<case>/expected.json` says whether the bundle loads and which failure
 codes it produces. `verdict/<case>/verdict.json` is the exact canonical JSON
 the kernel must emit for that bundle: same bytes, or the kernel does not
-conform. The repository's corpus (`corpus/synthetic/` and `corpus/first-producer/`, each
-case with its `expected_verdict.json`,
-built by `mathlex corpus run --out DIR`) is a second, larger set of the same
-kind.
+conform. `corpus/<case>/` is the same for every case in the repository's
+corpus (`corpus/synthetic/` and `corpus/first-producer/`): the case assembled
+into a bundle under a rehearsal trust root, with its `expected_verdict.json`
+beside it as `verdict.json`. It is the larger set, real forms and three
+invented deals included, and it needs nothing but a kernel to run. The
+assembly is the platform's (`mathlex corpus export`, not published) and is
+deterministic; a test fails if the committed bundles differ from a fresh
+export.
 
 ## The runner
 

@@ -10,6 +10,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 RUNNER = REPO / "conformance" / "run.py"
 VERDICTS = REPO / "conformance" / "vectors" / "verdict"
+CORPUS = REPO / "conformance" / "vectors" / "corpus"
 #: Forward slashes so the command splits the same way on every operating system.
 KERNEL = f"{Path(sys.executable).as_posix()} -m mathlex_kernel"
 
@@ -30,6 +31,14 @@ def test_the_reference_kernel_passes_every_verdict_vector() -> None:
     assert out.endswith("verdicts match\n")
     assert "DIFF" not in out
     assert out.split(" of ")[0] == str(len(list(VERDICTS.iterdir())))
+
+
+def test_the_reference_kernel_passes_every_corpus_vector() -> None:
+    code, out, err = _run("--kernel", KERNEL, str(CORPUS))
+    assert code == 0, (out, err)
+    assert "DIFF" not in out
+    assert out.split(" of ")[0] == str(len(list(CORPUS.iterdir())))
+    assert len(list(CORPUS.iterdir())) >= 40
 
 
 def test_a_changed_expectation_is_reported_with_its_offset(tmp_path: Path) -> None:

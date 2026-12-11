@@ -1,0 +1,1 @@
+{"at":"2026-12-09T15:00:00Z","bound":{},"by":"reviewer@example.com","covers":{"at":{"path":["body","p",9]},"document":"lease","kind":"deviation","text":"This summary is binding."},"role":"approver","signoff":"1"}

@@ -5,7 +5,7 @@ Status: Accepted (2026-12-09, Fahad Baig). Fahad's position, recorded as a decis
 ## Context
 
 The likeliest way Mathlex gets used widely is as tools a model can call.
-Harvey, Claude, Avvoka, the first producer's assistant and whatever comes next all host
+Legal AI assistants, Claude, other drafting systems, the first producer's assistant and whatever comes next all host
 models, and none of them will install a Python SDK to reach a checker. If the
 primitive is reachable over MCP, any of them can ask "is this document
 final-eligible, and what is open?" and get the kernel's answer. The roadmap had
@@ -97,10 +97,11 @@ specifications, library package manifests.
   share one service layer so they cannot disagree.
 - The MCP SDK is a platform dependency only. Nothing MCP-shaped enters
   `mathlex-kernel`, and the kernel guards (M0) would fail if it did.
-- Whether Harvey can act as an MCP client, and under what terms, is confirmed
-  before M4 rather than assumed (decision D10). If it cannot, Harvey consumes
-  goal lists and explanations as documents through its existing upload path.
-- Avvoka and other drafting systems become producers through the same tools.
+- Whether a given legal AI assistant can act as an MCP client, and under what
+  terms, is confirmed before M4 rather than assumed (decision D10). One that
+  cannot consumes goal lists and explanations as documents through its upload
+  path.
+- Other drafting systems become producers through the same tools.
   The M6 adapter is an MCP client first and an SDK integration only if needed.
 - Every tool output is reviewed for operability by a model: size, paging,
   names a model can pass back, and no raw JSON a person would have to read.

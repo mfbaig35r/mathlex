@@ -1,0 +1,1 @@
+{"at":"2026-12-10T11:00:00Z","bound":{},"by":"approver@example.com","covers":{"at":{"path":["footer:20"]},"document":"asset-999000301","kind":"deviation","text":""},"note":"The exhibits block was removed with its own footer; this loan has no exhibits.","role":"approver","signoff":"1"}
