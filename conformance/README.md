@@ -28,6 +28,7 @@ conformance/
     rules/                    type schema, obligations, rules                kernel/spec/schema-rules.md
     records/                  records in force, binding, coverage            kernel/spec/records.md
     presentation/             presentation invariants                        kernel/spec/presentation.md
+    terms/                    defined terms and cross-references             kernel/spec/terms.md
     bundle/                   bundle loading: one bundle directory per case  kernel/spec/bundle.md
     verdict/                  whole bundles and the exact verdict for each   kernel/spec/verdict.md
     corpus/                   the corpus's cases, assembled, with each verdict  kernel/spec/verdict.md

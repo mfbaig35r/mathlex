@@ -1,0 +1,118 @@
+{
+  "spec": "terms.md",
+  "cases": [
+    {
+      "name": "clean: a quoted definition, an anchored definition, references that resolve with and without the word, a sub-paragraph, a trailing dot, and a word inside another word",
+      "document": {
+        "reader": "docx",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {"kind": "p", "text": "DEFINITIONS", "runs": [{"text": "DEFINITIONS"}], "label": "Article 1."},
+              {"kind": "p", "text": "“Agreement” means this document.", "runs": [{"text": "“Agreement” means this document."}], "label": "Section 1.1"},
+              {"kind": "section", "anchor": "tag:ci_definition", "blocks": [
+                {"kind": "p", "text": "Confidential Information has the meaning in Section 1.1.", "runs": [{"text": "Confidential Information has the meaning in Section 1.1."}], "label": "Section 1.2"}
+              ]},
+              {"kind": "p", "text": "TERM", "runs": [{"text": "TERM"}], "label": "Article 2."},
+              {"kind": "p", "text": "The Agreement runs as Section 2.1(a) and Article 1 say; see Subsection 9 and 2.1 too.", "runs": [{"text": "The Agreement runs as Section 2.1(a) and Article 1 say; see Subsection 9 and 2.1 too."}], "label": "2.1"},
+              {"kind": "table", "rows": [{"cells": [{"blocks": [
+                {"kind": "p", "text": "Confidential Information is defined above.", "runs": [{"text": "Confidential Information is defined above."}]}
+              ]}]}]}
+            ]
+          }
+        ],
+        "anchors": [{"name": "tag:ci_definition", "path": ["body", "section", 0]}],
+        "sheets": []
+      },
+      "spec": {
+        "terms": {"Agreement": {}, "Confidential Information": {"definition": "tag:ci_definition"}, "Unused": {}},
+        "references": ["Section", "Article"]
+      },
+      "expected": []
+    },
+    {
+      "name": "an undefined term is reported at its first use; a use inside another word is not a use",
+      "document": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {"kind": "p", "text": "Disagreements are not uses.", "runs": [{"text": "Disagreements are not uses."}]},
+              {"kind": "p", "text": "This Agreement binds the parties.", "runs": [{"text": "This Agreement binds the parties."}]},
+              {"kind": "p", "text": "The Agreement again.", "runs": [{"text": "The Agreement again."}]}
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "spec": {"terms": {"Agreement": {}}, "references": []},
+      "expected": [
+        {"code": "core.term.undefined", "expected": "Agreement", "found": null, "path": ["body", "p", 1]}
+      ]
+    },
+    {
+      "name": "a definition anchor the document lacks is reported once, used or not",
+      "document": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {"kind": "p", "text": "Confidential Information is used here.", "runs": [{"text": "Confidential Information is used here."}]}
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "spec": {"terms": {"Confidential Information": {"definition": "tag:ci_definition"}, "Never Used": {"definition": "tag:nowhere"}}, "references": []},
+      "expected": [
+        {"code": "core.term.definition", "expected": "tag:ci_definition", "found": null, "path": null},
+        {"code": "core.term.definition", "expected": "tag:nowhere", "found": null, "path": null}
+      ]
+    },
+    {
+      "name": "an unresolved reference is reported once, at its first occurrence, in a header too",
+      "document": {
+        "reader": "docx",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {"kind": "p", "text": "Payment", "runs": [{"text": "Payment"}], "label": "Section 3.03"},
+              {"kind": "p", "text": "As Section 3.03 and Section 9.9(b) provide.", "runs": [{"text": "As Section 3.03 and Section 9.9(b) provide."}]},
+              {"kind": "p", "text": "Section 9.9 again, and Section 9.9(c).", "runs": [{"text": "Section 9.9 again, and Section 9.9(c)."}]}
+            ]
+          },
+          {
+            "name": "header:1",
+            "blocks": [
+              {"kind": "p", "text": "See Article 7", "runs": [{"text": "See Article 7"}]}
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "spec": {"terms": {}, "references": ["Section", "Article"]},
+      "expected": [
+        {"code": "core.reference.unresolved", "expected": "Section 9.9(b)", "found": null, "path": ["body", "p", 1]},
+        {"code": "core.reference.unresolved", "expected": "Article 7", "found": null, "path": ["header:1", "p", 0]}
+      ]
+    },
+    {
+      "name": "a type that names nothing checks nothing",
+      "document": {
+        "reader": "text",
+        "parts": [{"name": "body", "blocks": [{"kind": "p", "text": "Section 1 of the Agreement.", "runs": [{"text": "Section 1 of the Agreement."}]}]}],
+        "anchors": [],
+        "sheets": []
+      },
+      "spec": {"terms": {}, "references": []},
+      "expected": []
+    }
+  ]
+}

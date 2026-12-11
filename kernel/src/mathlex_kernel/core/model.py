@@ -10,6 +10,7 @@ give it one JSON form, which the vectors use so both kernels can be compared.
 
 from __future__ import annotations
 
+from collections.abc import Iterator
 from dataclasses import dataclass
 from typing import cast
 
@@ -206,6 +207,30 @@ def locate(document: Document, path: Path) -> Node | CellValue:
 # --------------------------------------------------------------------------
 # JSON form
 # --------------------------------------------------------------------------
+
+
+def paragraphs(document: Document) -> Iterator[tuple[Path, Paragraph]]:
+    """Every paragraph with its path, in document order, through tables and sections."""
+    for part in document.parts:
+        yield from _walk(part.blocks, (part.name,))
+
+
+def _walk(blocks: tuple[Block, ...], prefix: Path) -> Iterator[tuple[Path, Paragraph]]:
+    counts = {"p": 0, "table": 0, "section": 0}
+    for block in blocks:
+        kind = KIND[type(block)]
+        path: Path = (*prefix, kind, counts[kind])
+        counts[kind] += 1
+        if isinstance(block, Paragraph):
+            yield path, block
+        elif isinstance(block, Section):
+            yield from _walk(block.blocks, path)
+        else:
+            for row_index, row in enumerate(block.rows):
+                for cell_index, cell in enumerate(row.cells):
+                    yield from _walk(
+                        cell.blocks, (*path, "row", row_index, "cell", cell_index)
+                    )
 
 
 def to_json(document: Document) -> Json:

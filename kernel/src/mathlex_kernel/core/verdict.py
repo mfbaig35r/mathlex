@@ -26,6 +26,7 @@ from mathlex_kernel.core import (
     presentation,
     records,
     rules,
+    terms,
 )
 from mathlex_kernel.core.canonical import CanonicalError, Json
 from mathlex_kernel.core.failures import Failure
@@ -74,6 +75,7 @@ class TypeDef:
     form: model.Document | None = None
     spec: forms.FormSpec | None = None
     presentation: presentation.Spec = field(default_factory=presentation.Spec)
+    terms: terms.Spec = field(default_factory=terms.Spec)
 
 
 @dataclass
@@ -244,6 +246,10 @@ def _load_type(
         looks = presentation.Spec.from_json(
             cast(Obj, definition).get("presentation", {})
         )
+        named = terms.Spec.from_json(
+            cast(Obj, definition).get("terms", {}),
+            cast(Obj, definition).get("references", []),
+        )
         policy_address = manifest.get("policy")
         policy = (
             records.Policy()
@@ -274,7 +280,7 @@ def _load_type(
             )
         )
         return None
-    return TypeDef(package, schema, policy, form, spec, looks)
+    return TypeDef(package, schema, policy, form, spec, looks, named)
 
 
 def _statuses(run: Run, policy: records.Policy, key: str) -> dict[str, records.Status]:
@@ -375,6 +381,7 @@ def _document(run: Run, entry: Obj) -> Obj:
         failures.extend(rules.check_rules(typedef.schema.rules, scope))
         if document is not None:
             failures.extend(presentation.check(document, typedef.presentation))
+            failures.extend(terms.check(document, typedef.terms))
         if (
             typedef.form is not None
             and typedef.spec is not None

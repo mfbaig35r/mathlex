@@ -38,8 +38,8 @@ PACKAGE = "mathlex_kernel"
 #: Counted lines allowed per component (ADR 0001). A reader without an entry
 #: here has no budget, and that is itself a violation: budgets are set by ADR.
 BUDGETS: dict[str, int] = {
-    "core": 4500,  # ADR 0001 Amendment 2 (Accepted 2026-12-09); 4,000 under Amendment 1; 2,500 at first
-    "readers/docx": 900,
+    "core": 5500,  # ADR 0001 Amendment 3 (M3); 4,500 under Amendment 2; 4,000 under 1; 2,500 at first
+    "readers/docx": 1400,  # ADR 0001 Amendment 3 (M3); 900 at first
     "readers/xlsx": 300,
     "readers/text": 150,
     "readers/html": 600,

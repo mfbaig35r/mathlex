@@ -2,7 +2,8 @@
 
 Status: Accepted (2026-12-09, Fahad Baig). Amendment 1 (core budget 4,000)
 Accepted 2026-12-09 by Fahad Baig. Amendment 2 (core budget 4,500) Accepted
-2026-12-09 by Fahad Baig at the M1 exit review.
+2026-12-09 by Fahad Baig at the M1 exit review. Amendment 3 (core 5,500, docx 1,400)
+Accepted 2026-12-11 by Fahad Baig in M3 PR 3.4.
 
 ## Context
 
@@ -31,9 +32,11 @@ the draft matches its evidence, and the engine is about 10,000 lines.
   bundle.
 - It uses **only the Python standard library**. CI fails on any other import.
 - **Size budgets**, counted as Python lines excluding tests, blank lines and
-  comments: **core 4,500 (Amendment 2; 4,000 under Amendment 1; 2,500 as first accepted); docx reader
-  900; xlsx reader 300; text reader 150; html reader 600** (M6). CI reports every count on every PR and fails above a
-  budget. Raising a budget needs an ADR.
+  comments: **core 5,500 (Amendment 3; 4,500 under Amendment 2; 4,000 under
+  Amendment 1; 2,500 as first accepted); docx reader 1,400 (Amendment 3; 900
+  as first accepted); xlsx reader 300; text reader 150; html reader 600**
+  (M6). CI reports every count on every PR and fails above a budget. Raising
+  a budget needs an ADR.
 - A bundle's **trusted base** is the core plus the readers it uses, and the
   verdict records which readers ran.
 - **100% branch coverage**, and every kernel PR is titled `kernel: …` and
@@ -159,3 +162,29 @@ kernel one engineer can audit in a week.
 
 **What does not change.** Everything in Amendment 1's "what does not change",
 and the rule that the budget is raised by ADR and never by compressing code.
+
+## Amendment 3: the M3 budgets (Accepted 2026-12-11)
+
+The M3 plan (`docs/roadmap/M3.md`, agreed 2026-12-11) said the raise this ADR
+named on 2026-12-09 for numbering and style resolution would be taken by
+amendment in the first PR that crosses a budget, with the counts in hand.
+Fahad agreed on 2026-12-11 to extend the kernel where it is justified.
+
+**The counts.** After PR 3.1 (numbering) and PR 3.2 (style resolution) the
+docx reader stands at 800 of 900: the two readers' property helpers are one
+module, and resolution needed 163 lines rather than the 250 estimated. After
+PR 3.4 (defined terms and cross-references, 64 counted lines in `core/terms.py`,
+a paragraph walker in `core/model.py` shared with presentation, and the
+verdict's wiring) the core stands at **4,548 of 4,500**. PR 3.8 (document
+sets, about 150) follows in M3.
+
+**Decision.** Core **5,500**; docx reader **1,400**. The headroom is
+deliberate, as in Amendments 1 and 2: the figures are what M3's remaining
+plan projects plus room for what the M3 exit review finds, and dense code in
+the most trusted component is worse than a larger budget. The xlsx, text and
+html budgets are unchanged. CI enforces the new figures from this PR.
+
+**What spends it, and what does not.** Terms and cross-references are
+document-level propositions the library declares and the kernel evaluates,
+the same shape as presentation invariants; they belong in core. Nothing in
+3.4 is a report, a renderer or prose, which stay outside the kernel (K-15).
