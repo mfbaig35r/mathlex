@@ -1,0 +1,25 @@
+Mathlex
+Copyright 2026 Fahad Baig
+
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+The name "Mathlex"
+
+"Mathlex" names the Mathlex specification (kernel/spec/, schemas/ and
+conformance/) and implementations that pass the conformance suite in
+conformance/ byte for byte. You may describe a kernel that passes the suite
+as a Mathlex kernel, and a verdict it emits as a Mathlex verdict.
+
+A modified kernel, or any other implementation, that does not pass the
+conformance suite may not be called Mathlex, a Mathlex kernel or Mathlex
+conformant, and its output may not be called a Mathlex verdict. You may say
+that it is derived from Mathlex. This is a condition on the use of the name,
+carried by this notice as the Apache License permits (section 6); it does not
+narrow the licence to the code.
+
+What the project warrants
+
+Mathlex the project warrants the specification and the reference kernel's
+conformance to it, and nothing else. It does not operate an authority, does
+not issue trust roots, and does not warrant the records, people, packages or
+documents behind any verdict (docs/architecture/decisions/0015-the-authority.md).

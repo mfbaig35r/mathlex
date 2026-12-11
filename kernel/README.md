@@ -13,3 +13,6 @@ Rules, enforced by the guards in `tests/guards/` and by CI (ADR 0001):
 - the specification in `spec/` changes in the same PR as the code.
 
 Everything that can live outside the kernel does.
+
+Licensed under Apache-2.0 (`LICENSE` at the repository root). The name
+"Mathlex" is reserved for implementations that pass `conformance/` (`NOTICE`).
