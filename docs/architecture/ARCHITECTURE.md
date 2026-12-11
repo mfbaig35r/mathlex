@@ -357,7 +357,7 @@ JSON and a hash ([ADR 0008](decisions/0008-signoffs-assumptions-attestations.md)
 | Component | Job | Milestone |
 |---|---|---|
 | `mathlex.ir` | Pydantic models + JSON Schemas; bundle writer; library closure resolver; rehearsal trust root | M1 |
-| `mathlex.explain` | lawyer-readable account of a verdict or one claim; outside the kernel (ADR 0001, K-15) | M1 |
+| `mathlex.explain` | lawyer-readable account of a verdict or one claim; outside the kernel (ADR 0001, K-15). A summary mode groups the claims that need nothing by what they rest on and keeps open claims, goals and findings in full; the MCP tool summarises by default | M1 |
 | `mathlex.cli` | `mathlex check`, `explain`, `corpus run`, `library lint` | M1 |
 | `mathlex.mcp` (`--stdio`) | local-mode MCP server: `check`, `goals`, `certificate`, `explain` over local files, kernel in-process, no ledger (ADR 0014) | M1 |
 | Producer SDK | a small Python package plus the schemas, so any producer can emit IR and bundles | M2 |
