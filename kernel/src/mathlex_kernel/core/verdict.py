@@ -154,9 +154,34 @@ def build(verified: bundle.Verified, failures: list[Failure], readers: Readers) 
             )
         )
     verdict["relied_on"] = {key: _strs(value) for key, value in run.relied_on.items()}
+    verdict["records"] = {
+        address: _record_label(verified.records[address])
+        for addresses in run.relied_on.values()
+        for address in sorted(addresses)
+    }
     verdict["unrostered"] = _strs(verified.unrostered)
     verdict["failures"] = [f.to_json() for f in run.failures]
     return verdict
+
+
+def _record_label(record: Obj) -> Obj:
+    """A relied-on record as the verdict names it: its kind, what the record calls itself
+    (an assumption's name, what a sign-off covers, an attestation's template), who made it
+    and in what role (a model, for an attestation). Addresses stay the citation."""
+    kind = next(k for k in records.KINDS if k in record)
+    if kind == "attestation":
+        template = cast(Obj, record["template"])
+        model = cast(Obj, record["model"])
+        return {
+            "kind": kind,
+            "name": f"{template['id']}@{template['version']}",
+            "by": f"{model['name']}@{model['version']}",
+            "role": "model",
+        }
+    name = (
+        record["name"] if kind == "assumption" else cast(Obj, record["covers"])["kind"]
+    )
+    return {"kind": kind, "name": name, "by": record["by"], "role": record["role"]}
 
 
 # --------------------------------------------------------------------------

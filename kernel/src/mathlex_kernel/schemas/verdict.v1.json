@@ -5,120 +5,411 @@
   "description": "The kernel's output for one bundle (architecture section 4, step 10): every claim's check level and certificate, each document's status and goal list, the trust root and everything relied on. Canonical JSON; the same bundle always gives the same bytes.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["verdict", "kernel", "bundle", "trust_root", "rehearsal", "as_of", "documents", "relied_on", "unrostered", "failures"],
+  "required": [
+    "verdict",
+    "kernel",
+    "bundle",
+    "trust_root",
+    "rehearsal",
+    "as_of",
+    "documents",
+    "relied_on",
+    "records",
+    "unrostered",
+    "failures"
+  ],
   "properties": {
-    "verdict": { "const": "1" },
+    "verdict": {
+      "const": "1"
+    },
     "kernel": {
       "description": "Which kernel ran, and the trusted base it used: the core plus only the readers this bundle needed.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["name", "version", "readers"],
+      "required": [
+        "name",
+        "version",
+        "readers"
+      ],
       "properties": {
-        "name": { "type": "string", "minLength": 1 },
-        "version": { "type": "string", "minLength": 1 },
-        "readers": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } }
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "readers": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
       }
     },
-    "bundle": { "description": "The content address of bundle.json.", "$ref": "urn:mathlex:schemas:common:1#/$defs/hash" },
-    "trust_root": { "$ref": "urn:mathlex:schemas:common:1#/$defs/hash" },
-    "rehearsal": { "description": "True when the trust root's authority is rehearsal. A rehearsal verdict can never make a real final.", "type": "boolean" },
-    "as_of": { "$ref": "urn:mathlex:schemas:common:1#/$defs/date" },
-    "documents": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/document_verdict" } },
-    "set": { "$ref": "#/$defs/set_verdict" },
+    "bundle": {
+      "description": "The content address of bundle.json.",
+      "$ref": "urn:mathlex:schemas:common:1#/$defs/hash"
+    },
+    "trust_root": {
+      "$ref": "urn:mathlex:schemas:common:1#/$defs/hash"
+    },
+    "rehearsal": {
+      "description": "True when the trust root's authority is rehearsal. A rehearsal verdict can never make a real final.",
+      "type": "boolean"
+    },
+    "as_of": {
+      "$ref": "urn:mathlex:schemas:common:1#/$defs/date"
+    },
+    "documents": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/document_verdict"
+      }
+    },
+    "set": {
+      "$ref": "#/$defs/set_verdict"
+    },
     "relied_on": {
       "description": "Every record the verdict rests on (HR-5).",
       "type": "object",
       "additionalProperties": false,
-      "required": ["signoffs", "assumptions", "attestations"],
+      "required": [
+        "signoffs",
+        "assumptions",
+        "attestations"
+      ],
       "properties": {
-        "signoffs": { "type": "array", "uniqueItems": true, "items": { "$ref": "urn:mathlex:schemas:common:1#/$defs/hash" } },
-        "assumptions": { "type": "array", "uniqueItems": true, "items": { "$ref": "urn:mathlex:schemas:common:1#/$defs/hash" } },
-        "attestations": { "type": "array", "uniqueItems": true, "items": { "$ref": "urn:mathlex:schemas:common:1#/$defs/hash" } }
+        "signoffs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "urn:mathlex:schemas:common:1#/$defs/hash"
+          }
+        },
+        "assumptions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "urn:mathlex:schemas:common:1#/$defs/hash"
+          }
+        },
+        "attestations": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "urn:mathlex:schemas:common:1#/$defs/hash"
+          }
+        }
+      }
+    },
+    "records": {
+      "description": "Every relied-on record named: by address, its kind, what it calls itself (an assumption's name, what a sign-off covers, an attestation's template), who made it and in what role (a model, for an attestation). The addresses in relied_on and the certificates stay the citation; this is how a reader names them.",
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/record_label"
       }
     },
     "unrostered": {
       "description": "Records the bundle cited that the trust root does not list. They were ignored (K-14).",
       "type": "array",
       "uniqueItems": true,
-      "items": { "$ref": "urn:mathlex:schemas:common:1#/$defs/hash" }
+      "items": {
+        "$ref": "urn:mathlex:schemas:common:1#/$defs/hash"
+      }
     },
-    "failures": { "description": "Failures before or outside any one document: bundle verification, library closure, approvals.", "type": "array", "items": { "$ref": "#/$defs/failure" } }
+    "failures": {
+      "description": "Failures before or outside any one document: bundle verification, library closure, approvals.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/failure"
+      }
+    }
   },
   "$defs": {
     "document_verdict": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "file", "type", "status", "form_checked", "certificates", "goals", "overrides", "failures"],
+      "required": [
+        "id",
+        "file",
+        "type",
+        "status",
+        "form_checked",
+        "certificates",
+        "goals",
+        "overrides",
+        "failures"
+      ],
       "properties": {
-        "id": { "$ref": "urn:mathlex:schemas:common:1#/$defs/document_id" },
-        "file": { "$ref": "urn:mathlex:schemas:common:1#/$defs/hash" },
-        "type": { "$ref": "urn:mathlex:schemas:common:1#/$defs/type_ref" },
-        "status": { "enum": ["final_eligible", "draft"] },
-        "form_checked": { "description": "False when the document type has no approved form (architecture section 6).", "type": "boolean" },
-        "certificates": { "type": "array", "items": { "$ref": "#/$defs/certificate" } },
-        "goals": { "type": "array", "items": { "$ref": "#/$defs/goal" } },
-        "overrides": { "description": "In-force sign-offs of kind final_without_verdict covering this document (D3): a final may be made without a final-eligible verdict only under one of these, and it is never silent.", "type": "array", "uniqueItems": true, "items": { "$ref": "urn:mathlex:schemas:common:1#/$defs/hash" } },
-        "failures": { "type": "array", "items": { "$ref": "#/$defs/failure" } }
+        "id": {
+          "$ref": "urn:mathlex:schemas:common:1#/$defs/document_id"
+        },
+        "file": {
+          "$ref": "urn:mathlex:schemas:common:1#/$defs/hash"
+        },
+        "type": {
+          "$ref": "urn:mathlex:schemas:common:1#/$defs/type_ref"
+        },
+        "status": {
+          "enum": [
+            "final_eligible",
+            "draft"
+          ]
+        },
+        "form_checked": {
+          "description": "False when the document type has no approved form (architecture section 6).",
+          "type": "boolean"
+        },
+        "certificates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/certificate"
+          }
+        },
+        "goals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/goal"
+          }
+        },
+        "overrides": {
+          "description": "In-force sign-offs of kind final_without_verdict covering this document (D3): a final may be made without a final-eligible verdict only under one of these, and it is never silent.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "urn:mathlex:schemas:common:1#/$defs/hash"
+          }
+        },
+        "failures": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/failure"
+          }
+        }
       }
     },
     "set_verdict": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["type", "status", "failures"],
+      "required": [
+        "type",
+        "status",
+        "failures"
+      ],
       "properties": {
-        "type": { "$ref": "urn:mathlex:schemas:common:1#/$defs/type_ref" },
-        "status": { "enum": ["final_eligible", "draft"] },
-        "failures": { "type": "array", "items": { "$ref": "#/$defs/failure" } }
+        "type": {
+          "$ref": "urn:mathlex:schemas:common:1#/$defs/type_ref"
+        },
+        "status": {
+          "enum": [
+            "final_eligible",
+            "draft"
+          ]
+        },
+        "failures": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/failure"
+          }
+        }
       }
     },
     "certificate": {
       "description": "One claim's evidence as the kernel checked it (EV-1), re-checkable offline from the bundle.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["claim", "type", "kind", "level", "capped_by", "evidence", "normalizations", "depends_on", "signoffs", "assumptions", "attestations", "failures"],
+      "required": [
+        "claim",
+        "type",
+        "kind",
+        "level",
+        "capped_by",
+        "evidence",
+        "normalizations",
+        "depends_on",
+        "signoffs",
+        "assumptions",
+        "attestations",
+        "failures"
+      ],
       "properties": {
-        "claim": { "$ref": "urn:mathlex:schemas:common:1#/$defs/claim_id" },
-        "type": { "$ref": "urn:mathlex:schemas:common:1#/$defs/claim_type" },
-        "kind": { "$ref": "urn:mathlex:schemas:common:1#/$defs/dotted_name" },
-        "level": { "$ref": "urn:mathlex:schemas:common:1#/$defs/check_level" },
-        "value": { "$ref": "urn:mathlex:schemas:common:1#/$defs/scalar" },
-        "capped_by": { "description": "Why the level is no higher than Assumed, in order: a formula cell behind the value (K-13), an unapproved package in the type's import closure, no source currency for the document (HR-8), an open item a person accepted for a final (HR-4). Empty when nothing capped it.", "type": "array", "uniqueItems": true, "items": { "enum": ["formula_cell", "unapproved_package", "source_currency", "accepted_open_item"] } },
-        "evidence": { "$ref": "urn:mathlex:schemas:common:1#/$defs/evidence" },
-        "normalizations": { "description": "The normalizations the match used (ADR 0006), so a lawyer sees matched after straightening quotes rather than a silent fuzzy match.", "type": "array", "uniqueItems": true, "items": { "$ref": "urn:mathlex:schemas:common:1#/$defs/normalization" } },
-        "depends_on": { "type": "array", "uniqueItems": true, "items": { "$ref": "urn:mathlex:schemas:common:1#/$defs/claim_ref" } },
-        "signoffs": { "type": "array", "uniqueItems": true, "items": { "$ref": "urn:mathlex:schemas:common:1#/$defs/hash" } },
-        "assumptions": { "type": "array", "uniqueItems": true, "items": { "$ref": "urn:mathlex:schemas:common:1#/$defs/hash" } },
-        "attestations": { "type": "array", "uniqueItems": true, "items": { "$ref": "urn:mathlex:schemas:common:1#/$defs/hash" } },
-        "failures": { "type": "array", "items": { "$ref": "#/$defs/failure" } }
+        "claim": {
+          "$ref": "urn:mathlex:schemas:common:1#/$defs/claim_id"
+        },
+        "type": {
+          "$ref": "urn:mathlex:schemas:common:1#/$defs/claim_type"
+        },
+        "kind": {
+          "$ref": "urn:mathlex:schemas:common:1#/$defs/dotted_name"
+        },
+        "level": {
+          "$ref": "urn:mathlex:schemas:common:1#/$defs/check_level"
+        },
+        "value": {
+          "$ref": "urn:mathlex:schemas:common:1#/$defs/scalar"
+        },
+        "capped_by": {
+          "description": "Why the level is no higher than Assumed, in order: a formula cell behind the value (K-13), an unapproved package in the type's import closure, no source currency for the document (HR-8), an open item a person accepted for a final (HR-4). Empty when nothing capped it.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "formula_cell",
+              "unapproved_package",
+              "source_currency",
+              "accepted_open_item"
+            ]
+          }
+        },
+        "evidence": {
+          "$ref": "urn:mathlex:schemas:common:1#/$defs/evidence"
+        },
+        "normalizations": {
+          "description": "The normalizations the match used (ADR 0006), so a lawyer sees matched after straightening quotes rather than a silent fuzzy match.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "urn:mathlex:schemas:common:1#/$defs/normalization"
+          }
+        },
+        "depends_on": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "urn:mathlex:schemas:common:1#/$defs/claim_ref"
+          }
+        },
+        "signoffs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "urn:mathlex:schemas:common:1#/$defs/hash"
+          }
+        },
+        "assumptions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "urn:mathlex:schemas:common:1#/$defs/hash"
+          }
+        },
+        "attestations": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "urn:mathlex:schemas:common:1#/$defs/hash"
+          }
+        },
+        "failures": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/failure"
+          }
+        }
       }
     },
     "goal": {
       "description": "One open item or unmet obligation (HR-3): what remains, why, and what would close it.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "reason", "closes_with"],
+      "required": [
+        "id",
+        "reason",
+        "closes_with"
+      ],
       "properties": {
-        "id": { "type": "string", "minLength": 1 },
-        "claim": { "$ref": "urn:mathlex:schemas:common:1#/$defs/claim_id" },
-        "obligation": { "description": "The required claim that is missing, when the goal is an unmet obligation (K-12).", "$ref": "urn:mathlex:schemas:common:1#/$defs/claim_id" },
-        "reason": { "type": "string", "minLength": 1 },
-        "closes_with": { "type": "string", "minLength": 1 }
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "claim": {
+          "$ref": "urn:mathlex:schemas:common:1#/$defs/claim_id"
+        },
+        "obligation": {
+          "description": "The required claim that is missing, when the goal is an unmet obligation (K-12).",
+          "$ref": "urn:mathlex:schemas:common:1#/$defs/claim_id"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "closes_with": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     },
     "failure": {
       "description": "One ERR-1 record: the claim, the rule, the expected value, the found value and the location.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["code", "error_class", "message"],
+      "required": [
+        "code",
+        "error_class",
+        "message"
+      ],
       "properties": {
-        "code": { "$ref": "urn:mathlex:schemas:common:1#/$defs/dotted_name" },
-        "error_class": { "$ref": "urn:mathlex:schemas:common:1#/$defs/error_class" },
-        "claim": { "$ref": "urn:mathlex:schemas:common:1#/$defs/claim_id" },
-        "rule": { "$ref": "urn:mathlex:schemas:common:1#/$defs/dotted_name" },
-        "expected": { "type": "string" },
-        "found": { "type": "string" },
-        "at": { "$ref": "urn:mathlex:schemas:common:1#/$defs/location" },
-        "message": { "type": "string", "minLength": 1 }
+        "code": {
+          "$ref": "urn:mathlex:schemas:common:1#/$defs/dotted_name"
+        },
+        "error_class": {
+          "$ref": "urn:mathlex:schemas:common:1#/$defs/error_class"
+        },
+        "claim": {
+          "$ref": "urn:mathlex:schemas:common:1#/$defs/claim_id"
+        },
+        "rule": {
+          "$ref": "urn:mathlex:schemas:common:1#/$defs/dotted_name"
+        },
+        "expected": {
+          "type": "string"
+        },
+        "found": {
+          "type": "string"
+        },
+        "at": {
+          "$ref": "urn:mathlex:schemas:common:1#/$defs/location"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "record_label": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "name",
+        "by",
+        "role"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "signoff",
+            "assumption",
+            "attestation"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     }
   }

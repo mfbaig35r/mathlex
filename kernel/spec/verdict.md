@@ -136,6 +136,12 @@ package or established source currency), the unrostered records the bundle
 cited, and the top-level failures: the bundle stage's non-fatal ones, reader
 failures and the purpose failure.
 
+Every relied-on record is also named, under `records`, by address: its kind,
+what it calls itself (an assumption's `name`, the `kind` a sign-off `covers`,
+an attestation's `template`), who made it and in what role (an attestation's
+`model`, in the role `model`). Addresses remain the citation everywhere else;
+the names let a reader say what a level rests on without the records in hand.
+
 ## 8. Vectors
 
 `conformance/vectors/verdict/<case>/` is a bundle directory plus `verdict.json`, the
