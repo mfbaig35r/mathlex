@@ -41,6 +41,24 @@
     "role": "deal-admin",
     "statement": "These slots are left for a person to complete, as the kit says: replacement_schedule, schedule_1_definitions, schedule_2_summary_of_loan_terms, schedule_3_interest_rate_provisions, schedule_4_prepayment_premium."
   },
+  "asset-999000301:signoff-1-deviation": {
+    "at": "2026-12-10T11:00:00Z",
+    "bound": {},
+    "by": "approver@example.com",
+    "covers": {
+      "at": {
+        "path": [
+          "footer:20"
+        ]
+      },
+      "document": "asset-999000301",
+      "kind": "deviation",
+      "text": ""
+    },
+    "note": "The exhibits block was removed with its own footer; this loan has no exhibits.",
+    "role": "approver",
+    "signoff": "1"
+  },
   "asset-999000301:unexpressed": {
     "assumption": "1",
     "at": "2026-12-10T09:00:00Z",
