@@ -16,17 +16,22 @@ Rules and where they come from:
 - :func:`vocabulary`: no legal vocabulary in kernel code (charter §8).
 - :func:`crlf`, :func:`large_files`, :func:`provenance`: repository hygiene
   and the no-client-data rule (M0 PR 0.3, charter principle 9).
+- :func:`unnamed`: no name this repository must never carry, in any tracked
+  file's path or bytes or in any part of a zip (``.docx``, ``.xlsx``) (D1).
 """
 
 from __future__ import annotations
 
 import ast
+import hashlib
+import io
 import re
 import subprocess
 import sys
 from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
+from zipfile import BadZipFile, ZipFile
 
 PACKAGE = "mathlex_kernel"
 
@@ -469,3 +474,77 @@ def provenance(repo: Path) -> list[Violation]:
         if _relative(f, repo) not in listed
         and not _relative(f, repo).startswith(folders)
     ]
+
+
+#: The names this repository must never carry, as (length, SHA-256 of the lowercased
+#: name), so the guard itself never spells them. The hashes keep a name out of a plain
+#: read or a search; they are not secret, and a short name is easily recovered from one.
+UNNAMEABLE: frozenset[tuple[int, str]] = frozenset(
+    {
+        (4, "d6d6433edf4e119eb07131287e3539a0ca617215a7849e9546c6028d562e14cd"),
+        (6, "aacd63902e8368143bc81218bd3356e7d6daf36ec3082f78cc8fe7c1ca8d6b2d"),
+        (7, "ae29f48ad9159e725ce0e9d637d991e0ae5e2b4368c04a7ba2bec3ae46acc0b4"),
+        (7, "f90859c46b456f457db46535b3e635f27a200bfc438f334cb2a73b2d8f981d95"),
+        (8, "24415532349ddf70d3550bba448ed17c6faa8b74933206b562a15488f38162ee"),
+        (9, "a8407220cbbe2cec6764bb907d33f2658ccb7f1b95077790e8d393677ef7b598"),
+    }
+)
+
+#: Words as a name is written: a run of capitals not followed by a lower-case letter,
+#: or an optional capital and lower-case letters. ``rIdNameProps`` is r, Id, Name, Props.
+_WORDS = re.compile(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+")
+
+
+def _words(data: bytes) -> set[str]:
+    return {word.lower() for word in _WORDS.findall(data.decode("latin-1"))}
+
+
+def _parts(data: bytes) -> list[tuple[str, bytes]]:
+    """A file's bytes, or for a zip every part's name and uncompressed bytes instead."""
+    try:
+        with ZipFile(io.BytesIO(data)) as package:
+            return [(info.filename, package.read(info)) for info in package.infolist()]
+    except BadZipFile:
+        return [("", data)]
+
+
+def carries_name(data: bytes, names: frozenset[tuple[int, str]] = UNNAMEABLE) -> bool:
+    """Whether ``data``, or for a zip any part's name or bytes, has a word starting with a name."""
+    lengths = sorted({length for length, _ in names})
+    digests = {digest for _, digest in names}
+    return any(
+        hashlib.sha256(word[:length].encode()).hexdigest() in digests
+        for part, content in _parts(data)
+        for word in _words(part.encode()) | _words(content)
+        for length in lengths
+        if len(word) >= length
+    )
+
+
+def unnamed(
+    repo: Path, names: frozenset[tuple[int, str]] = UNNAMEABLE
+) -> list[Violation]:
+    """No tracked file names what this repository must never name.
+
+    A word is caught when it starts with a name (so ``NameStatus`` and
+    ``Namecustomproperties`` are caught); the file's path, its bytes and, for a zip,
+    every part's name and bytes are read. One violation per file and part.
+    """
+    seen: dict[str, bool] = {}
+
+    def named(data: bytes) -> bool:
+        key = hashlib.sha256(data).hexdigest()
+        if key not in seen:
+            seen[key] = carries_name(data, names)
+        return seen[key]
+
+    found: list[Violation] = []
+    for file in tracked_files(repo):
+        rel = _relative(file, repo)
+        if named(rel.encode()):
+            found.append(Violation(rel, 0, "the path names what must not be named"))
+        for part, data in _parts(file.read_bytes()):
+            if named(data) or named(part.encode()):
+                where = f" (part {part})" if part else ""
+                found.append(Violation(rel, 0, f"names what must not be named{where}"))
+    return found

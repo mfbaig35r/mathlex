@@ -1,0 +1,1 @@
+{"assumption":"1","at":"2026-12-10T09:00:00Z","by":"rehearsal@example.com","covers":{"documents":["asset-999000301"],"sources":["sha256:808577466d99bceaa362ff3b66658d44592632bb4382eb0b9aaf07771c655d29"]},"name":"core.source_currency","role":"deal-admin","statement":"The deal's registered sources are the current versions."}
