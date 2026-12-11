@@ -3677,6 +3677,192 @@
         "bold"
       ],
       "expected": []
+    },
+    {
+      "name": "numbering labels compare beside text: a renumbered clause, a label only one side has, and a cell's label is not compared",
+      "form": {
+        "reader": "docx",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Definitions",
+                "runs": [
+                  {
+                    "text": "Definitions"
+                  }
+                ],
+                "label": "Article 1."
+              },
+              {
+                "kind": "p",
+                "text": "Terms",
+                "runs": [
+                  {
+                    "text": "Terms"
+                  }
+                ],
+                "label": "1.1"
+              },
+              {
+                "kind": "p",
+                "text": "Covenants",
+                "runs": [
+                  {
+                    "text": "Covenants"
+                  }
+                ],
+                "label": "Article 2."
+              },
+              {
+                "kind": "p",
+                "text": "Unnumbered",
+                "runs": [
+                  {
+                    "text": "Unnumbered"
+                  }
+                ]
+              },
+              {
+                "kind": "table",
+                "rows": [
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "In a cell",
+                            "runs": [
+                              {
+                                "text": "In a cell"
+                              }
+                            ],
+                            "label": "(a)"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "spec": {},
+      "document": {
+        "reader": "docx",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Definitions",
+                "runs": [
+                  {
+                    "text": "Definitions"
+                  }
+                ],
+                "label": "Article 1."
+              },
+              {
+                "kind": "p",
+                "text": "Terms",
+                "runs": [
+                  {
+                    "text": "Terms"
+                  }
+                ],
+                "label": "1.2"
+              },
+              {
+                "kind": "p",
+                "text": "Covenants",
+                "runs": [
+                  {
+                    "text": "Covenants"
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "Unnumbered",
+                "runs": [
+                  {
+                    "text": "Unnumbered"
+                  }
+                ],
+                "label": "3."
+              },
+              {
+                "kind": "table",
+                "rows": [
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "In a cell",
+                            "runs": [
+                              {
+                                "text": "In a cell"
+                              }
+                            ],
+                            "label": "(b)"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "locations": {},
+      "values": {},
+      "expected": [
+        {
+          "code": "core.form.label",
+          "expected": "1.1",
+          "found": "1.2",
+          "path": [
+            "body",
+            "p",
+            1
+          ]
+        },
+        {
+          "code": "core.form.label",
+          "expected": "Article 2.",
+          "found": null,
+          "path": [
+            "body",
+            "p",
+            2
+          ]
+        },
+        {
+          "code": "core.form.label",
+          "expected": null,
+          "found": "3.",
+          "path": [
+            "body",
+            "p",
+            3
+          ]
+        }
+      ]
     }
   ]
 }

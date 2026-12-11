@@ -326,10 +326,79 @@ def test_build_case_is_deterministic() -> None:
     assert all(info.date_time == (1980, 1, 1, 0, 0, 0) for info in archive.infolist())
 
 
+def test_numbering_labels_follow_word() -> None:
+    """docx.md §7: every format, shared sequences, restarts, overrides, and no label."""
+    document = _read("numbering")
+    body = [(p.text, p.label) for p in _paragraphs(document.part("body").blocks)]
+    assert body == [
+        ("Definitions", "Article 1."),
+        ("Terms", "1.1"),
+        ("First", "(a)"),
+        ("Second", "(b)"),
+        ("Deeper", "(i)"),
+        ("Interpretation", "1.2"),
+        ("First again", "(a)"),
+        ("Covenants", "Article 2."),
+        ("Restarted", "Article 10."),
+        ("Shared sequence", "Article 11."),
+        ("Overridden level", "(a)"),
+        ("Legal before any parent", "1.1"),
+        ("Roman", "I."),
+        ("Legal", "1.1"),
+        ("Bulleted", "•"),
+        ("Undefined level", None),
+        ("Unnumbered format", None),
+        ("Zero padded", "05)"),
+        ("Twenty-seventh letter", "AA"),
+        ("Missing abstract", None),
+        ("List zero", None),
+        ("Unknown list", None),
+        ("Undefined placeholder", "1-"),
+        ("Unnumbered format with a pattern", "."),
+        ("Empty numbering properties", None),
+        ("Plain", None),
+        ("In a cell", "Article 12."),
+    ]
+    header = _paragraphs(document.part("header:1").blocks)
+    assert [(p.text, p.label) for p in header] == [
+        ("Continued in the header", "Article 13.")
+    ]
+
+
 PUBLIC_FORMS = (
     "corpus/public/freddie-mac/loan_agreement_sbl.docx",
     "corpus/public/fannie-mae/form_6001nr.docx",
 )
+
+
+@pytest.mark.parametrize(
+    ("relative", "labels", "first"),
+    [
+        (
+            PUBLIC_FORMS[0],
+            11,
+            "4.03",
+        ),  # 62 of its 73 numPr are numId 0: clause numbers are literal text
+        (
+            PUBLIC_FORMS[1],
+            533,
+            "(a)",
+        ),  # its Article and Section headings are numbered through styles (PR 3.2)
+    ],
+)
+def test_public_forms_carry_their_direct_numbering_labels(
+    relative: str, labels: int, first: str
+) -> None:
+    repo = Path(__file__).resolve().parents[2]
+    document = docx.read((repo / relative).read_bytes())
+    found = [
+        paragraph.label
+        for part in document.parts
+        for paragraph in _paragraphs(part.blocks)
+        if paragraph.label
+    ]
+    assert len(found) == labels
+    assert found[0] == first
 
 
 @pytest.mark.parametrize("relative", PUBLIC_FORMS)

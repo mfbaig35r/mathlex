@@ -22,6 +22,7 @@ from mathlex_kernel.core.model import (
     Table,
 )
 from mathlex_kernel.core.opc import Package, R, split
+from mathlex_kernel.readers.docx.numbering import Numbering
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 MC = "{http://schemas.openxmlformats.org/markup-compatibility/2006}"
@@ -125,6 +126,7 @@ class _ParagraphState:
     result_start: int | None = None
     style: str | None = None
     indent: str | None = None
+    label: str | None = None
 
     def close_span(self, start: int | None) -> None:
         """Record an outermost field result's span, when it produced text."""
@@ -146,6 +148,7 @@ class Reader:
         self.package = package
         self.anchors: list[Anchor] = []
         self.textboxes: list[Part] = []
+        self.numbering = Numbering.read(package, package.main_part())
 
     def read(self) -> Document:
         main = self.package.main_part()
@@ -339,11 +342,18 @@ class Reader:
             state.style = None if style is None else style.get(W + "val")
             if indent is not None:
                 state.indent = indent.get(W + "left", indent.get(W + "start"))
+            numbering = properties.find(W + "numPr")
+            if numbering is not None:
+                state.label = self.numbering.label(
+                    _numbering_value(numbering, "numId", ""),
+                    int(_numbering_value(numbering, "ilvl", "0")),
+                )
         self._inline(list(element), state, path, part)
         return Paragraph(
             text="".join(text for text, _ in state.pieces),
             runs=tuple(_merge(state.pieces)),
             style=state.style,
+            label=state.label,
             indent=state.indent,
             objects=tuple(state.objects),
             fields=tuple(state.spans),
@@ -467,6 +477,11 @@ def _tag(control: ET.Element) -> str | None:
 def _content(control: ET.Element) -> list[ET.Element]:
     content = control.find(W + "sdtContent")
     return [] if content is None else list(content)
+
+
+def _numbering_value(numbering: ET.Element, name: str, default: str) -> str:
+    child = numbering.find(W + name)
+    return default if child is None else child.get(W + "val", default)
 
 
 def _fallback(element: ET.Element) -> list[ET.Element]:

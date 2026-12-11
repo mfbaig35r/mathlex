@@ -94,6 +94,12 @@ Per pair, the two unit lists are walked together:
   walk stops there to avoid a cascade;
 - `p` and `row` units must have equal normalized texts, else a deviation with
   the form's text expected, the document's text found, and the document path;
+- a `p` unit's computed numbering label (`model.md` §1; `readers/docx.md` §7)
+  must equal the form's, else `core.form.label` with the form's label
+  expected, the document's found (either null when only that side is
+  numbered) and the document path, beside any text deviation. Labels are not
+  normalized. Row units compare text only; the labels of paragraphs inside
+  table cells are not compared (M3 PR 3.1);
 - for each run property the type's presentation spec lists under `form`
   (presentation.md §1), a value the form unit's text-carrying runs outside
   holes and fields set that no run of the document unit sets is

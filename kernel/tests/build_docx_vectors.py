@@ -292,6 +292,117 @@ def _ignored_marks(b: DocxBuilder) -> None:
     )
 
 
+def _lvl(index: int, fmt: str, text: str, start: int = 1, legal: bool = False) -> str:
+    return (
+        f'<w:lvl w:ilvl="{index}"><w:start w:val="{start}"/><w:numFmt w:val="{fmt}"/>'
+        f'{"<w:isLgl/>" if legal else ""}<w:lvlText w:val="{text}"/></w:lvl>'
+    )
+
+
+def _abstract(number: int, *levels: str) -> str:
+    return (
+        f'<w:abstractNum w:abstractNumId="{number}">{"".join(levels)}</w:abstractNum>'
+    )
+
+
+def _num(number: int, abstract: int, *overrides: str) -> str:
+    return (
+        f'<w:num w:numId="{number}"><w:abstractNumId w:val="{abstract}"/>'
+        f"{''.join(overrides)}</w:num>"
+    )
+
+
+def _numbered(text: str, num: int, level: int = 0) -> str:
+    return p(
+        run(text),
+        ppr=f'<w:numPr><w:ilvl w:val="{level}"/><w:numId w:val="{num}"/></w:numPr>',
+    )
+
+
+NUMBERING = (
+    _abstract(
+        0,
+        _lvl(0, "decimal", "Article %1."),
+        _lvl(1, "decimal", "%1.%2"),
+        _lvl(2, "lowerLetter", "(%3)"),
+        _lvl(3, "lowerRoman", "(%4)"),
+    )
+    + _abstract(
+        1, _lvl(0, "upperRoman", "%1."), _lvl(1, "decimal", "%1.%2", legal=True)
+    )
+    + _abstract(2, _lvl(0, "bullet", "•"))
+    + _abstract(3, _lvl(0, "none", ""))
+    + _abstract(4, _lvl(0, "decimalZero", "%1)", start=5))
+    + _abstract(5, _lvl(0, "upperLetter", "%1", start=27))
+    + _abstract(6, _lvl(0, "decimal", "%1-%5"))
+    + _abstract(7, _lvl(0, "none", "%1."))
+    + _num(1, 0)
+    + _num(
+        2, 0, '<w:lvlOverride w:ilvl="0"><w:startOverride w:val="10"/></w:lvlOverride>'
+    )
+    + _num(
+        3,
+        0,
+        f'<w:lvlOverride w:ilvl="1">{_lvl(1, "lowerLetter", "(%2)")}</w:lvlOverride>',
+    )
+    + _num(4, 1)
+    + _num(5, 2)
+    + _num(6, 3)
+    + _num(7, 4)
+    + _num(8, 5)
+    + _num(9, 99)
+    + _num(10, 6)
+    + _num(11, 7)
+)
+
+
+def _numbering(b: DocxBuilder) -> None:
+    """Every format, legal numbering, restarts, overrides, and the cases that get no label."""
+    b.numbering(NUMBERING)
+    header = b.header(_numbered("Continued in the header", 1))
+    b.document(
+        _numbered("Definitions", 1)  # Article 1.
+        + _numbered("Terms", 1, 1)  # 1.1
+        + _numbered("First", 1, 2)  # (a)
+        + _numbered("Second", 1, 2)  # (b)
+        + _numbered("Deeper", 1, 3)  # (i)
+        + _numbered("Interpretation", 1, 1)  # 1.2, and the deeper levels restart
+        + _numbered("First again", 1, 2)  # (a)
+        + _numbered("Covenants", 1)  # Article 2.
+        + _numbered("Restarted", 2)  # Article 10. (the list's start override)
+        + _numbered(
+            "Shared sequence", 1
+        )  # Article 11. (lists sharing an abstract continue it)
+        + _numbered("Overridden level", 3, 1)  # (a) (the list's own level definition)
+        + _numbered(
+            "Legal before any parent", 4, 1
+        )  # 1.1 (an unstarted parent shows its start)
+        + _numbered("Roman", 4)  # I.
+        + _numbered("Legal", 4, 1)  # 1.1 (legal numbering renders every level decimal)
+        + _numbered("Bulleted", 5)  # the bullet glyph
+        + _numbered("Undefined level", 5, 1)  # no label
+        + _numbered("Unnumbered format", 6)  # no label
+        + _numbered("Zero padded", 7)  # 05)
+        + _numbered("Twenty-seventh letter", 8)  # AA
+        + _numbered("Missing abstract", 9)  # no label
+        + _numbered("List zero", 0)  # no label
+        + _numbered("Unknown list", 77)  # no label
+        + _numbered("Undefined placeholder", 10)  # 1-
+        + _numbered(
+            "Unnumbered format with a pattern", 11
+        )  # . (the placeholder renders as nothing)
+        + p(run("Empty numbering properties"), ppr="<w:numPr/>")  # no label
+        + p(run("Plain"))
+        + tbl(tr(tc(_numbered("In a cell", 1))))  # Article 12.
+        + f'<w:sectPr><w:headerReference w:type="default" r:id="{header}"/></w:sectPr>'
+    )
+
+
+def _unsupported_numbering(b: DocxBuilder) -> None:
+    b.numbering(_abstract(0, _lvl(0, "chicago", "%1")) + _num(1, 0))
+    b.document(_numbered("Chicago", 1))
+
+
 def _error(body: str) -> Callable[[DocxBuilder], None]:
     def build(b: DocxBuilder) -> None:
         b.document(body)
@@ -367,6 +478,8 @@ CASES: dict[str, tuple[Callable[[DocxBuilder], None], str | None]] = {
     "run-properties": (_run_properties, None),
     "harmless-drawings": (_harmless_drawings, None),
     "ignored-marks": (_ignored_marks, None),
+    "numbering": (_numbering, None),
+    "unsupported-numbering": (_unsupported_numbering, "unsupported_numbering"),
     "tracked-insertion": (
         _error(p("<w:ins>" + run("new") + "</w:ins>")),
         "tracked_changes",

@@ -101,6 +101,8 @@ class Unit:
     path: model.Path
     #: The runs the unit's text came from, for the looks the form keeps (presentation.md §1).
     runs: tuple[model.Run, ...] = ()
+    #: A paragraph's computed numbering label, compared beside its text.
+    label: str | None = None
 
 
 Mask = tuple[str, list[tuple[int, int]]]
@@ -387,7 +389,13 @@ def _blocks(
         elif isinstance(block, model.Paragraph):
             spans = [*mask[1], *block.fields]
             units.append(
-                Unit("p", _masked(block.text, spans), path, _outside(block.runs, spans))
+                Unit(
+                    "p",
+                    _masked(block.text, spans),
+                    path,
+                    _outside(block.runs, spans),
+                    block.label,
+                )
             )
         elif isinstance(block, model.Section):
             _blocks(block.blocks, path, masks, units)
@@ -461,6 +469,16 @@ def _compare(
             if _norm(want.text, spec) != _norm(got.text, spec):
                 failures.append(
                     _deviation(want, got, "the document's text differs from the form")
+                )
+            if want.label != got.label:
+                failures.append(
+                    _fail(
+                        "label",
+                        "the document numbers this paragraph differently from the form",
+                        expected=want.label,
+                        found=got.label,
+                        at=_location(got.path),
+                    )
                 )
             _keep(want, got, keep, failures)
         i += 1

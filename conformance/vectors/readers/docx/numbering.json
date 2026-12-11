@@ -1,0 +1,305 @@
+{
+  "document": {
+    "reader": "docx",
+    "parts": [
+      {
+        "name": "body",
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Definitions",
+            "runs": [
+              {
+                "text": "Definitions"
+              }
+            ],
+            "label": "Article 1."
+          },
+          {
+            "kind": "p",
+            "text": "Terms",
+            "runs": [
+              {
+                "text": "Terms"
+              }
+            ],
+            "label": "1.1"
+          },
+          {
+            "kind": "p",
+            "text": "First",
+            "runs": [
+              {
+                "text": "First"
+              }
+            ],
+            "label": "(a)"
+          },
+          {
+            "kind": "p",
+            "text": "Second",
+            "runs": [
+              {
+                "text": "Second"
+              }
+            ],
+            "label": "(b)"
+          },
+          {
+            "kind": "p",
+            "text": "Deeper",
+            "runs": [
+              {
+                "text": "Deeper"
+              }
+            ],
+            "label": "(i)"
+          },
+          {
+            "kind": "p",
+            "text": "Interpretation",
+            "runs": [
+              {
+                "text": "Interpretation"
+              }
+            ],
+            "label": "1.2"
+          },
+          {
+            "kind": "p",
+            "text": "First again",
+            "runs": [
+              {
+                "text": "First again"
+              }
+            ],
+            "label": "(a)"
+          },
+          {
+            "kind": "p",
+            "text": "Covenants",
+            "runs": [
+              {
+                "text": "Covenants"
+              }
+            ],
+            "label": "Article 2."
+          },
+          {
+            "kind": "p",
+            "text": "Restarted",
+            "runs": [
+              {
+                "text": "Restarted"
+              }
+            ],
+            "label": "Article 10."
+          },
+          {
+            "kind": "p",
+            "text": "Shared sequence",
+            "runs": [
+              {
+                "text": "Shared sequence"
+              }
+            ],
+            "label": "Article 11."
+          },
+          {
+            "kind": "p",
+            "text": "Overridden level",
+            "runs": [
+              {
+                "text": "Overridden level"
+              }
+            ],
+            "label": "(a)"
+          },
+          {
+            "kind": "p",
+            "text": "Legal before any parent",
+            "runs": [
+              {
+                "text": "Legal before any parent"
+              }
+            ],
+            "label": "1.1"
+          },
+          {
+            "kind": "p",
+            "text": "Roman",
+            "runs": [
+              {
+                "text": "Roman"
+              }
+            ],
+            "label": "I."
+          },
+          {
+            "kind": "p",
+            "text": "Legal",
+            "runs": [
+              {
+                "text": "Legal"
+              }
+            ],
+            "label": "1.1"
+          },
+          {
+            "kind": "p",
+            "text": "Bulleted",
+            "runs": [
+              {
+                "text": "Bulleted"
+              }
+            ],
+            "label": "•"
+          },
+          {
+            "kind": "p",
+            "text": "Undefined level",
+            "runs": [
+              {
+                "text": "Undefined level"
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Unnumbered format",
+            "runs": [
+              {
+                "text": "Unnumbered format"
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Zero padded",
+            "runs": [
+              {
+                "text": "Zero padded"
+              }
+            ],
+            "label": "05)"
+          },
+          {
+            "kind": "p",
+            "text": "Twenty-seventh letter",
+            "runs": [
+              {
+                "text": "Twenty-seventh letter"
+              }
+            ],
+            "label": "AA"
+          },
+          {
+            "kind": "p",
+            "text": "Missing abstract",
+            "runs": [
+              {
+                "text": "Missing abstract"
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "List zero",
+            "runs": [
+              {
+                "text": "List zero"
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Unknown list",
+            "runs": [
+              {
+                "text": "Unknown list"
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Undefined placeholder",
+            "runs": [
+              {
+                "text": "Undefined placeholder"
+              }
+            ],
+            "label": "1-"
+          },
+          {
+            "kind": "p",
+            "text": "Unnumbered format with a pattern",
+            "runs": [
+              {
+                "text": "Unnumbered format with a pattern"
+              }
+            ],
+            "label": "."
+          },
+          {
+            "kind": "p",
+            "text": "Empty numbering properties",
+            "runs": [
+              {
+                "text": "Empty numbering properties"
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Plain",
+            "runs": [
+              {
+                "text": "Plain"
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "In a cell",
+                        "runs": [
+                          {
+                            "text": "In a cell"
+                          }
+                        ],
+                        "label": "Article 12."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "header:1",
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Continued in the header",
+            "runs": [
+              {
+                "text": "Continued in the header"
+              }
+            ],
+            "label": "Article 13."
+          }
+        ]
+      }
+    ],
+    "anchors": [],
+    "sheets": []
+  }
+}

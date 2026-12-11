@@ -1,9 +1,9 @@
 # The docx reader
 
-Status: specified 2026-12-09 (M1 PR 1.4, the M1 subset). Budget: 900 lines
-(ADR 0001; numbering and style resolution are M3 and are expected to need a
-raise). Reference implementation: `mathlex_kernel.readers.docx`. Vectors:
-`conformance/vectors/readers/docx/`.
+Status: specified 2026-12-09 (M1 PR 1.4, the M1 subset); numbering added
+2026-12-11 (M3 PR 3.1). Budget: 900 lines (ADR 0001; style resolution is M3
+PR 3.2 and is expected to need a raise). Reference implementation:
+`mathlex_kernel.readers.docx`. Vectors: `conformance/vectors/readers/docx/`.
 
 Reads Word documents (WordprocessingML in an OPC zip) into the document
 model (`model.md`). Readers are most of the trusted code, so this one takes
@@ -57,8 +57,10 @@ unwrapped. Bookmarks are not anchors in M1.
 ## 4. Paragraphs and runs
 
 A paragraph's `style` is `w:pPr/w:pStyle/@w:val` and its `indent` is
-`w:pPr/w:ind/@w:left` (else `@w:start`), both as given. `label` is not
-computed in M1. Among a paragraph's children, `w:r` is a run; `w:sdt` is an
+`w:pPr/w:ind/@w:left` (else `@w:start`), both as given. `label` is the
+numbering label computed from the paragraph's own `w:pPr/w:numPr` (§7); a
+paragraph without one has no label, even when its style numbers it (style
+resolution is PR 3.2). Among a paragraph's children, `w:r` is a run; `w:sdt` is an
 inline control whose content is read in place and, when tagged, yields an
 anchor `tag:<val>` spanning the text its content produced
 (`[start, end)` in the paragraph); the transparent and ignored elements of §3
@@ -117,7 +119,52 @@ spans as holes on both sides (`forms.md` §2), so a page number, a
 cross-reference or a table-of-contents entry that Word computes never
 counts as form text. (M2 PR 2.3, from the template survey.)
 
-## 7. Refusals that apply anywhere in a part
+## 7. Numbering
+
+The numbering part the main part relates to (`w:numbering`), when there is
+one, defines **abstract lists** (`w:abstractNum`, by `@w:abstractNumId`), each
+with **levels** (`w:lvl`, by `@w:ilvl`, 0 to 8) that carry a format
+(`w:numFmt/@w:val`, default `decimal`), a pattern (`w:lvlText/@w:val`, default
+empty), a start (`w:start/@w:val`, default 1) and whether numbering is legal
+(`w:isLgl` present); and **lists** (`w:num`, by `@w:numId`), each pointing at
+one abstract list (`w:abstractNumId/@w:val`) and optionally overriding levels
+(`w:lvlOverride/@w:ilvl`): a `w:startOverride/@w:val` restarts that level, and
+a nested `w:lvl` replaces the abstract level's definition for that list.
+
+A paragraph whose `w:pPr/w:numPr` names a list (`w:numId/@w:val`) and a level
+(`w:ilvl/@w:val`, default 0) is **numbered**: its `label` is the level's
+pattern with each `%n` (n from 1 to 9) replaced by the count of level n−1,
+formatted; the result is the label, or no label when it is empty. Counting
+follows Word:
+
+- counts belong to the **abstract** list, so lists sharing one continue the
+  same sequence, in reading order across every part (§2);
+- numbering a paragraph at level *i* sets that level's count to its start
+  when it has not been counted since the last reset, else to one more, and
+  resets every deeper level;
+- the first time a list is used at a level it overrides with a start, that
+  level's count restarts there;
+- a level that has not been counted shows its start when a pattern names it
+  (a `%1.%2` paragraph with no level-0 paragraph before it reads `1.1`), and a
+  level the abstract list does not define shows nothing;
+- with `w:isLgl`, every placeholder in that level's pattern renders as
+  `decimal` whatever its own level's format.
+
+Formats: `decimal` (`1`), `decimalZero` (`01`), `lowerLetter` and
+`upperLetter` (`a`, `z`, `aa`), `lowerRoman` and `upperRoman` (`iv`, `IV`),
+`bullet` (the pattern itself, usually a glyph), `none` (nothing). Any other
+format is refused: `unsupported_numbering`.
+
+No label: `w:numId` `0` (which cancels a style's numbering), a list or
+abstract list the part does not define, a level the list does not define, or
+an empty result. Inline `LISTNUM` fields are field results (§6), not
+paragraph labels. The suffix after a label (`w:suff`: tab, space, nothing)
+is not part of it and not part of canonical text.
+
+The label is not in canonical text, so spans and anchors are unchanged by
+numbering; the form check compares labels beside text (`forms.md` §3).
+
+## 8. Refusals that apply anywhere in a part
 
 | Code | When |
 |---|---|
@@ -126,8 +173,9 @@ counts as form text. (M2 PR 2.3, from the template survey.)
 | `unsupported_element` | any element in the math namespace |
 | `comment_in_control` | a comment range mark or reference inside any `w:sdt` (comments outside controls are ignored) |
 | `duplicate_anchor` | two anchors with the same name, across all parts |
+| `unsupported_numbering` | a numbering level whose format is not one of §7's |
 
-## 8. Vectors
+## 9. Vectors
 
 `conformance/vectors/readers/docx/<case>.docx` with `<case>.json` holding either
 `document` (model JSON form) or `error` (a code). The packages are built by
@@ -137,6 +185,7 @@ fresh build. The expected documents were produced by the reference
 implementation and reviewed by hand, with targeted assertions in
 `test_docx_reader.py` on the points that matter.
 
-The public Freddie Mac SBL Loan Agreement form (`corpus/public/`) is a real
-Word document the reader must read without refusal; its shape is asserted in
-the tests.
+The public Freddie Mac SBL Loan Agreement and Fannie Mae 6001.NR forms
+(`corpus/public/`) are real Word documents the reader must read without
+refusal; their shapes, and the labels their directly numbered paragraphs
+carry, are asserted in the tests.

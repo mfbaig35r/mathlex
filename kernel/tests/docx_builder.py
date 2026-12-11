@@ -71,6 +71,10 @@ class DocxBuilder:
         self.xml_part(name, "ftr", inner)
         return self.rel("word/document.xml", "footer", f"footer{n}.xml")
 
+    def numbering(self, inner: str) -> None:
+        self.xml_part("word/numbering.xml", "numbering", inner)
+        self.rel("word/document.xml", "numbering", "numbering.xml")
+
     def notes(self, kind: str, inner: str) -> None:
         self.xml_part(f"word/{kind}.xml", kind, inner)
         self.rel("word/document.xml", kind, f"{kind}.xml")
