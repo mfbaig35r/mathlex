@@ -276,5 +276,14 @@
       "kind": "core.integer",
       "required": true
     }
+  },
+  "presentation": {
+    "form": [
+      "font",
+      "size",
+      "bold",
+      "italic",
+      "caps"
+    ]
   }
 }
