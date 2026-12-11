@@ -270,6 +270,27 @@ def test_deviation_signoffs_and_accepted_goals() -> None:
     assert records.deviation_signoff(deviation, "note", record_map, statuses) is None
     accepted = records.accepted_goals("nda", record_map, statuses)
     assert accepted["nda:has_non_solicit"].address == "sha256:" + "3" * 64
+
+    # A missing part has no location: it is accepted at its part name, with no text.
+    missing = Failure("core.form.missing_part", "form_text", "m", expected="footer:2")
+    at_part: dict[str, Json] = {
+        "signoff": "1",
+        "covers": {
+            "kind": "deviation",
+            "document": "nda",
+            "at": {"path": ["footer:2"]},
+            "text": "",
+        },
+    }
+    part_map = {**record_map, "sha256:" + "6" * 64: at_part}
+    part_statuses = {
+        **statuses,
+        "sha256:" + "6" * 64: records.Status("sha256:" + "6" * 64, "signoff", ()),
+    }
+    accepted_part = records.deviation_signoff(missing, "nda", part_map, part_statuses)
+    assert accepted_part is not None
+    assert accepted_part.address == "sha256:" + "6" * 64
+    assert records.deviation_signoff(missing, "nda", record_map, statuses) is None
     assert accepted["nda:has_non_solicit"].in_force
     assert not accepted["other"].in_force  # a lapsed acceptance is returned, not hidden
     assert records.accepted_goals("note", record_map, statuses) == {}

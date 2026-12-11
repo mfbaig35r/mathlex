@@ -450,6 +450,12 @@ def deviation_signoff(
 ) -> Status | None:
     """The sign-off accepting this form deviation, in force if one is, else any match."""
     found: Status | None = None
+    # A missing or extra part has no location: it is accepted at its part name, with no text.
+    at: Json = deviation.at
+    text = deviation.found
+    if deviation.code in ("core.form.missing_part", "core.form.extra_part"):
+        at = {"path": [deviation.expected or deviation.found]}
+        text = ""
     for address, status in statuses.items():
         if status.kind != "signoff":
             continue
@@ -457,8 +463,8 @@ def deviation_signoff(
         if (
             covers["kind"] == "deviation"
             and covers["document"] == document
-            and covers.get("at") == deviation.at
-            and covers.get("text") == deviation.found
+            and covers.get("at") == at
+            and covers.get("text") == text
         ):
             if status.in_force:
                 return status
