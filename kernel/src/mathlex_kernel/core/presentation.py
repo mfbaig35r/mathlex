@@ -28,6 +28,8 @@ class Spec:
 
     styles: dict[str, dict[str, Json]] = field(default_factory=dict)
     text_only: tuple[str, ...] = ()
+    #: Run properties the document keeps as the form sets them by hand (forms.md §3).
+    form: tuple[str, ...] = ()
 
     @classmethod
     def from_json(cls, data: Json) -> Spec:
@@ -56,7 +58,12 @@ class Spec:
             isinstance(a, str) for a in text_only
         ):
             raise ValueError("presentation: text_only must be a list of anchor names")
-        return cls(styles, tuple(str(a) for a in text_only))
+        form = data.get("form", [])
+        if not isinstance(form, list) or set(form) - set(PROPERTIES):
+            raise ValueError(f"presentation: form may name only {PROPERTIES}")
+        return cls(
+            styles, tuple(str(a) for a in text_only), tuple(str(k) for k in form)
+        )
 
 
 def check(document: model.Document, spec: Spec) -> list[Failure]:

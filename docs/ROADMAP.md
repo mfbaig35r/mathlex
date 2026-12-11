@@ -135,8 +135,11 @@ Detail in [M2.md](roadmap/M2.md).
    where every agreement names the same borrower).
 
 - **Presentation invariants from producer templates** (from the M2 gate's
-  two listed misses): the first producer's compiler emits style invariants
-  from its templates, so a changed font in its drafts is caught.
+  listed misses): **pulled forward 2026-12-10.** The kernel's `presentation.form`
+  keeps the run properties the approved form sets by hand (presentation.md §1);
+  the first producer's compiler declares it, so a changed font in its drafts is
+  caught. What remains for M3 is resolving paragraph styles to the properties
+  they imply.
 
 **Exit:**
 - Library CI is green.

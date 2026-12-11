@@ -32,7 +32,9 @@ def _failures(case: dict[str, Any]) -> list[Any]:
     document = model.from_json(_resolve(case["document"]))
     form = model.from_json(_resolve(case["form"]))
     spec = forms.FormSpec.from_json(_resolve(case["spec"]))
-    return forms.check_form(document, form, spec, case["locations"], case["values"])
+    return forms.check_form(
+        document, form, spec, case["locations"], case["values"], case.get("keep", [])
+    )
 
 
 def _run(case: dict[str, Any]) -> list[dict[str, Any]]:
@@ -56,8 +58,12 @@ def test_vector(case: dict[str, Any]) -> None:
 
 
 def test_all_form_failures_are_form_text_class() -> None:
+    # The kept looks are the one presentation finding the form check makes (forms.md §3).
     for case in CASES:
         for failure in _failures(case):
+            if failure.code == "core.presentation.form":
+                assert failure.error_class == "presentation"
+                continue
             assert failure.error_class == "form_text"
             assert failure.code.startswith("core.form.")
 

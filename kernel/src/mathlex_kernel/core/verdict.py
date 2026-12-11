@@ -11,7 +11,7 @@ root it believed (HR-9). The verdict is canonical JSON and carries no prose
 
 from __future__ import annotations
 
-from collections.abc import Callable, Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import cast
@@ -364,6 +364,7 @@ def _document(run: Run, entry: Obj) -> Obj:
                     typedef.spec,
                     ir_claims,
                     statuses,
+                    typedef.presentation.form,
                 )
             )
 
@@ -446,6 +447,7 @@ def _form(
     spec: forms.FormSpec,
     ir_claims: list[Obj],
     statuses: dict[str, records.Status],
+    keep: Sequence[str] = (),
 ) -> Iterable[Failure]:
     locations = {cast(str, c["id"]): cast(Obj, c["at"]) for c in ir_claims}
     values = {
@@ -453,7 +455,10 @@ def _form(
         for c in ir_claims
         if "value" in c
     }
-    for failure in forms.check_form(document, form, spec, locations, values):
+    for failure in forms.check_form(document, form, spec, locations, values, keep):
+        if failure.error_class == "presentation":
+            yield failure  # no sign-off accepts a lost look (presentation.md §2)
+            continue
         accepted = records.deviation_signoff(
             failure, document_id, run.verified.records, statuses
         )

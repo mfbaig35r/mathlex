@@ -19,7 +19,7 @@ from build_verdict_vectors import NDA as NDA_TEXT
 from build_verdict_vectors import TERM_SHEET as TERM_SHEET_TEXT
 
 from mathlex_kernel import check
-from mathlex_kernel.core import bundle, canonical, verdict
+from mathlex_kernel.core import bundle, canonical, forms, model, records, verdict
 from mathlex_kernel.core.canonical import Json
 from mathlex_kernel.core.failures import ERROR_CLASSES, Failure
 
@@ -214,6 +214,55 @@ def test_unreadable_document_leaves_every_claim_open() -> None:
     assert set(_levels(document).values()) == {"Open"}
     assert _codes(cast(list[Obj], whole["failures"])) == ["core.verdict.reader"]
     assert len(cast(list[Json], document["goals"])) == 7
+
+
+def test_a_lost_look_is_a_presentation_failure_no_sign_off_accepts() -> None:
+    # The form step hands kept-look findings straight through (presentation.md §2): a
+    # deviation sign-off covering the same place accepts nothing.
+    def text(size: str) -> Obj:
+        return {
+            "reader": "text",
+            "parts": [
+                {
+                    "name": "body",
+                    "blocks": [
+                        {
+                            "kind": "p",
+                            "text": "Signed.",
+                            "runs": [{"text": "Signed.", "size": size}],
+                        }
+                    ],
+                }
+            ],
+        }
+
+    form = model.from_json(text("14"))
+    document = model.from_json(text("12"))
+    acceptance: Obj = {
+        "signoff": "1",
+        "covers": {
+            "kind": "deviation",
+            "document": "nda",
+            "at": {"path": ["body", "p", 0]},
+            "text": "12",
+        },
+    }
+    verified = bundle.Verified(
+        "", {}, {}, {}, {"sha256:" + "1" * 64: acceptance}, (), {}, {}, {}
+    )
+    run = verdict.Run(verified, {}, {}, {}, {}, set(), [])
+    statuses = {
+        "sha256:" + "1" * 64: records.Status("sha256:" + "1" * 64, "signoff", ())
+    }
+    failures = list(
+        verdict._form(
+            run, "nda", document, form, forms.FormSpec(), [], statuses, ("size",)
+        )
+    )
+    assert [(f.code, f.error_class, f.expected, f.found) for f in failures] == [
+        ("core.presentation.form", "presentation", "14", "12")
+    ]
+    assert run.relied_on["signoffs"] == set()
 
 
 def test_form_deviation_and_its_acceptance() -> None:

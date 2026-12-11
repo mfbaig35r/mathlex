@@ -3297,6 +3297,386 @@
           "path": null
         }
       ]
+    },
+    {
+      "name": "kept looks: the title's size, the body's font and a row's bold are lost",
+      "form": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "MUTUAL NONDISCLOSURE AGREEMENT",
+                "runs": [
+                  {
+                    "text": "MUTUAL NONDISCLOSURE AGREEMENT",
+                    "size": "14",
+                    "bold": true
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "This Agreement is between the parties.",
+                "runs": [
+                  {
+                    "text": "This Agreement is between the parties.",
+                    "size": "10",
+                    "font": "Arial"
+                  }
+                ]
+              },
+              {
+                "kind": "table",
+                "rows": [
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "Unit",
+                            "runs": [
+                              {
+                                "text": "Unit",
+                                "size": "9",
+                                "bold": true
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "spec": {},
+      "document": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "MUTUAL NONDISCLOSURE AGREEMENT",
+                "runs": [
+                  {
+                    "text": "MUTUAL NONDISCLOSURE AGREEMENT",
+                    "size": "12",
+                    "bold": true
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "This Agreement is between the parties.",
+                "runs": [
+                  {
+                    "text": "This Agreement is between the parties.",
+                    "size": "10",
+                    "bold": false
+                  }
+                ]
+              },
+              {
+                "kind": "table",
+                "rows": [
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "Unit",
+                            "runs": [
+                              {
+                                "text": "Unit",
+                                "size": "9",
+                                "bold": false
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "locations": {},
+      "values": {},
+      "keep": [
+        "size",
+        "font",
+        "bold"
+      ],
+      "expected": [
+        {
+          "code": "core.presentation.form",
+          "expected": "14",
+          "found": "12",
+          "path": [
+            "body",
+            "p",
+            0
+          ]
+        },
+        {
+          "code": "core.presentation.form",
+          "expected": "Arial",
+          "found": null,
+          "path": [
+            "body",
+            "p",
+            1
+          ]
+        },
+        {
+          "code": "core.presentation.form",
+          "expected": "true",
+          "found": "false",
+          "path": [
+            "body",
+            "table",
+            0,
+            "row",
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "kept looks: a value the form does not set passes, and a document with more looks passes",
+      "form": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "MUTUAL NONDISCLOSURE AGREEMENT",
+                "runs": [
+                  {
+                    "text": "MUTUAL NONDISCLOSURE AGREEMENT",
+                    "size": "14",
+                    "bold": true
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "This Agreement is between the parties.",
+                "runs": [
+                  {
+                    "text": "This Agreement is between the parties.",
+                    "size": "10"
+                  }
+                ]
+              },
+              {
+                "kind": "table",
+                "rows": [
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "Unit",
+                            "runs": [
+                              {
+                                "text": "Unit",
+                                "size": "9"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "spec": {},
+      "document": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "MUTUAL NONDISCLOSURE AGREEMENT",
+                "runs": [
+                  {
+                    "text": "MUTUAL NONDISCLOSURE AGREEMENT",
+                    "size": "14",
+                    "bold": true
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "This Agreement is between the parties.",
+                "runs": [
+                  {
+                    "text": "This Agreement is ",
+                    "size": "10",
+                    "bold": true,
+                    "font": "Arial"
+                  },
+                  {
+                    "text": "between the parties.",
+                    "size": "10",
+                    "bold": true,
+                    "font": "Arial"
+                  }
+                ]
+              },
+              {
+                "kind": "table",
+                "rows": [
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "Unit",
+                            "runs": [
+                              {
+                                "text": "Unit",
+                                "size": "9"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "locations": {},
+      "values": {},
+      "keep": [
+        "size",
+        "font",
+        "bold"
+      ],
+      "expected": []
+    },
+    {
+      "name": "kept looks: a hole's placeholder formatting is not the form's, and a filled value need not keep it",
+      "form": {
+        "reader": "docx",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Between [Party A] and Contoso.",
+                "runs": [
+                  {
+                    "text": "Between ",
+                    "size": "10"
+                  },
+                  {
+                    "text": "[Party A]",
+                    "size": "12",
+                    "bold": true
+                  },
+                  {
+                    "text": " and Contoso.",
+                    "size": "10"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [
+          {
+            "name": "tag:party_a",
+            "path": [
+              "body",
+              "p",
+              0
+            ],
+            "start": 8,
+            "end": 17
+          }
+        ]
+      },
+      "spec": {
+        "holes": {
+          "tag:party_a": "party_a"
+        }
+      },
+      "document": {
+        "reader": "docx",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Between Northwind Holdings LLC and Contoso.",
+                "runs": [
+                  {
+                    "text": "Between ",
+                    "size": "10"
+                  },
+                  {
+                    "text": "Northwind Holdings LLC"
+                  },
+                  {
+                    "text": " and Contoso.",
+                    "size": "10"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "locations": {
+        "party_a": {
+          "path": [
+            "body",
+            "p",
+            0
+          ],
+          "start": 8,
+          "end": 30
+        }
+      },
+      "values": {
+        "party_a": "Northwind Holdings LLC"
+      },
+      "keep": [
+        "size",
+        "bold"
+      ],
+      "expected": []
     }
   ]
 }

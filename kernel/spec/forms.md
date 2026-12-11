@@ -94,11 +94,18 @@ Per pair, the two unit lists are walked together:
   walk stops there to avoid a cascade;
 - `p` and `row` units must have equal normalized texts, else a deviation with
   the form's text expected, the document's text found, and the document path;
+- for each run property the type's presentation spec lists under `form`
+  (presentation.md §1), a value the form unit's text-carrying runs outside
+  holes and fields set that no run of the document unit sets is
+  `core.presentation.form`, in the
+  `presentation` class, with that value expected, the document's values found
+  and the document path; one per property per unit, beside any text deviation;
 - form units left over are deviations (text the document lacks); document
   units left over, other than markings, are deviations (text the form lacks).
 
-Every code has `error_class` `form_text`. In
-expected and found texts, a hole mark is shown as `{…}`.
+Every `core.form.*` code has `error_class` `form_text`; the kept looks report
+under `core.presentation.form`. In expected and found texts, a hole mark is
+shown as `{…}`.
 
 ## 4. Vectors
 

@@ -52,11 +52,19 @@ def test_vector(case: dict[str, Any]) -> None:
         ({"styles": {"Title": {"bold": "yes"}}}, "wrong type"),
         ({"text_only": "tag:x"}, "list of anchor names"),
         ({"text_only": [1]}, "list of anchor names"),
+        ({"form": "size"}, "form may name only"),
+        ({"form": ["colour"]}, "form may name only"),
     ],
 )
 def test_malformed_specs_are_refused(data: Json, fragment: str) -> None:
     with pytest.raises(ValueError, match=fragment):
         presentation.Spec.from_json(data)
+
+
+def test_form_names_the_kept_properties() -> None:
+    spec = presentation.Spec.from_json({"form": ["size", "font"]})
+    assert spec.form == ("size", "font")
+    assert presentation.Spec.from_json({}).form == ()
 
 
 def test_empty_spec_checks_nothing() -> None:

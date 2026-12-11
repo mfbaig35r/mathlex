@@ -16,7 +16,7 @@ deviations and can never pass.
 from __future__ import annotations
 
 import re
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import cast
 
@@ -99,6 +99,8 @@ class Unit:
     kind: str
     text: str
     path: model.Path
+    #: The runs the unit's text came from, for the looks the form keeps (presentation.md §1).
+    runs: tuple[model.Run, ...] = ()
 
 
 Mask = tuple[str, list[tuple[int, int]]]
@@ -110,8 +112,10 @@ def check_form(
     spec: FormSpec,
     locations: Mapping[str, Obj],
     values: Mapping[str, claims.Scalar],
+    keep: Sequence[str] = (),
 ) -> list[Failure]:
-    """Every deviation of the document from the form. Empty means the form text matches."""
+    """Every deviation of the document from the form, and every run property in ``keep``
+    the form sets by hand that the paired paragraph lost. Empty means the form matches."""
     failures: list[Failure] = []
     form_masks = _form_masks(form, spec, values, failures)
     document_masks = _document_masks(
@@ -131,6 +135,7 @@ def check_form(
             document_units[document_name],
             spec,
             failures,
+            keep,
         )
     for name in unpaired_form:
         failures.append(
@@ -381,7 +386,9 @@ def _blocks(
             units.append(Unit("hole", HOLE, path))
         elif isinstance(block, model.Paragraph):
             spans = [*mask[1], *block.fields]
-            units.append(Unit("p", _masked(block.text, spans), path))
+            units.append(
+                Unit("p", _masked(block.text, spans), path, _outside(block.runs, spans))
+            )
         elif isinstance(block, model.Section):
             _blocks(block.blocks, path, masks, units)
         else:
@@ -394,19 +401,22 @@ def _blocks(
                 row_kind = {"repeat": "repeat", "instance": "instance"}.get(
                     row_mask, "row"
                 )
-                units.append(Unit(row_kind, _row_text(row, row_path, masks), row_path))
+                text, runs = _row_text(row, row_path, masks)
+                units.append(Unit(row_kind, text, row_path, runs))
             units.append(Unit("table-end", "", path))
 
 
 def _row_text(
     row: model.Row, row_path: model.Path, masks: dict[model.Path, Mask]
-) -> str:
+) -> tuple[str, tuple[model.Run, ...]]:
     cells = []
+    runs: list[model.Run] = []
     for cell_index, cell in enumerate(row.cells):
         inner: list[Unit] = []
         _blocks(cell.blocks, (*row_path, "cell", cell_index), masks, inner)
         cells.append("\n".join(unit.text for unit in inner))
-    return "\t".join(cells)
+        runs.extend(run for unit in inner for run in unit.runs)
+    return "\t".join(cells), tuple(runs)
 
 
 def _masked(text: str, spans: list[tuple[int, int]]) -> str:
@@ -426,6 +436,7 @@ def _compare(
     found: list[Unit],
     spec: FormSpec,
     failures: list[Failure],
+    keep: Sequence[str] = (),
 ) -> None:
     i = j = 0
     while i < len(expected) and j < len(found):
@@ -446,12 +457,12 @@ def _compare(
                 )
             )
             return
-        if want.kind in ("p", "row") and _norm(want.text, spec) != _norm(
-            got.text, spec
-        ):
-            failures.append(
-                _deviation(want, got, "the document's text differs from the form")
-            )
+        if want.kind in ("p", "row"):
+            if _norm(want.text, spec) != _norm(got.text, spec):
+                failures.append(
+                    _deviation(want, got, "the document's text differs from the form")
+                )
+            _keep(want, got, keep, failures)
         i += 1
         j += 1
     for want in expected[i:]:
@@ -538,6 +549,52 @@ def _show(text: str) -> str:
 
 def _location(path: model.Path) -> Json:
     return {"path": list(path)}
+
+
+def _keep(want: Unit, got: Unit, keep: Sequence[str], failures: list[Failure]) -> None:
+    """Every property in ``keep`` the form's runs set here that the document's runs lost:
+    one failure per property, in the presentation class (presentation.md §1)."""
+    for prop in keep:
+        wanted = _looks(want.runs, prop)
+        found = _looks(got.runs, prop)
+        missing = [value for value in wanted if value not in found]
+        if missing:
+            failures.append(
+                Failure(
+                    code="core.presentation.form",
+                    error_class="presentation",
+                    message=f"the form sets {prop} {missing[0]} here and the document does not",
+                    expected=missing[0],
+                    found=", ".join(found) or None,
+                    at=_location(got.path),
+                )
+            )
+
+
+def _outside(
+    runs: tuple[model.Run, ...], spans: list[tuple[int, int]]
+) -> tuple[model.Run, ...]:
+    """The runs no masked span (a hole or a field) touches: the form's own text."""
+    kept: list[model.Run] = []
+    offset = 0
+    for run in runs:
+        end = offset + len(run.text)
+        if not any(start < end and offset < stop for start, stop in spans):
+            kept.append(run)
+        offset = end
+    return tuple(kept)
+
+
+def _looks(runs: tuple[model.Run, ...], prop: str) -> list[str]:
+    """The values of one run property set by hand in the runs that carry text, in order."""
+    out: list[str] = []
+    for run in runs:
+        value = getattr(run, prop)
+        if value is not None and run.text.strip():
+            shown = str(value).lower() if isinstance(value, bool) else str(value)
+            if shown not in out:
+                out.append(shown)
+    return out
 
 
 def _deviation(want: Unit, got: Unit, message: str) -> Failure:
