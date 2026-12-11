@@ -12,6 +12,7 @@ from mathlex_kernel.core.model import (
     Block,
     Cell,
     Document,
+    Looks,
     Paragraph,
     Part,
     Path,
@@ -23,6 +24,7 @@ from mathlex_kernel.core.model import (
 )
 from mathlex_kernel.core.opc import Package, R, split
 from mathlex_kernel.readers.docx.numbering import Numbering
+from mathlex_kernel.readers.docx.styles import Styles, looks_of
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 MC = "{http://schemas.openxmlformats.org/markup-compatibility/2006}"
@@ -108,18 +110,13 @@ HARMLESS_GRAPHICS = (
 NOTE_SKIP = frozenset({"separator", "continuationSeparator", "continuationNotice"})
 
 
-@dataclass
-class _Props:
-    font: str | None = None
-    size: str | None = None
-    bold: bool | None = None
-    italic: bool | None = None
-    caps: bool | None = None
+#: A run's direct looks and its resolved looks.
+Piece = tuple[Looks, Looks | None]
 
 
 @dataclass
 class _ParagraphState:
-    pieces: list[tuple[str, _Props]] = field(default_factory=list)
+    pieces: list[tuple[str, Piece]] = field(default_factory=list)
     objects: list[str] = field(default_factory=list)
     fields: list[str] = field(default_factory=list)
     spans: list[tuple[int, int]] = field(default_factory=list)
@@ -127,6 +124,7 @@ class _ParagraphState:
     style: str | None = None
     indent: str | None = None
     label: str | None = None
+    table_style: str | None = None
 
     def close_span(self, start: int | None) -> None:
         """Record an outermost field result's span, when it produced text."""
@@ -136,9 +134,9 @@ class _ParagraphState:
     def length(self) -> int:
         return sum(len(text) for text, _ in self.pieces)
 
-    def add(self, text: str, props: _Props) -> None:
+    def add(self, text: str, looks: Piece) -> None:
         if text and all(state == "result" for state in self.fields):
-            self.pieces.append((text, props))
+            self.pieces.append((text, looks))
 
 
 class Reader:
@@ -149,6 +147,7 @@ class Reader:
         self.anchors: list[Anchor] = []
         self.textboxes: list[Part] = []
         self.numbering = Numbering.read(package, package.main_part())
+        self.styles = Styles.read(package, package.main_part())
 
     def read(self) -> Document:
         main = self.package.main_part()
@@ -228,13 +227,13 @@ class Reader:
     # -- blocks --------------------------------------------------------------
 
     def _container(
-        self, element: ET.Element, prefix: Path, part: str
+        self,
+        element: ET.Element,
+        prefix: Path,
+        part: str,
+        table_style: str | None = None,
     ) -> tuple[Block, ...]:
-        out: list[Block] = []
-        self._blocks(
-            list(element), prefix, part, out, {"p": 0, "table": 0, "section": 0}
-        )
-        return tuple(out)
+        return self._container_of(list(element), prefix, part, table_style)
 
     def _blocks(
         self,
@@ -243,13 +242,14 @@ class Reader:
         part: str,
         out: list[Block],
         counts: dict[str, int],
+        table_style: str | None,
     ) -> None:
         for child in children:
             namespace, local = split(child.tag)
             if local == "p" and namespace == W:
                 path = (*prefix, "p", counts["p"])
                 counts["p"] += 1
-                out.append(self._paragraph(child, path, part))
+                out.append(self._paragraph(child, path, part, table_style))
             elif local == "tbl" and namespace == W:
                 path = (*prefix, "table", counts["table"])
                 counts["table"] += 1
@@ -258,14 +258,18 @@ class Reader:
                 tag = _tag(child)
                 content = _content(child)
                 if tag is None:
-                    self._blocks(content, prefix, part, out, counts)
+                    self._blocks(content, prefix, part, out, counts, table_style)
                 else:
                     path = (*prefix, "section", counts["section"])
                     counts["section"] += 1
                     self._anchor(tag, path)
-                    out.append(Section(tag, self._container_of(content, path, part)))
+                    out.append(
+                        Section(
+                            tag, self._container_of(content, path, part, table_style)
+                        )
+                    )
             elif local in TRANSPARENT and namespace == W:
-                self._blocks(list(child), prefix, part, out, counts)
+                self._blocks(list(child), prefix, part, out, counts, table_style)
             elif local in BLOCK_IGNORE and namespace == W:
                 continue
             else:
@@ -274,33 +278,51 @@ class Reader:
                 )
 
     def _container_of(
-        self, children: list[ET.Element], prefix: Path, part: str
+        self,
+        children: list[ET.Element],
+        prefix: Path,
+        part: str,
+        table_style: str | None = None,
     ) -> tuple[Block, ...]:
         out: list[Block] = []
-        self._blocks(children, prefix, part, out, {"p": 0, "table": 0, "section": 0})
+        counts = {"p": 0, "table": 0, "section": 0}
+        self._blocks(children, prefix, part, out, counts, table_style)
         return tuple(out)
 
     def _table(self, element: ET.Element, path: Path, part: str) -> Table:
         rows: list[Row] = []
-        self._rows(list(element), path, part, rows)
+        style = element.find(f"{W}tblPr/{W}tblStyle")
+        table_style = (
+            self.styles.default_ids.get("table", "")
+            if style is None
+            else style.get(W + "val", "")
+        )
+        self._rows(list(element), path, part, rows, table_style)
         return Table(tuple(rows))
 
     def _rows(
-        self, children: list[ET.Element], path: Path, part: str, rows: list[Row]
+        self,
+        children: list[ET.Element],
+        path: Path,
+        part: str,
+        rows: list[Row],
+        table_style: str,
     ) -> None:
         for child in children:
             namespace, local = split(child.tag)
             if local == "tr" and namespace == W:
                 cells: list[Cell] = []
-                self._cells(list(child), (*path, "row", len(rows)), part, cells)
+                self._cells(
+                    list(child), (*path, "row", len(rows)), part, cells, table_style
+                )
                 rows.append(Row(tuple(cells)))
             elif local == "sdt" and namespace == W:
                 tag = _tag(child)
                 if tag is not None:
                     self._anchor(tag, (*path, "row", len(rows)))
-                self._rows(_content(child), path, part, rows)
+                self._rows(_content(child), path, part, rows, table_style)
             elif local == "customXml" and namespace == W:
-                self._rows(list(child), path, part, rows)
+                self._rows(list(child), path, part, rows, table_style)
             elif local in BLOCK_IGNORE and namespace == W:
                 continue
             else:
@@ -309,21 +331,25 @@ class Reader:
                 )
 
     def _cells(
-        self, children: list[ET.Element], path: Path, part: str, cells: list[Cell]
+        self,
+        children: list[ET.Element],
+        path: Path,
+        part: str,
+        cells: list[Cell],
+        table_style: str,
     ) -> None:
         for child in children:
             namespace, local = split(child.tag)
             if local == "tc" and namespace == W:
-                cells.append(
-                    Cell(self._container(child, (*path, "cell", len(cells)), part))
-                )
+                cell_path = (*path, "cell", len(cells))
+                cells.append(Cell(self._container(child, cell_path, part, table_style)))
             elif local == "sdt" and namespace == W:
                 tag = _tag(child)
                 if tag is not None:
                     self._anchor(tag, (*path, "cell", len(cells)))
-                self._cells(_content(child), path, part, cells)
+                self._cells(_content(child), path, part, cells, table_style)
             elif local == "customXml" and namespace == W:
-                self._cells(list(child), path, part, cells)
+                self._cells(list(child), path, part, cells, table_style)
             elif local in BLOCK_IGNORE and namespace == W:
                 continue
             else:
@@ -333,9 +359,12 @@ class Reader:
 
     # -- paragraphs ----------------------------------------------------------
 
-    def _paragraph(self, element: ET.Element, path: Path, part: str) -> Paragraph:
-        state = _ParagraphState()
+    def _paragraph(
+        self, element: ET.Element, path: Path, part: str, table_style: str | None
+    ) -> Paragraph:
+        state = _ParagraphState(table_style=table_style)
         properties = element.find(W + "pPr")
+        numbering = None
         if properties is not None:
             style = properties.find(W + "pStyle")
             indent = properties.find(W + "ind")
@@ -343,11 +372,15 @@ class Reader:
             if indent is not None:
                 state.indent = indent.get(W + "left", indent.get(W + "start"))
             numbering = properties.find(W + "numPr")
-            if numbering is not None:
-                state.label = self.numbering.label(
-                    _numbering_value(numbering, "numId", ""),
-                    int(_numbering_value(numbering, "ilvl", "0")),
-                )
+        if numbering is not None:
+            listed: tuple[str, int] | None = (
+                _numbering_value(numbering, "numId", ""),
+                int(_numbering_value(numbering, "ilvl", "0")),
+            )
+        else:
+            listed = self.styles.paragraph_numbering(state.style)
+        if listed is not None and listed[0] != "0":
+            state.label = self.numbering.label(*listed)
         self._inline(list(element), state, path, part)
         return Paragraph(
             text="".join(text for text, _ in state.pieces),
@@ -387,32 +420,42 @@ class Reader:
                 )
 
     def _run(self, element: ET.Element, state: _ParagraphState, part: str) -> None:
-        props = _props(element.find(W + "rPr"))
-        self._run_children(list(element), state, props, part)
+        properties = element.find(W + "rPr")
+        direct = looks_of(properties, self.styles.theme)
+        run_style = None if properties is None else properties.find(W + "rStyle")
+        resolved: Looks | None = self.styles.resolve(
+            state.style,
+            None if run_style is None else run_style.get(W + "val"),
+            state.table_style,
+            direct,
+        )
+        if resolved == Looks():
+            resolved = None  # nothing known: absent, as the JSON form has it
+        self._run_children(list(element), state, (direct, resolved), part)
 
     def _run_children(
         self,
         children: list[ET.Element],
         state: _ParagraphState,
-        props: _Props,
+        looks: Piece,
         part: str,
     ) -> None:
         for child in children:
             namespace, local = split(child.tag)
             if namespace == W and local == "t":
-                state.add(child.text or "", props)
+                state.add(child.text or "", looks)
             elif namespace == W and local in RUN_TEXT:
-                state.add(RUN_TEXT[local], props)
+                state.add(RUN_TEXT[local], looks)
             elif namespace == W and local == "sym":
-                state.add(chr(int(child.get(W + "char", "0"), 16)), props)
+                state.add(chr(int(child.get(W + "char", "0"), 16)), looks)
             elif namespace == W and local == "fldChar":
                 _field(child.get(W + "fldCharType", ""), state)
             elif namespace == W and local == "drawing":
-                self._drawing(child, state, props, part)
+                self._drawing(child, state, looks, part)
             elif namespace == W and local == "pict":
-                self._pict(child, state, props, part)
+                self._pict(child, state, looks, part)
             elif namespace == MC and local == "AlternateContent":
-                self._run_children(_fallback(child), state, props, part)
+                self._run_children(_fallback(child), state, looks, part)
             elif namespace == W and local in RUN_SILENT:
                 continue
             else:
@@ -423,7 +466,7 @@ class Reader:
     # -- drawings ------------------------------------------------------------
 
     def _drawing(
-        self, element: ET.Element, state: _ParagraphState, props: _Props, part: str
+        self, element: ET.Element, state: _ParagraphState, looks: Piece, part: str
     ) -> None:
         textbox = element.find(f".//{W}txbxContent")
         if textbox is not None:
@@ -431,7 +474,7 @@ class Reader:
             return
         blip = element.find(f".//{A}blip")
         if blip is not None:
-            self._object(blip.get(R + "embed", ""), state, props, part)
+            self._object(blip.get(R + "embed", ""), state, looks, part)
             return
         for data in element.iter(A + "graphicData"):
             if data.get("uri") not in HARMLESS_GRAPHICS:
@@ -440,7 +483,7 @@ class Reader:
                 )
 
     def _pict(
-        self, element: ET.Element, state: _ParagraphState, props: _Props, part: str
+        self, element: ET.Element, state: _ParagraphState, looks: Piece, part: str
     ) -> None:
         textbox = element.find(f".//{W}txbxContent")
         if textbox is not None:
@@ -448,7 +491,7 @@ class Reader:
             return
         image = element.find(f".//{V}imagedata")
         if image is not None:
-            self._object(image.get(R + "id", ""), state, props, part)
+            self._object(image.get(R + "id", ""), state, looks, part)
 
     def _textbox(self, content: ET.Element, part: str) -> None:
         name = f"textbox:{len(self.textboxes) + 1}"
@@ -457,10 +500,10 @@ class Reader:
         self.textboxes[index] = Part(name, self._container(content, (name,), part))
 
     def _object(
-        self, rid: str, state: _ParagraphState, props: _Props, part: str
+        self, rid: str, state: _ParagraphState, looks: Piece, part: str
     ) -> None:
         data = self.package.read(self.package.target(part, rid))
-        state.add(OBJECT_MARK, props)
+        state.add(OBJECT_MARK, looks)
         state.objects.append(content_address(data))
 
 
@@ -505,51 +548,39 @@ def _field(kind: str, state: _ParagraphState) -> None:
             state.result_start = None
 
 
-def _toggle(properties: ET.Element, name: str) -> bool | None:
-    element = properties.find(W + name)
-    if element is None:
-        return None
-    return element.get(W + "val", "true") not in ("0", "false", "off")
-
-
-def _props(properties: ET.Element | None) -> _Props:
-    if properties is None:
-        return _Props()
-    fonts = properties.find(W + "rFonts")
-    size = properties.find(W + "sz")
-    half_points = None if size is None else size.get(W + "val")
-    return _Props(
-        font=None if fonts is None else fonts.get(W + "ascii", fonts.get(W + "hAnsi")),
-        size=None if half_points is None else _points(half_points),
-        bold=_toggle(properties, "b"),
-        italic=_toggle(properties, "i"),
-        caps=_toggle(properties, "caps"),
-    )
-
-
-def _points(half_points: str) -> str:
-    value = int(half_points)
-    return str(value // 2) if value % 2 == 0 else f"{value // 2}.5"
-
-
-def _merge(pieces: list[tuple[str, _Props]]) -> list[Run]:
+def _merge(pieces: list[tuple[str, Piece]]) -> list[Run]:
     runs: list[Run] = []
-    for text, props in pieces:
-        run = Run(text, props.font, props.size, props.bold, props.italic, props.caps)
-        if runs and _same_props(runs[-1], run):
+    for text, (direct, resolved) in pieces:
+        run = Run(
+            text,
+            direct.font,
+            direct.size,
+            direct.bold,
+            direct.italic,
+            direct.caps,
+            resolved,
+        )
+        if runs and _same_looks(runs[-1], run):
             runs[-1] = Run(
-                runs[-1].text + text, run.font, run.size, run.bold, run.italic, run.caps
+                runs[-1].text + text,
+                run.font,
+                run.size,
+                run.bold,
+                run.italic,
+                run.caps,
+                run.resolved,
             )
         else:
             runs.append(run)
     return runs
 
 
-def _same_props(left: Run, right: Run) -> bool:
-    return (left.font, left.size, left.bold, left.italic, left.caps) == (
+def _same_looks(left: Run, right: Run) -> bool:
+    return (left.font, left.size, left.bold, left.italic, left.caps, left.resolved) == (
         right.font,
         right.size,
         right.bold,
         right.italic,
         right.caps,
+        right.resolved,
     )

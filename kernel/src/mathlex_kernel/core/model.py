@@ -31,8 +31,20 @@ class ReaderError(ValueError):
 
 
 @dataclass(frozen=True)
+class Looks:
+    """One set of presentation properties; a property that is not known is ``None``."""
+
+    font: str | None = None
+    size: str | None = None
+    bold: bool | None = None
+    italic: bool | None = None
+    caps: bool | None = None
+
+
+@dataclass(frozen=True)
 class Run:
-    """A stretch of a paragraph's text with one set of resolved presentation properties."""
+    """A stretch of a paragraph's text with the properties set on it directly, and, where
+    the reader resolves styles, the properties it has once every style is applied."""
 
     text: str
     font: str | None = None
@@ -40,6 +52,7 @@ class Run:
     bold: bool | None = None
     italic: bool | None = None
     caps: bool | None = None
+    resolved: Looks | None = None
 
 
 @dataclass(frozen=True)
@@ -223,9 +236,7 @@ def _block_json(block: Block) -> dict[str, Json]:
         out: dict[str, Json] = {
             "kind": "p",
             "text": block.text,
-            "runs": [
-                _properties({"text": run.text}, run, _RUN_KEYS) for run in block.runs
-            ],
+            "runs": [_run_json(run) for run in block.runs],
         }
         _properties(out, block, ("style", "label", "indent"))
         if block.objects:
@@ -254,6 +265,15 @@ def _block_json(block: Block) -> dict[str, Json]:
 
 
 _RUN_KEYS = ("font", "size", "bold", "italic", "caps")
+
+
+def _run_json(run: Run) -> dict[str, Json]:
+    out = _properties({"text": run.text}, run, _RUN_KEYS)
+    if run.resolved is not None:
+        resolved = _properties({}, run.resolved, _RUN_KEYS)
+        if resolved:
+            out["resolved"] = resolved
+    return out
 
 
 def _properties(
@@ -374,13 +394,26 @@ def _block(value: Json) -> Block:
 
 def _run(value: Json) -> Run:
     run = _obj(value, "run")
+    resolved = run.get("resolved")
+    direct = _looks(run)
     return Run(
         text=_str(run.get("text"), "run text"),
-        font=_opt_str(run.get("font"), "font"),
-        size=_opt_str(run.get("size"), "size"),
-        bold=_flag(run.get("bold"), "bold"),
-        italic=_flag(run.get("italic"), "italic"),
-        caps=_flag(run.get("caps"), "caps"),
+        font=direct.font,
+        size=direct.size,
+        bold=direct.bold,
+        italic=direct.italic,
+        caps=direct.caps,
+        resolved=None if resolved is None else _looks(_obj(resolved, "resolved")),
+    )
+
+
+def _looks(value: dict[str, Json]) -> Looks:
+    return Looks(
+        font=_opt_str(value.get("font"), "font"),
+        size=_opt_str(value.get("size"), "size"),
+        bold=_flag(value.get("bold"), "bold"),
+        italic=_flag(value.get("italic"), "italic"),
+        caps=_flag(value.get("caps"), "caps"),
     )
 
 

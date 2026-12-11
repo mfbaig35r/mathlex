@@ -198,3 +198,37 @@ def test_field_spans_round_trip_and_are_checked() -> None:
     block["fields"] = [[5]]
     with pytest.raises(ValueError, match="two integers"):
         model.from_json(data)
+
+
+def test_resolved_looks_round_trip_and_an_empty_set_is_dropped() -> None:
+    """model.md §1: ``resolved`` carries the five properties; one with none known is absent."""
+
+    def document(run: dict[str, Any]) -> dict[str, Any]:
+        return {
+            "reader": "docx",
+            "parts": [
+                {"name": "body", "blocks": [{"kind": "p", "text": "x", "runs": [run]}]}
+            ],
+            "anchors": [],
+            "sheets": [],
+        }
+
+    full = document(
+        {
+            "text": "x",
+            "bold": True,
+            "resolved": {"font": "Calibri", "size": "11", "bold": True},
+        }
+    )
+    loaded = model.from_json(cast(Json, full))
+    paragraph = cast(model.Paragraph, loaded.parts[0].blocks[0])
+    assert paragraph.runs[0] == model.Run(
+        "x", bold=True, resolved=model.Looks(font="Calibri", size="11", bold=True)
+    )
+    assert model.to_json(loaded) == full
+    empty = model.from_json(cast(Json, document({"text": "x", "resolved": {}})))
+    assert (
+        cast(model.Paragraph, empty.parts[0].blocks[0]).runs[0].resolved
+        == model.Looks()
+    )
+    assert model.to_json(empty) == document({"text": "x"})

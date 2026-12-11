@@ -1,0 +1,229 @@
+{
+  "document": {
+    "reader": "docx",
+    "parts": [
+      {
+        "name": "body",
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Defaults only",
+            "runs": [
+              {
+                "text": "Defaults only",
+                "resolved": {
+                  "font": "Calibri",
+                  "size": "11"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Numbered by its style",
+            "runs": [
+              {
+                "text": "Numbered by its style",
+                "resolved": {
+                  "font": "Calibri Light",
+                  "size": "14",
+                  "bold": true
+                }
+              }
+            ],
+            "style": "Heading1",
+            "label": "1."
+          },
+          {
+            "kind": "p",
+            "text": "Cancelled by the paragraph",
+            "runs": [
+              {
+                "text": "Cancelled by the paragraph",
+                "resolved": {
+                  "font": "Calibri Light",
+                  "size": "14",
+                  "bold": true
+                }
+              }
+            ],
+            "style": "Heading1"
+          },
+          {
+            "kind": "p",
+            "text": "Second level of the chain",
+            "runs": [
+              {
+                "text": "Second level of the chain",
+                "resolved": {
+                  "font": "Calibri Light",
+                  "size": "14",
+                  "bold": true,
+                  "caps": true
+                }
+              }
+            ],
+            "style": "Heading2",
+            "label": "2."
+          },
+          {
+            "kind": "p",
+            "text": "Not bold",
+            "runs": [
+              {
+                "text": "Not bold",
+                "size": "10",
+                "bold": false,
+                "resolved": {
+                  "font": "Calibri Light",
+                  "size": "10",
+                  "bold": false
+                }
+              }
+            ],
+            "style": "Heading1",
+            "label": "3."
+          },
+          {
+            "kind": "p",
+            "text": "Plain italic",
+            "runs": [
+              {
+                "text": "Plain ",
+                "resolved": {
+                  "font": "Times New Roman",
+                  "size": "11"
+                }
+              },
+              {
+                "text": "italic",
+                "resolved": {
+                  "font": "Times New Roman",
+                  "size": "11",
+                  "italic": true
+                }
+              }
+            ],
+            "style": "Body"
+          },
+          {
+            "kind": "p",
+            "text": "Major",
+            "runs": [
+              {
+                "text": "Major",
+                "font": "Calibri Light",
+                "resolved": {
+                  "font": "Calibri Light",
+                  "size": "11"
+                }
+              }
+            ],
+            "style": "Body"
+          },
+          {
+            "kind": "p",
+            "text": "A cycle stops",
+            "runs": [
+              {
+                "text": "A cycle stops",
+                "resolved": {
+                  "font": "Calibri",
+                  "size": "11",
+                  "bold": true,
+                  "italic": true
+                }
+              }
+            ],
+            "style": "Loop"
+          },
+          {
+            "kind": "p",
+            "text": "A missing base stops",
+            "runs": [
+              {
+                "text": "A missing base stops",
+                "resolved": {
+                  "font": "Calibri",
+                  "size": "11",
+                  "bold": false
+                }
+              }
+            ],
+            "style": "Orphan"
+          },
+          {
+            "kind": "p",
+            "text": "Unknown style",
+            "runs": [
+              {
+                "text": "Unknown style",
+                "resolved": {
+                  "font": "Calibri",
+                  "size": "11"
+                }
+              }
+            ],
+            "style": "Nowhere"
+          },
+          {
+            "kind": "table",
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "In a styled table",
+                        "runs": [
+                          {
+                            "text": "In a styled table",
+                            "resolved": {
+                              "font": "Times New Roman",
+                              "size": "9",
+                              "caps": true
+                            }
+                          }
+                        ],
+                        "style": "Body"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "In a default table",
+                        "runs": [
+                          {
+                            "text": "In a default table",
+                            "resolved": {
+                              "font": "Calibri",
+                              "size": "11"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "anchors": [],
+    "sheets": []
+  }
+}

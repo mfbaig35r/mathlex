@@ -365,6 +365,70 @@ def test_numbering_labels_follow_word() -> None:
     ]
 
 
+def test_styles_resolve_to_what_the_text_looks_like() -> None:
+    """docx.md §4: defaults, theme fonts, table, paragraph and character styles, direct last."""
+    document = _read("styles")
+    paragraphs = _paragraphs(document.part("body").blocks)
+    looks = {p.text: [(r.text, r.resolved) for r in p.runs] for p in paragraphs}
+    want = model.Looks
+    assert looks["Defaults only"] == [
+        ("Defaults only", want(font="Calibri", size="11"))
+    ]
+    heading = want(font="Calibri Light", size="14", bold=True)
+    assert looks["Numbered by its style"] == [("Numbered by its style", heading)]
+    assert looks["Second level of the chain"] == [
+        (
+            "Second level of the chain",
+            want(font="Calibri Light", size="14", bold=True, caps=True),
+        )
+    ]
+    assert looks["Not bold"] == [
+        ("Not bold", want(font="Calibri Light", size="10", bold=False))
+    ]
+    assert looks["Plain italic"] == [
+        ("Plain ", want(font="Times New Roman", size="11")),
+        ("italic", want(font="Times New Roman", size="11", italic=True)),
+    ]
+    assert looks["Major"] == [("Major", want(font="Calibri Light", size="11"))]
+    assert looks["A cycle stops"] == [
+        ("A cycle stops", want(font="Calibri", size="11", bold=True, italic=True))
+    ]
+    assert looks["A missing base stops"] == [
+        ("A missing base stops", want(font="Calibri", size="11", bold=False))
+    ]
+    assert looks["Unknown style"] == [
+        ("Unknown style", want(font="Calibri", size="11"))
+    ]
+    assert looks["In a styled table"] == [
+        ("In a styled table", want(font="Times New Roman", size="9", caps=True))
+    ]
+    assert looks["In a default table"] == [
+        ("In a default table", want(font="Calibri", size="11"))
+    ]
+    direct = {p.text: [(r.font, r.size, r.bold) for r in p.runs] for p in paragraphs}
+    assert direct["Numbered by its style"] == [(None, None, None)], (
+        "direct looks stay direct"
+    )
+    assert direct["Major"] == [("Calibri Light", None, None)], (
+        "a theme font set by hand is direct"
+    )
+    labels = {p.text: p.label for p in paragraphs}
+    assert labels["Numbered by its style"] == "1."
+    assert labels["Cancelled by the paragraph"] is None
+    assert labels["Second level of the chain"] == "2."
+    assert labels["Not bold"] == "3."
+    assert labels["Defaults only"] is None
+
+
+def test_without_a_styles_part_resolved_looks_equal_direct_ones() -> None:
+    document = _read("run-properties")
+    for paragraph in _paragraphs(document.part("body").blocks):
+        for piece in paragraph.runs:
+            assert (piece.resolved or model.Looks()) == model.Looks(
+                piece.font, piece.size, piece.bold, piece.italic, piece.caps
+            )
+
+
 PUBLIC_FORMS = (
     "corpus/public/freddie-mac/loan_agreement_sbl.docx",
     "corpus/public/fannie-mae/form_6001nr.docx",
@@ -381,9 +445,9 @@ PUBLIC_FORMS = (
         ),  # 62 of its 73 numPr are numId 0: clause numbers are literal text
         (
             PUBLIC_FORMS[1],
-            533,
-            "(a)",
-        ),  # its Article and Section headings are numbered through styles (PR 3.2)
+            866,
+            "Article 1",
+        ),  # 533 numbered directly; its Article and Section headings through their styles
     ],
 )
 def test_public_forms_carry_their_direct_numbering_labels(
@@ -427,3 +491,20 @@ def _paragraphs(blocks: tuple[model.Block, ...]) -> list[model.Paragraph]:
         else:
             found.extend(_paragraphs(block.blocks))
     return found
+
+
+def test_a_theme_without_a_minor_font_leaves_that_font_unknown() -> None:
+    """docx.md §4: a theme role the theme part does not name resolves to no font."""
+    builder = DocxBuilder()
+    builder.theme("Calibri Light", None)
+    builder.styles(
+        '<w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:asciiTheme="minorHAnsi"/>'
+        "</w:rPr></w:rPrDefault></w:docDefaults>"
+    )
+    builder.document(
+        p(run("minor")) + p(run("major", '<w:rFonts w:asciiTheme="majorHAnsi"/>'))
+    )
+    document = docx.read(builder.build())
+    first, second = _paragraphs(document.part("body").blocks)
+    assert first.runs[0].resolved is None
+    assert second.runs[0].resolved == model.Looks(font="Calibri Light")

@@ -4,8 +4,9 @@
 A document type may declare how its text must look, not only what it must say:
 the run properties each paragraph style carries, and places that must hold
 text rather than images. The library declares; the kernel checks what the
-reader carried, which in M2 is direct run formatting only. A property a run
-does not set is unknown and passes: resolving styles is M3's work.
+reader carried: a run's resolved looks where the reader resolves styles (docx
+since M3 PR 3.2), else what the run sets directly. A property that is not
+known passes.
 """
 
 from __future__ import annotations
@@ -103,7 +104,7 @@ def _style(
 ) -> Iterable[Failure]:
     for key, value in wanted.items():
         for run in paragraph.runs:
-            actual: Json = getattr(run, key)
+            actual: Json = getattr(run if run.resolved is None else run.resolved, key)
             if key == "caps" and value is True and actual is None and run.text.strip():
                 actual = run.text == run.text.upper()
             if actual is not None and actual != value:

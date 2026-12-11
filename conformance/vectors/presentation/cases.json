@@ -531,6 +531,91 @@
           ]
         }
       ]
+    },
+    {
+      "name": "resolved looks: a style's size lost through a style edit is caught, and a run that sets nothing by hand passes when its resolved looks match",
+      "document": {
+        "reader": "docx",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Dropped by a style edit",
+                "runs": [
+                  {
+                    "text": "Dropped by a style edit",
+                    "resolved": {
+                      "font": "Times New Roman",
+                      "size": "12",
+                      "bold": true
+                    }
+                  }
+                ],
+                "style": "Title"
+              },
+              {
+                "kind": "p",
+                "text": "Set by its style",
+                "runs": [
+                  {
+                    "text": "Set by its style",
+                    "resolved": {
+                      "size": "14",
+                      "bold": true
+                    }
+                  }
+                ],
+                "style": "Title"
+              },
+              {
+                "kind": "p",
+                "text": "By hand, no resolution",
+                "runs": [
+                  {
+                    "text": "By hand, no resolution",
+                    "size": "12"
+                  }
+                ],
+                "style": "Title"
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "spec": {
+        "styles": {
+          "Title": {
+            "size": "14",
+            "bold": true
+          }
+        }
+      },
+      "expected": [
+        {
+          "code": "core.presentation.style",
+          "expected": "14",
+          "found": "12",
+          "path": [
+            "body",
+            "p",
+            0
+          ]
+        },
+        {
+          "code": "core.presentation.style",
+          "expected": "14",
+          "found": "12",
+          "path": [
+            "body",
+            "p",
+            2
+          ]
+        }
+      ]
     }
   ]
 }

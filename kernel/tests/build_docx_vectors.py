@@ -398,6 +398,107 @@ def _numbering(b: DocxBuilder) -> None:
     )
 
 
+def _style(
+    style_id: str,
+    kind: str,
+    inner: str,
+    *,
+    based_on: str | None = None,
+    default: bool = False,
+) -> str:
+    base = "" if based_on is None else f'<w:basedOn w:val="{based_on}"/>'
+    flag = ' w:default="1"' if default else ""
+    return f'<w:style w:type="{kind}" w:styleId="{style_id}"{flag}><w:name w:val="{style_id}"/>{base}{inner}</w:style>'
+
+
+STYLES = (
+    '<w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:asciiTheme="minorHAnsi" w:hAnsiTheme="minorHAnsi"/>'
+    '<w:sz w:val="22"/></w:rPr></w:rPrDefault></w:docDefaults>'
+    + _style("Normal", "paragraph", "", default=True)
+    + _style("DefaultParagraphFont", "character", "", default=True)
+    + _style("TableNormal", "table", "", default=True)
+    + _style(
+        "Heading1",
+        "paragraph",
+        '<w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr></w:pPr>'
+        '<w:rPr><w:rFonts w:asciiTheme="majorHAnsi"/><w:sz w:val="28"/><w:b/></w:rPr>',
+        based_on="Normal",
+    )
+    + _style("Heading2", "paragraph", "<w:rPr><w:caps/></w:rPr>", based_on="Heading1")
+    + _style(
+        "Body",
+        "paragraph",
+        '<w:rPr><w:rFonts w:ascii="Times New Roman"/></w:rPr>',
+        based_on="Normal",
+    )
+    + _style(
+        "Emphasis",
+        "character",
+        "<w:rPr><w:i/></w:rPr>",
+        based_on="DefaultParagraphFont",
+    )
+    + _style(
+        "Grid",
+        "table",
+        '<w:rPr><w:caps/><w:sz w:val="18"/></w:rPr>',
+        based_on="TableNormal",
+    )
+    + _style("Loop", "paragraph", "<w:rPr><w:b/></w:rPr>", based_on="Loop2")
+    + _style("Loop2", "paragraph", "<w:rPr><w:i/></w:rPr>", based_on="Loop")
+    + _style(
+        "Orphan", "paragraph", '<w:rPr><w:b w:val="0"/></w:rPr>', based_on="Missing"
+    )
+)
+
+
+def _styled(
+    text: str, style: str | None, *, runs: str | None = None, numbering: str = ""
+) -> str:
+    ppr = ("" if style is None else f'<w:pStyle w:val="{style}"/>') + numbering
+    return p(run(text) if runs is None else runs, ppr=ppr)
+
+
+def _styles(b: DocxBuilder) -> None:
+    """Resolved looks through defaults, theme, table, paragraph and character styles; numbering by style."""
+    b.theme("Calibri Light", "Calibri")
+    b.styles(STYLES)
+    b.numbering(_abstract(0, _lvl(0, "decimal", "%1.")) + _num(1, 0))
+    b.document(
+        _styled("Defaults only", None)  # Calibri 11
+        + _styled("Numbered by its style", "Heading1")  # 1., Calibri Light 14 bold
+        + _styled(
+            "Cancelled by the paragraph",
+            "Heading1",
+            numbering='<w:numPr><w:numId w:val="0"/></w:numPr>',
+        )
+        + _styled(
+            "Second level of the chain", "Heading2"
+        )  # 2., caps and all of Heading1
+        + _styled(
+            "Direct over the style",
+            "Heading1",
+            runs=run("Not bold", '<w:b w:val="0"/><w:sz w:val="20"/>'),
+        )  # 3.
+        + _styled(
+            "Character style",
+            "Body",
+            runs=run("Plain ") + run("italic", '<w:rStyle w:val="Emphasis"/>'),
+        )
+        + _styled(
+            "Theme by hand",
+            "Body",
+            runs=run("Major", '<w:rFonts w:asciiTheme="majorHAnsi"/>'),
+        )
+        + _styled("A cycle stops", "Loop")
+        + _styled("A missing base stops", "Orphan")
+        + _styled("Unknown style", "Nowhere")
+        + tbl(tr(tc(_styled("In a styled table", "Body")))).replace(
+            "<w:tbl>", '<w:tbl><w:tblPr><w:tblStyle w:val="Grid"/></w:tblPr>'
+        )
+        + tbl(tr(tc(_styled("In a default table", None))))
+    )
+
+
 def _unsupported_numbering(b: DocxBuilder) -> None:
     b.numbering(_abstract(0, _lvl(0, "chicago", "%1")) + _num(1, 0))
     b.document(_numbered("Chicago", 1))
@@ -479,6 +580,7 @@ CASES: dict[str, tuple[Callable[[DocxBuilder], None], str | None]] = {
     "harmless-drawings": (_harmless_drawings, None),
     "ignored-marks": (_ignored_marks, None),
     "numbering": (_numbering, None),
+    "styles": (_styles, None),
     "unsupported-numbering": (_unsupported_numbering, "unsupported_numbering"),
     "tracked-insertion": (
         _error(p("<w:ins>" + run("new") + "</w:ins>")),

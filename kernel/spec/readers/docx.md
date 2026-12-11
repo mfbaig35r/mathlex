@@ -1,8 +1,8 @@
 # The docx reader
 
 Status: specified 2026-12-09 (M1 PR 1.4, the M1 subset); numbering added
-2026-12-11 (M3 PR 3.1). Budget: 900 lines (ADR 0001; style resolution is M3
-PR 3.2 and is expected to need a raise). Reference implementation:
+2026-12-11 (M3 PR 3.1); style resolution 2026-12-11 (M3 PR 3.2). Budget:
+900 lines (ADR 0001; the raise comes by amendment when a PR needs it). Reference implementation:
 `mathlex_kernel.readers.docx`. Vectors: `conformance/vectors/readers/docx/`.
 
 Reads Word documents (WordprocessingML in an OPC zip) into the document
@@ -58,9 +58,10 @@ unwrapped. Bookmarks are not anchors in M1.
 
 A paragraph's `style` is `w:pPr/w:pStyle/@w:val` and its `indent` is
 `w:pPr/w:ind/@w:left` (else `@w:start`), both as given. `label` is the
-numbering label computed from the paragraph's own `w:pPr/w:numPr` (§7); a
-paragraph without one has no label, even when its style numbers it (style
-resolution is PR 3.2). Among a paragraph's children, `w:r` is a run; `w:sdt` is an
+numbering label (§7) computed from the paragraph's own `w:pPr/w:numPr`, or,
+when it has none, from the `w:pPr/w:numPr` of the nearest style in its
+paragraph style chain (above) that has one; a `w:numId` of `0` on either
+cancels numbering. Among a paragraph's children, `w:r` is a run; `w:sdt` is an
 inline control whose content is read in place and, when tagged, yields an
 anchor `tag:<val>` spanning the text its content produced
 (`[start, end)` in the paragraph); the transparent and ignored elements of §3
@@ -83,12 +84,36 @@ Within a run, in document order:
 | `w:rPr`, note references and marks, separators, `w:lastRenderedPageBreak`, `w:annotationRef`, `w:pgNum`, comment marks | nothing |
 | anything else (`w:object`, `w:ruby`, date elements, …) | refused: `unsupported_element` |
 
-A run's **properties** are its own `w:rPr` only (direct formatting; style
-resolution is M3): `font` is `w:rFonts/@w:ascii` (else `@w:hAnsi`); `size`
-is `w:sz/@w:val` half-points as points (`"22"` → `"11"`, `"21"` → `"10.5"`);
-`bold`, `italic`, `caps` are `w:b`, `w:i`, `w:caps`: absent → unset, present
-→ true unless `@w:val` is `0`, `false` or `off`. Adjacent pieces with equal
-properties merge into one run; empty pieces are dropped.
+A run's **direct properties** are its own `w:rPr`: `font` is
+`w:rFonts/@w:ascii` (else `@w:hAnsi`; else a theme role, `@w:asciiTheme` or
+`@w:hAnsiTheme`, resolved through the theme part: a role starting `major`
+is the major font's Latin typeface, any other the minor font's, and no theme
+part means no font); `size` is `w:sz/@w:val` half-points as points (`"22"` →
+`"11"`, `"21"` → `"10.5"`); `bold`, `italic`, `caps` are `w:b`, `w:i`,
+`w:caps`: absent → unset, present → true unless `@w:val` is `0`, `false` or
+`off`.
+
+A run's **resolved properties** (`model.md` §1, `resolved`; M3 PR 3.2) are
+the same five once its styles are applied, in this order, a set property
+winning over what came before: the document defaults
+(`w:docDefaults/w:rPrDefault/w:rPr` in the styles part); for a run inside a
+table, the table's style (`w:tblPr/w:tblStyle/@w:val`, else the default table
+style) and the styles it is based on, root first; the paragraph's style
+(`w:pStyle`, else the default paragraph style) and its bases, root first;
+the run's character style (`w:rPr/w:rStyle/@w:val`, else the default
+character style) and its bases, root first; then the direct properties. A
+style's properties are its own `w:rPr`, read as direct properties are; a
+style's bases follow `w:basedOn/@w:val` until a style that has none, one
+the part does not define, or one already in the chain; the default of a
+kind is the style of that `@w:type` with `@w:default` `1`. A nested table's
+own style replaces the outer one for its cells. Without a styles part, the
+resolved properties equal the direct ones. Known limits, M3 exit review:
+conditional table-style formatting (`w:tblStylePr`) and numbering-level run
+properties are not applied, and a toggle property set at two levels is
+simply overridden rather than toggled.
+
+Adjacent pieces with equal direct and resolved properties merge into one
+run; empty pieces are dropped.
 
 ## 5. Drawings and pictures
 

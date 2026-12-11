@@ -7,11 +7,12 @@ is the library side. Reference implementation:
 
 A document type may say how its text must look, not only what it must say.
 The library declares the invariants; the kernel checks what the reader carried.
-In M2 a reader carries **direct run formatting only** (`readers/docx.md` §4):
-a property a run does not set is unknown and passes. Resolving a paragraph's
-style to the properties it implies is M3's work, and until then an invariant
-catches only formatting that was set by hand, which is also the formatting a
-person is most likely to have changed.
+A run carries what was set on it directly and, where the reader resolves
+styles (docx, `readers/docx.md` §4, since M3 PR 3.2), its **resolved** looks:
+what the text looks like once every style is applied. `styles` and
+`text_only` read the resolved looks where a run has them, else the direct
+ones; `form` reads the direct ones, because it is about what the approved
+form set by hand. A property that is not known passes.
 
 ## 1. The spec
 
@@ -30,9 +31,12 @@ Inside a document type's definition blob, beside `claims` and `rules`:
 ```
 
 - `styles`: paragraph style name → the run properties every run in a
-  paragraph of that style must carry when it sets them. Only `font`, `size`
-  (points, as the reader renders them), `bold`, `italic` and `caps` may be
-  named; `font` and `size` take text, the rest booleans.
+  paragraph of that style must have, read from its resolved looks (else what
+  it sets). Only `font`, `size` (points, as the reader renders them), `bold`,
+  `italic` and `caps` may be named; `font` and `size` take text, the rest
+  booleans. The style name is the one the paragraph declares, as the reader
+  carries it; a paragraph that declares none is not checked under the
+  format's default style.
 - `text_only`: anchor names whose content must hold text, never an embedded
   object.
 - `form`: run properties (the same five names) the document must keep as the

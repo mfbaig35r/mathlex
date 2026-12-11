@@ -26,10 +26,14 @@ produce the same model for the same bytes, so this document fixes it exactly.
   - a **section**: an anchor name and an ordered list of blocks. A section is
     a container the format marks as a unit (a block content control, an HTML
     element with an id).
-- A **run** is a stretch of a paragraph's text with resolved presentation
-  properties where the format has them: `font`, `size` (points, decimal
-  string), `bold`, `italic`, `caps`. Properties the format does not have are
-  absent. The runs' texts concatenate to the paragraph's text, exactly.
+- A **run** is a stretch of a paragraph's text with the presentation
+  properties set on it directly, where the format has them: `font`, `size`
+  (points, decimal string), `bold`, `italic`, `caps`. Where the reader
+  resolves styles (docx, `readers/docx.md` §4), the run also carries
+  `resolved`: the same five properties once every applicable style is
+  applied, which is what the text looks like. Properties that are not known
+  are absent; a `resolved` with none known is absent too. The runs' texts
+  concatenate to the paragraph's text, exactly.
 - An **anchor** names a place: a whole node by path (§3), or a span inside a
   paragraph by path, `start` and `end`. Anchor names are unique within a
   document. Each reader's specification says how its format's marks become
@@ -97,7 +101,7 @@ The vectors, and anything that compares two kernels' readers, use this form:
   "reader": "text",
   "parts": [
     { "name": "body", "blocks": [
-      { "kind": "p", "text": "Title", "runs": [ { "text": "Title" } ], "style": "h1" },
+      { "kind": "p", "text": "Title", "runs": [ { "text": "Title", "bold": true, "resolved": { "font": "Calibri", "size": "14", "bold": true } } ], "style": "h1" },
       { "kind": "table", "rows": [ { "cells": [ { "blocks": [ … ] } ] } ] },
       { "kind": "section", "anchor": "tag:riders", "blocks": [ … ] }
     ] }

@@ -75,6 +75,26 @@ class DocxBuilder:
         self.xml_part("word/numbering.xml", "numbering", inner)
         self.rel("word/document.xml", "numbering", "numbering.xml")
 
+    def styles(self, inner: str) -> None:
+        self.xml_part("word/styles.xml", "styles", inner)
+        self.rel("word/document.xml", "styles", "styles.xml")
+
+    def theme(self, major: str, minor: str | None) -> None:
+        """A theme part naming the major font and, unless ``minor`` is None, the minor one."""
+        fonts = f'<a:majorFont><a:latin typeface="{major}"/></a:majorFont>'
+        if minor is not None:
+            fonts += f'<a:minorFont><a:latin typeface="{minor}"/></a:minorFont>'
+        self.part(
+            "word/theme/theme1.xml",
+            (
+                '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+                f'<a:theme xmlns:a="{A_NS}" name="Office"><a:themeElements>'
+                f'<a:fontScheme name="Office">{fonts}</a:fontScheme>'
+                "</a:themeElements></a:theme>"
+            ).encode(),
+        )
+        self.rel("word/document.xml", "theme", "theme/theme1.xml")
+
     def notes(self, kind: str, inner: str) -> None:
         self.xml_part(f"word/{kind}.xml", kind, inner)
         self.rel("word/document.xml", kind, f"{kind}.xml")
@@ -106,7 +126,11 @@ class DocxBuilder:
 def _content_types(files: dict[str, bytes]) -> bytes:
     overrides = []
     for name in sorted(files):
-        if name.endswith(".xml") and name.startswith("word/"):
+        if name.startswith("word/theme/"):
+            overrides.append(
+                f'<Override PartName="/{name}" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>'
+            )
+        elif name.endswith(".xml") and name.startswith("word/"):
             kind = name.removeprefix("word/").removesuffix(".xml").rstrip("0123456789")
             overrides.append(
                 f'<Override PartName="/{name}" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.{kind}+xml"/>'

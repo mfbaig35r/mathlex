@@ -14,42 +14,72 @@
               },
               {
                 "text": "bold",
-                "bold": true
+                "bold": true,
+                "resolved": {
+                  "bold": true
+                }
               },
               {
                 "text": "not bold",
-                "bold": false
+                "bold": false,
+                "resolved": {
+                  "bold": false
+                }
               },
               {
                 "text": "italic",
-                "italic": true
+                "italic": true,
+                "resolved": {
+                  "italic": true
+                }
               },
               {
                 "text": "not italic",
-                "italic": false
+                "italic": false,
+                "resolved": {
+                  "italic": false
+                }
               },
               {
                 "text": "caps",
-                "caps": true
+                "caps": true,
+                "resolved": {
+                  "caps": true
+                }
               },
               {
                 "text": "no caps",
-                "caps": false
+                "caps": false,
+                "resolved": {
+                  "caps": false
+                }
               },
               {
                 "text": "arial 11",
                 "font": "Arial",
-                "size": "11"
+                "size": "11",
+                "resolved": {
+                  "font": "Arial",
+                  "size": "11"
+                }
               },
               {
                 "text": "hansi 10.5",
                 "font": "Calibri",
-                "size": "10.5"
+                "size": "10.5",
+                "resolved": {
+                  "font": "Calibri",
+                  "size": "10.5"
+                }
               },
               {
                 "text": "arial 11 again",
                 "font": "Arial",
-                "size": "11"
+                "size": "11",
+                "resolved": {
+                  "font": "Arial",
+                  "size": "11"
+                }
               }
             ]
           }
