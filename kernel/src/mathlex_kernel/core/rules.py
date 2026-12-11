@@ -46,6 +46,8 @@ class TypeSchema:
 
     claims: dict[str, ClaimSpec] = field(default_factory=dict)
     rules: tuple[Rule, ...] = ()
+    #: For a set type: document type name -> how many of that type the set holds.
+    members: dict[str, tuple[int, int | None]] = field(default_factory=dict)
 
     @classmethod
     def from_json(cls, data: Json) -> TypeSchema:
@@ -74,7 +76,11 @@ class TypeSchema:
             rules.append(
                 Rule(str(rule["id"]), rule["holds"], str(rule.get("explain", "")))
             )
-        return cls(claims, tuple(rules))
+        members = {
+            str(name): cast(tuple[int, int | None], _repeat(raw, str(name)))
+            for name, raw in _object(schema.get("members", {}), "members").items()
+        }
+        return cls(claims, tuple(rules), members)
 
 
 def _repeat(raw: Json, claim_id: str) -> tuple[int, int | None] | None:
@@ -208,6 +214,51 @@ def check_rules(rules: tuple[Rule, ...], scope: Mapping[str, Value]) -> list[Fai
                 )
             )
     return failures
+
+
+def check_members(
+    members: Mapping[str, tuple[int, int | None]], types: list[str]
+) -> list[Failure]:
+    """A set holds only the document types its definition admits, as many of each as it
+    says (``schema-rules.md`` §4). ``types`` are the set's documents' type names, without
+    versions. A set type that names no members admits anything."""
+    if not members:
+        return []
+    failures: list[Failure] = []
+    for name in sorted(set(types) - set(members)):
+        failures.append(
+            _member(
+                f"the set holds a document of type {name!r}, which it does not admit",
+                expected=", ".join(sorted(members)),
+                found=name,
+            )
+        )
+    for name, (low, high) in members.items():
+        count = types.count(name)
+        if count < low or (high is not None and count > high):
+            bound = (
+                f"{low}"
+                if high == low
+                else f"{low} to {'any' if high is None else high}"
+            )
+            failures.append(
+                _member(
+                    f"the set needs {bound} of type {name!r} and holds {count}",
+                    expected=bound,
+                    found=str(count),
+                )
+            )
+    return failures
+
+
+def _member(message: str, *, expected: str, found: str) -> Failure:
+    return Failure(
+        code="core.set.member",
+        error_class="rule",
+        message=message,
+        expected=expected,
+        found=found,
+    )
 
 
 def _fail(

@@ -118,6 +118,43 @@ def test_malformed_schemas_are_refused(data: Json, fragment: str) -> None:
         rules.TypeSchema.from_json(data)
 
 
+def test_set_members() -> None:
+    """schema-rules.md §4: types outside the set, too few, too many; none named admits all."""
+    schema = rules.TypeSchema.from_json(
+        {
+            "members": {
+                "us.example.commitment": {"min": 1, "max": 1},
+                "us.example.agreement": {"min": 1},
+            }
+        }
+    )
+    assert schema.members == {
+        "us.example.commitment": (1, 1),
+        "us.example.agreement": (1, None),
+    }
+    ok = ["us.example.commitment", "us.example.agreement", "us.example.agreement"]
+    assert rules.check_members(schema.members, ok) == []
+    found = rules.check_members(
+        schema.members,
+        ["us.example.commitment", "us.example.commitment", "us.example.rider"],
+    )
+    assert [(f.code, f.expected, f.found) for f in found] == [
+        (
+            "core.set.member",
+            "us.example.agreement, us.example.commitment",
+            "us.example.rider",
+        ),
+        ("core.set.member", "1", "2"),
+        ("core.set.member", "1 to any", "0"),
+    ]
+    assert all(f.error_class == "rule" for f in found)
+    assert rules.check_members({}, ["anything"]) == []
+    with pytest.raises(ValueError, match="members must be an object"):
+        rules.TypeSchema.from_json({"members": []})
+    with pytest.raises(ValueError, match="integer min and max"):
+        rules.TypeSchema.from_json({"members": {"x": {"min": 2, "max": 1}}})
+
+
 def test_repeat_defaults() -> None:
     schema = rules.TypeSchema.from_json(
         {"claims": {"a[]": {"kind": "k", "repeat": {}}}}

@@ -650,6 +650,11 @@ def _set(run: Run, set_type: str, document_statuses: list[str]) -> Obj:
     failures: list[Failure] = []
     setdef = _type_def(run, set_type, failures, "sets")
     if setdef is not None:
+        types = [
+            cast(str, d["type"]).split("@")[0]
+            for d in cast(list[Obj], run.verified.bundle["documents"])
+        ]
+        failures.extend(rules.check_members(setdef.schema.members, types))
         failures.extend(
             rules.check_rules(
                 setdef.schema.rules, claims.scope_values(run.verified.irs, "")

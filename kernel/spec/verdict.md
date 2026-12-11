@@ -122,8 +122,9 @@ record's failures added to the document's.
 
 ## 7. The set, the purpose and the whole
 
-With `set_type`, the set verdict runs the set definition's rules over a scope of
-`doc:claim` and `*:claim` references only; an unknown set type is
+With `set_type`, the set verdict checks the set definition's membership
+(`schema-rules.md` §4) over the bundle's documents, then runs its rules over a
+scope of `doc:claim` and `*:claim` references only; an unknown set type is
 `core.verdict.unknown_type` there. The set is final_eligible when it has no
 failure and every document is.
 
@@ -157,7 +158,8 @@ term, on the type defined without its form, since the form has no hole for
 the term),
 `wrong_attestation`, `unknown_type`, `unreadable_document`,
 `form_deviation`, `accepted_deviation`, `document_set` (a set rule that
-wants three documents over two clean ones), `unknown_set` and
+wants three documents over two clean ones), `set_members` (three documents a
+set admits at most two of), `unknown_set` and
 `final_without_verdict` (a clean document with an in-force override sign-off
 listed in its `overrides`).
 

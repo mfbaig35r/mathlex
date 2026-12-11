@@ -64,7 +64,33 @@ has no own claims, only `doc:id` and `*:id`.
 is neither a value disagreeing with its source nor a mapping error, it is the
 document saying something the type forbids.
 
-## 4. Vectors
+## 4. Set membership
+
+A set type's definition may name its **members**: the document types a set
+of that type holds, and how many of each (M3 PR 3.8).
+
+```json
+"members": {
+  "us.example.commitment": { "min": 1, "max": 1 },
+  "us.example.loan-agreement": { "min": 1 }
+}
+```
+
+Keys are type names without versions (a bundle document's `type` up to its
+`@`); each value is read as a claim's `repeat` is (§1: `min` defaults to 0,
+`max` to no limit, `max` not below `min`). A set type that names no members
+admits any documents.
+
+| Finding | Code | Class |
+|---|---|---|
+| a document of a type the set does not name | `core.set.member` | `rule`, with the admitted types expected (comma-separated, sorted) and the type found; once per type |
+| a named type held fewer than `min` or more than `max` times | `core.set.member` | `rule`, with the bound expected (`1`, `1 to 2`, `1 to any`) and the count found |
+
+These are set failures (`verdict.md` §7): the set is a draft while any
+stands. Per-member obligations, such as every agreement naming the
+commitment's borrower, are set rules over `*:id` and `doc:id` (§3).
+
+## 5. Vectors
 
 `conformance/vectors/rules/cases.json`: each case has `claims` (IR claims, minimal: id,
 kind, value), optional `others` (other documents' claims), a `schema`, and

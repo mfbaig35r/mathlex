@@ -286,6 +286,22 @@ def test_document_set_rule_across_documents() -> None:
     ]
 
 
+def test_set_membership() -> None:
+    """schema-rules.md §4: the set admits one or two NDAs; three is too many, though the
+    set's own rule (three documents) now holds."""
+    whole = _verdict("set_members")
+    set_verdict = cast(Obj, whole["set"])
+    failures = cast(list[Obj], set_verdict["failures"])
+    assert _codes(failures) == ["core.set.member"]
+    assert failures[0]["expected"] == "1 to 2"
+    assert failures[0]["found"] == "3"
+    assert failures[0]["error_class"] == "rule"
+    assert set_verdict["status"] == "draft"
+    assert [d["status"] for d in cast(list[Obj], whole["documents"])] == [
+        "final_eligible"
+    ] * 3
+
+
 def test_unknown_set_type() -> None:
     set_verdict = cast(Obj, _verdict("unknown_set")["set"])
     assert _codes(cast(list[Obj], set_verdict["failures"])) == [

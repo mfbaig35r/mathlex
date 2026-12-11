@@ -104,6 +104,7 @@ class Parts:
         self.schema = b.add_json(self.schema_value)
         self.set_schema = b.add_json(
             {
+                "members": {"example.nda": {"min": 1, "max": 2}},
                 "rules": [
                     {
                         "id": "example.three-documents",
@@ -116,7 +117,7 @@ class Parts:
                         },
                         "explain": "The set has three documents.",
                     }
-                ]
+                ],
             }
         )
         self.core_manifest = b.add_json(
@@ -610,49 +611,57 @@ def accepted_deviation(p: Parts) -> Obj:
     return p.bundle(records, **overrides)
 
 
-def document_set(p: Parts) -> Obj:
-    """Two clean documents of the same type; the set type wants three."""
-    title = p.b.add_json(
-        p.signoff(
-            {
-                "kind": "claim",
-                "document": "other",
-                "claim": "title",
-                "value": "Mutual Nondisclosure Agreement",
-            }
+def document_set(p: Parts, count: int = 2) -> Obj:
+    """Clean documents of the same type: two, which the set admits but its rule wants
+    three of; or three, which its rule wants but its membership does not admit."""
+    documents: list[Json] = [p.document()]
+    signoffs: list[str] = []
+    for name in ["other", "third"][: count - 1]:
+        title = p.b.add_json(
+            p.signoff(
+                {
+                    "kind": "claim",
+                    "document": name,
+                    "claim": "title",
+                    "value": "Mutual Nondisclosure Agreement",
+                }
+            )
         )
-    )
-    law = p.b.add_json(
-        p.signoff(
-            {
-                "kind": "claim",
-                "document": "other",
-                "claim": "governing_law",
-                "value": "New York",
-            }
+        law = p.b.add_json(
+            p.signoff(
+                {
+                    "kind": "claim",
+                    "document": name,
+                    "claim": "governing_law",
+                    "value": "New York",
+                }
+            )
         )
-    )
+        signoffs += [title, law]
 
-    def mutate(claims: list[Obj]) -> None:
-        claims.remove(_claim(claims, "non_solicit_scope"))
-        _claim(claims, "title")["evidence"] = {"signoff": title}
-        _claim(claims, "governing_law")["evidence"] = {"signoff": law}
+        def mutate(claims: list[Obj], title: str = title, law: str = law) -> None:
+            claims.remove(_claim(claims, "non_solicit_scope"))
+            _claim(claims, "title")["evidence"] = {"signoff": title}
+            _claim(claims, "governing_law")["evidence"] = {"signoff": law}
 
-    other_ir = p.mutated_ir(mutate)
-    return p.bundle(
-        p.with_records(signoffs=[title, law]),
-        documents=[
-            p.document(),
+        documents.append(
             {
-                "id": "other",
+                "id": name,
                 "file": p.nda,
                 "media_type": TEXT,
-                "ir": other_ir,
+                "ir": p.mutated_ir(mutate),
                 "type": TYPE,
-            },
-        ],
+            }
+        )
+    return p.bundle(
+        p.with_records(signoffs=signoffs),
+        documents=documents,
         set_type="example.nda_pair@0.1.0",
     )
+
+
+def set_members(p: Parts) -> Obj:
+    return document_set(p, 3)
 
 
 def final_without_verdict(p: Parts) -> Obj:
@@ -689,6 +698,7 @@ CASES: dict[str, Callable[[Parts], Obj]] = {
     "form_deviation": form_deviation,
     "accepted_deviation": accepted_deviation,
     "document_set": document_set,
+    "set_members": set_members,
     "unknown_set": unknown_set,
     "final_without_verdict": final_without_verdict,
 }
