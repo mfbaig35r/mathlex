@@ -26,7 +26,11 @@ CASES: list[dict[str, Any]] = VECTORS["cases"]
 @pytest.mark.parametrize("case", CASES, ids=[c["name"] for c in CASES])
 def test_vector(case: dict[str, Any]) -> None:
     document = model.from_json(case["document"])
-    spec = terms.Spec.from_json(case["spec"]["terms"], case["spec"]["references"])
+    spec = terms.Spec.from_json(
+        case["spec"]["terms"],
+        case["spec"]["references"],
+        case["spec"].get("external_references"),
+    )
     failures = terms.check(document, spec)
     got = [
         {
@@ -58,6 +62,12 @@ def test_malformed_specs_are_refused(
 ) -> None:
     with pytest.raises(ValueError, match=fragment):
         terms.Spec.from_json(terms_blob, references_blob)
+
+
+@pytest.mark.parametrize("external", ["Section 1", [1], [""]])
+def test_malformed_external_references_are_refused(external: Json) -> None:
+    with pytest.raises(ValueError, match="external_references"):
+        terms.Spec.from_json({}, ["Section"], external)
 
 
 def test_an_empty_spec_is_the_default() -> None:

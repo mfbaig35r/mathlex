@@ -21,14 +21,16 @@ from mathlex_kernel.core.failures import Failure
 @dataclass(frozen=True)
 class Spec:
     """The terms a type defines (term -> the anchor of its definition, or None for the
-    quoted form) and the words that introduce a cross-reference."""
+    quoted form), the words that introduce a cross-reference, and the references the
+    type knows point outside the document (a statute, a regulation)."""
 
     terms: dict[str, str | None] = field(default_factory=dict)
     references: tuple[str, ...] = ()
+    external: frozenset[str] = frozenset()
 
     @classmethod
-    def from_json(cls, terms: Json, references: Json) -> Spec:
-        """Read the two blobs; malformed input is a ``ValueError``."""
+    def from_json(cls, terms: Json, references: Json, external: Json = None) -> Spec:
+        """Read the blobs; malformed input is a ``ValueError``."""
         if not isinstance(terms, dict):
             raise ValueError("terms: must be an object keyed by term")
         out: dict[str, str | None] = {}
@@ -45,7 +47,16 @@ class Spec:
             isinstance(word, str) and word for word in references
         ):
             raise ValueError("references: must be a list of words")
-        return cls(out, tuple(str(word) for word in references))
+        outside = [] if external is None else external
+        if not isinstance(outside, list) or not all(
+            isinstance(reference, str) and reference for reference in outside
+        ):
+            raise ValueError("external_references: must be a list of references")
+        return cls(
+            out,
+            tuple(str(word) for word in references),
+            frozenset(str(reference) for reference in outside),
+        )
 
 
 def check(document: model.Document, spec: Spec) -> list[Failure]:
@@ -84,7 +95,7 @@ def check(document: model.Document, spec: Spec) -> list[Failure]:
         for word in spec.references:
             for match in _reference(word).finditer(paragraph.text):
                 reference, number = match.group(0), match.group("number")
-                if (word, number) in seen:
+                if (word, number) in seen or f"{word} {number}" in spec.external:
                     continue
                 seen.add((word, number))
                 if not {reference, number} & labels:

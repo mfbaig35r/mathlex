@@ -1,6 +1,6 @@
 # Defined terms and cross-references
 
-Status: specified 2026-12-11 (M3 PR 3.4). Implements K-4's defined-term
+Status: specified 2026-12-11 (M3 PR 3.4); `external_references` added 2026-12-12. Implements K-4's defined-term
 usage and cross-references; the library side is LIB-5. Reference
 implementation: `mathlex_kernel.core.terms`. Vectors:
 `conformance/vectors/terms/cases.json`.
@@ -23,7 +23,8 @@ Inside a document type's definition blob, beside `claims`, `rules` and
   "Confidential Information": { "definition": "tag:ci_definition" },
   "Agreement": {}
 },
-"references": [ "Section", "Article" ]
+"references": [ "Section", "Article" ],
+"external_references": [ "Section 2510.3" ]
 ```
 
 - `terms`: term → where it is defined. With `definition`, an anchor name the
@@ -35,6 +36,13 @@ Inside a document type's definition blob, beside `claims`, `rules` and
   a word, a space, and a **number**: digits and letters in dotted groups
   (`3`, `3.03`, `1.1`), optionally followed by parenthesised groups
   (`3.03(a)(ii)`) that name a sub-paragraph.
+- `external_references` (optional): references, written as the word, a space
+  and the number (no sub-paragraph groups), that the type knows name
+  something outside the document, such as a section of a statute or a
+  regulation. They are not resolved and never reported. The list is part of
+  the package a lawyer approves, so what the check leaves out is on the
+  record. (Added 2026-12-12 for a public form that cites a federal
+  regulation.)
 
 A malformed spec is a `ValueError` when read; library lint keeps that from
 reaching the kernel.
@@ -48,7 +56,7 @@ cell and section:
 |---|---|---|
 | a term with a `definition` anchor the document does not have | `core.term.definition` | `rule`, with the anchor expected; the term is not checked further |
 | a term the document uses, as a whole word, case-sensitively, with no definition in the quoted form | `core.term.undefined` | `rule`, with the term expected, at the paragraph of its first use |
-| a cross-reference whose number, with or without the word, is no paragraph's label (a trailing `.` on a label ignored) | `core.reference.unresolved` | `rule`, with the reference as first written expected, at the paragraph of its first occurrence; once per word and number, whatever sub-paragraph groups follow |
+| a cross-reference, not listed in `external_references`, whose number, with or without the word, is no paragraph's label (a trailing `.` on a label ignored) | `core.reference.unresolved` | `rule`, with the reference as first written expected, at the paragraph of its first occurrence; once per word and number, whatever sub-paragraph groups follow |
 
 A term is used when it occurs outside letters and digits on both sides. A
 reference's number resolves when a label equals `Section 3.03` or `3.03`;
@@ -65,6 +73,6 @@ reference findings.
 ## 3. Vectors
 
 `conformance/vectors/terms/cases.json`: each case has a `document` in the
-model's JSON form (labels set directly), a `spec` holding `terms` and
-`references`, and `expected` failures as `{code, expected, found, path}`
+model's JSON form (labels set directly), a `spec` holding `terms`,
+`references` and optionally `external_references`, and `expected` failures as `{code, expected, found, path}`
 with absent fields null, in order.

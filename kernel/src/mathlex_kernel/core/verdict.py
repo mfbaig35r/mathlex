@@ -249,6 +249,7 @@ def _load_type(
         named = terms.Spec.from_json(
             cast(Obj, definition).get("terms", {}),
             cast(Obj, definition).get("references", []),
+            cast(Obj, definition).get("external_references", []),
         )
         policy_address = manifest.get("policy")
         policy = (
