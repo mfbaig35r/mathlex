@@ -64,11 +64,10 @@ def check(document: model.Document, spec: Spec) -> list[Failure]:
     paragraphs = list(model.paragraphs(document))
     failures: list[Failure] = []
     for term, anchor in spec.terms.items():
-        used = next(
-            (path for path, p in paragraphs if _word(term).search(p.text)), None
-        )
+        bare, quoted = _word(term), _quoted(term)
+        used = next((path for path, p in paragraphs if bare.search(p.text)), None)
         if anchor is None:
-            defined = any(_quoted(term).search(p.text) for _, p in paragraphs)
+            defined = any(quoted.search(p.text) for _, p in paragraphs)
         else:
             defined = _has_anchor(document, anchor)
             if not defined:
