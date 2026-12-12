@@ -97,6 +97,8 @@ class Run:
         }
     )
     statuses: dict[str, dict[str, records.Status]] = field(default_factory=dict)
+    #: Types loaded so far, by kind and reference: a set's documents share a form, read once.
+    types: dict[str, TypeDef] = field(default_factory=dict)
 
 
 def check(root: Path, readers: Readers) -> Result:
@@ -216,15 +218,23 @@ def _read(run: Run, address: str, media_type: str, role: str) -> model.Document 
 def _type_def(
     run: Run, type_ref: str, failures: list[Failure], what: str = "types"
 ) -> TypeDef | None:
+    key = f"{what}:{type_ref}"
+    if key in run.types:
+        return run.types[key]
     name, _, version = type_ref.partition("@")
     for manifest in run.verified.manifests.values():
         if manifest["version"] != version:
             continue
         for entry in cast(list[Obj], manifest.get(what, [])):
             if entry["name"] == name:
-                return _load_type(
+                typedef = _load_type(
                     run, cast(str, manifest["package"]), manifest, entry, failures
                 )
+                # Only a load that succeeded is kept: it recorded nothing, while a failed
+                # one records its failures again for each document, as it always has.
+                if typedef is not None:
+                    run.types[key] = typedef
+                return typedef
     failures.append(
         _fail(
             "unknown_type",
