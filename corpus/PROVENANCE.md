@@ -15,8 +15,8 @@ every file shares the row. Keep the table sorted.
 | `corpus/first-producer/export.json` | synthetic | What the first producer's export wrote: the day the cases are judged as of, the engine that made them, and the case names. |
 | `corpus/first-producer/juniper-ridge/` | synthetic | As Cedar Hollow, from the first producer's synthetic deal Juniper Ridge on the public Fannie Mae Form 6001.NR. |
 | `corpus/first-producer/library/core/1.0.0/` | synthetic | A copy of the draft `core` manifest, so the first producer's library resolves on its own. |
-| `corpus/first-producer/library/us.fannie-mae.form-6001nr/0.2.1/` | public, instrumented | The Fannie Mae Form 6001.NR package compiled by the first producer's adapter: the published form with content-control holes added, its type definition, form spec and policy. The form's text is the publisher's. |
-| `corpus/first-producer/library/us.freddie-mac.sbl/0.4.1/` | public, instrumented | The Freddie Mac SBL Loan Agreement package compiled the same way. |
+| `corpus/first-producer/library/us.fannie-mae.form-6001nr/0.3.0/` | public, instrumented | The Fannie Mae Form 6001.NR package compiled by the first producer's adapter: the published form with content-control holes added, its type definition, form spec and policy. The form's text is the publisher's. |
+| `corpus/first-producer/library/us.freddie-mac.sbl/0.5.0/` | public, instrumented | The Freddie Mac SBL Loan Agreement package compiled the same way. |
 | `corpus/first-producer/sycamore-portfolio/` | synthetic | As Cedar Hollow, from the first producer's invented 56-property portfolio rehearsal: one commitment and one workbook, 56 drafts on the public Freddie Mac SBL form. The scale case. |
 | `corpus/library/core/1.0.0/README.md` | synthetic | Draft `core` package note (M1 PR 1.13). |
 | `corpus/library/core/1.0.0/package.json` | synthetic | Draft `core` package manifest source, hashed by `mathlex.bundles.load_library`. |

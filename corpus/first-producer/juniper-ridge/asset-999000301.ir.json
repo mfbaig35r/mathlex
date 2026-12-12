@@ -962,7 +962,7 @@
       "value": "[INSERT SCHEDULE 4 PREPAYMENT PREMIUM FOR APPLICABLE INTEREST RATE TYPE]"
     }
   ],
-  "document_type": "us.fannie-mae.form-6001nr.loan-and-security-agreement@0.2.1",
+  "document_type": "us.fannie-mae.form-6001nr.loan-and-security-agreement@0.3.0",
   "ir": "1",
   "producer": {
     "name": "generic",

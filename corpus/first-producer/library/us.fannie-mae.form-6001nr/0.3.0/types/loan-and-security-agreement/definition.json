@@ -1,0 +1,360 @@
+{
+  "claims": {
+    "add_exhibits_row": {
+      "kind": "core.flag",
+      "required": false
+    },
+    "borrower_entity_type": {
+      "kind": "core.text",
+      "required": true
+    },
+    "borrower_name": {
+      "kind": "core.text",
+      "required": true
+    },
+    "borrower_name_preamble": {
+      "kind": "core.text",
+      "required": true
+    },
+    "borrower_signature_block": {
+      "kind": "core.text",
+      "required": true
+    },
+    "collateral_reference_number": {
+      "kind": "core.text"
+    },
+    "effective_date": {
+      "kind": "core.date",
+      "required": true
+    },
+    "exhibits": {
+      "kind": "core.flag",
+      "required": false
+    },
+    "lender_entity_type": {
+      "kind": "core.text",
+      "required": true
+    },
+    "lender_name": {
+      "kind": "core.text",
+      "required": true
+    },
+    "lender_name_preamble": {
+      "kind": "core.text",
+      "required": true
+    },
+    "lender_signature_block": {
+      "kind": "core.text",
+      "required": true
+    },
+    "modifications_exhibit": {
+      "kind": "core.text"
+    },
+    "modifications_form": {
+      "kind": "core.text"
+    },
+    "no_repairs": {
+      "kind": "core.flag",
+      "required": false
+    },
+    "no_repairs_statement": {
+      "kind": "core.text"
+    },
+    "organizational_chart": {
+      "kind": "core.object",
+      "required": true
+    },
+    "property_address": {
+      "kind": "core.text"
+    },
+    "repair_chart": {
+      "kind": "core.flag",
+      "required": false
+    },
+    "repair_chart_note": {
+      "kind": "core.text"
+    },
+    "repair_schedule_note": {
+      "kind": "core.text"
+    },
+    "repairs[].completion_date": {
+      "kind": "core.date",
+      "repeat": {
+        "min": 0,
+        "max": 9
+      }
+    },
+    "repairs[].description": {
+      "kind": "core.text",
+      "repeat": {
+        "min": 0,
+        "max": 9
+      }
+    },
+    "repairs[].estimated_cost": {
+      "kind": "core.money.usd",
+      "repeat": {
+        "min": 0,
+        "max": 9
+      }
+    },
+    "repairs[].maximum_cost": {
+      "kind": "core.money.usd",
+      "repeat": {
+        "min": 0,
+        "max": 9
+      }
+    },
+    "repairs[].row": {
+      "kind": "core.flag",
+      "repeat": {
+        "min": 0,
+        "max": 9
+      },
+      "required": false
+    },
+    "replacement_schedule": {
+      "kind": "core.text",
+      "required": true
+    },
+    "representation_exceptions": {
+      "kind": "core.text",
+      "required": true
+    },
+    "schedule_1_definitions": {
+      "kind": "core.text",
+      "required": true
+    },
+    "schedule_1_form": {
+      "kind": "core.text",
+      "required": true
+    },
+    "schedule_2_form": {
+      "kind": "core.text",
+      "required": true
+    },
+    "schedule_2_summary_of_loan_terms": {
+      "kind": "core.text",
+      "required": true
+    },
+    "schedule_3_form": {
+      "kind": "core.text",
+      "required": true
+    },
+    "schedule_3_interest_rate_provisions": {
+      "kind": "core.text",
+      "required": true
+    },
+    "schedule_4_form": {
+      "kind": "core.text",
+      "required": true
+    },
+    "schedule_4_prepayment_premium": {
+      "kind": "core.text",
+      "required": true
+    }
+  },
+  "rules": [
+    {
+      "id": "us.fannie-mae.form-6001nr.borrower-signature-block",
+      "holds": {
+        "op": "core.eq",
+        "args": [
+          {
+            "claim": "borrower_signature_block"
+          },
+          {
+            "op": "core.concat",
+            "args": [
+              {
+                "claim": "borrower_name"
+              },
+              {
+                "text": ", a "
+              },
+              {
+                "claim": "borrower_entity_type"
+              }
+            ]
+          }
+        ]
+      },
+      "explain": "the Borrower as the preamble names it; the form's By, Name, and Title lines follow"
+    },
+    {
+      "id": "us.fannie-mae.form-6001nr.lender-signature-block",
+      "holds": {
+        "op": "core.eq",
+        "args": [
+          {
+            "claim": "lender_signature_block"
+          },
+          {
+            "op": "core.concat",
+            "args": [
+              {
+                "claim": "lender_name"
+              },
+              {
+                "text": ", a "
+              },
+              {
+                "claim": "lender_entity_type"
+              }
+            ]
+          }
+        ]
+      },
+      "explain": "the Lender as the preamble names it; the form's By, Name, and Title lines follow"
+    }
+  ],
+  "presentation": {
+    "form": [
+      "font",
+      "size",
+      "bold",
+      "italic",
+      "caps"
+    ],
+    "styles": {
+      "BodyText": {
+        "font": "Times New Roman",
+        "size": "12",
+        "bold": false,
+        "caps": false
+      },
+      "BodyText1": {
+        "font": "Times New Roman",
+        "size": "12",
+        "caps": false
+      },
+      "BodyText2": {
+        "font": "Times New Roman",
+        "size": "12",
+        "bold": true
+      },
+      "BodyText3": {
+        "font": "Times New Roman",
+        "size": "12",
+        "caps": false
+      },
+      "BodyText4": {
+        "font": "Times New Roman",
+        "size": "12",
+        "caps": false
+      },
+      "BodyText4A": {
+        "font": "Times New Roman",
+        "size": "12",
+        "caps": false
+      },
+      "BodyText5": {
+        "font": "Times New Roman",
+        "size": "12",
+        "caps": false
+      },
+      "Footer": {
+        "font": "Times New Roman",
+        "bold": true
+      },
+      "Heading1": {
+        "font": "Times New Roman",
+        "size": "14",
+        "bold": true,
+        "caps": true
+      },
+      "Heading2": {
+        "font": "Times New Roman Bold",
+        "size": "12",
+        "bold": true
+      },
+      "Heading3": {
+        "size": "12",
+        "bold": true
+      },
+      "Heading3A": {
+        "font": "Times New Roman",
+        "size": "12",
+        "bold": false,
+        "caps": false
+      },
+      "Heading4": {
+        "font": "Times New Roman",
+        "size": "12",
+        "italic": true
+      },
+      "Heading4A": {
+        "font": "Times New Roman",
+        "size": "12",
+        "caps": false
+      },
+      "Heading5": {
+        "font": "Times New Roman",
+        "size": "12",
+        "bold": true,
+        "caps": false
+      },
+      "Heading5A": {
+        "font": "Times New Roman Bold",
+        "size": "12",
+        "bold": true,
+        "caps": false
+      },
+      "Heading6": {
+        "font": "Times New Roman",
+        "size": "12",
+        "bold": true,
+        "italic": true,
+        "caps": false
+      },
+      "ListParagraph": {
+        "font": "Times New Roman",
+        "size": "12",
+        "caps": false
+      },
+      "ScheduleOutline": {
+        "font": "Times New Roman Bold",
+        "size": "12",
+        "bold": true,
+        "caps": true
+      },
+      "TOC1": {
+        "size": "11",
+        "bold": true,
+        "caps": true
+      },
+      "ktyArticleDescription": {
+        "font": "Times New Roman",
+        "size": "12",
+        "bold": true
+      },
+      "ktyBodyText": {
+        "font": "Times New Roman",
+        "size": "12",
+        "bold": true
+      }
+    }
+  },
+  "terms": {
+    "Article": {},
+    "Bankruptcy Event": {},
+    "Board Transfer": {},
+    "Borrower": {},
+    "Exhibit": {},
+    "Governing Body": {},
+    "Lender": {},
+    "Lender may": {},
+    "Loan Agreement": {},
+    "Mortgaged Property": {},
+    "SFHA": {},
+    "Schedule": {},
+    "Section": {}
+  },
+  "references": [
+    "Section",
+    "Article"
+  ],
+  "external_references": [
+    "Section 2510.3"
+  ]
+}

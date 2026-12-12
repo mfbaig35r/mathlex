@@ -6,7 +6,7 @@
       "id": "asset-999000101",
       "ir": "asset-999000101.ir.json",
       "media_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-      "type": "us.freddie-mac.sbl.loan-agreement@0.4.1"
+      "type": "us.freddie-mac.sbl.loan-agreement@0.5.0"
     }
   ],
   "library": "../library",
