@@ -172,8 +172,12 @@ follows Word:
 - a level that has not been counted shows its start when a pattern names it
   (a `%1.%2` paragraph with no level-0 paragraph before it reads `1.1`), and a
   level the abstract list does not define shows nothing;
-- with `w:isLgl`, every placeholder in that level's pattern renders as
-  `decimal` whatever its own level's format.
+- with `w:isLgl`, every placeholder in that level's pattern renders in
+  Arabic numerals: as `decimal` unless its own level's format is already
+  `decimal` or `decimalZero`, which it keeps, so a heading whose section
+  level is `decimalZero` reads `Section 1.01` under an `upperRoman` article.
+  (Corrected 2026-12-12: the first statement forced every placeholder to
+  `decimal`, which dropped the zero padding Word keeps.)
 
 Formats: `decimal` (`1`), `decimalZero` (`01`), `lowerLetter` and
 `upperLetter` (`a`, `z`, `aa`), `lowerRoman` and `upperRoman` (`iv`, `IV`),

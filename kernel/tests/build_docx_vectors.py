@@ -328,7 +328,7 @@ NUMBERING = (
         _lvl(3, "lowerRoman", "(%4)"),
     )
     + _abstract(
-        1, _lvl(0, "upperRoman", "%1."), _lvl(1, "decimal", "%1.%2", legal=True)
+        1, _lvl(0, "upperRoman", "%1."), _lvl(1, "decimalZero", "%1.%2", legal=True)
     )
     + _abstract(2, _lvl(0, "bullet", "•"))
     + _abstract(3, _lvl(0, "none", ""))
@@ -376,9 +376,11 @@ def _numbering(b: DocxBuilder) -> None:
         + _numbered("Overridden level", 3, 1)  # (a) (the list's own level definition)
         + _numbered(
             "Legal before any parent", 4, 1
-        )  # 1.1 (an unstarted parent shows its start)
+        )  # 1.01 (an unstarted parent shows its start)
         + _numbered("Roman", 4)  # I.
-        + _numbered("Legal", 4, 1)  # 1.1 (legal numbering renders every level decimal)
+        + _numbered(
+            "Legal", 4, 1
+        )  # 1.01 (legal numbering: roman to decimal, zero padding kept)
         + _numbered("Bulleted", 5)  # the bullet glyph
         + _numbered("Undefined level", 5, 1)  # no label
         + _numbered("Unnumbered format", 6)  # no label

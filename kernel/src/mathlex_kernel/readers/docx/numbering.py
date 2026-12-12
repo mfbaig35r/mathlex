@@ -161,7 +161,10 @@ def _render(level: Level, levels: dict[int, Level], counts: list[int | None]) ->
             number = ""
         else:
             value = shown.start if count is None else count
-            number = _format("decimal" if level.legal else shown.format, value)
+            arabic = shown.format in ("decimal", "decimalZero")
+            number = _format(
+                "decimal" if level.legal and not arabic else shown.format, value
+            )
         out = out.replace(hole, number)
     return out
 
