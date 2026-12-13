@@ -64,6 +64,13 @@ Nothing raises.
    This is not a failure: what depends on an unapproved package is capped at
    Assumed (architecture §4 step 1).
 
+A manifest may also say where and when its rules apply: `jurisdiction`
+(ISO 3166 codes), `effective_from` and `effective_to` (LIB-4, M3 PR 3.6).
+They are validated with the manifest and signed with it by every approval,
+and the kernel reads nothing else from them: it checks a document against the
+package versions its bundle lists, and choosing those versions is the
+producer's and the library's work.
+
 The result is either a verified bundle (bundle, blobs, IRs by document id,
 rostered records, unrostered addresses, manifests by package, trust root,
 approved packages) with any non-fatal failures, or no bundle and the fatal
