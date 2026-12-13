@@ -257,25 +257,37 @@ Each firm keeps its own private packages, which import from it.
 **Packages and namespaces.** Ids are dotted namespaces, such as `core`,
 `us.ucc`, `us.ny.real-property`, `us.freddie-mac.sbl` or `firm.<name>.playbook`.
 A package declares its version, the packages it imports (with exact versions),
-its owner, its jurisdiction and effective dates, and its approvals.
+its owners, where and when it applies, and its content. Each version lives in
+a folder named by its package and version (`packages/` in the library
+repository); `mathlex.bundles.load_library` reads it and hashes each file
+into a blob, and the **manifest** it emits (`schemas/manifest.v1.json`) is
+what an approval signs.
 
 ```
 <package>/<version>/
-  package.yaml          id, version, imports, owners, jurisdiction, effective_from/to, status
-  kinds.yaml            claim kinds this package defines (e.g. us.ucc.collateral-description)
-  terms.yaml            defined terms: term, definition text, where it may be used
-  types/<doc-type>/     a document type:
-    form/               approved form file + holes.yaml (optional)
-    schema.yaml         claims, kinds, required (obligations), cardinalities
-    derivations.yaml    named derivations claims may cite
-    rules.yaml          propositions that must hold (see below)
-    presentation.yaml   invariants (fonts, case, indentation, text-not-image)
-    normalizations.yaml which closed-list normalizations apply, per kind
-  sets/<set-type>/      document-set types: member document types + cross-document rules
-  calendars/            holiday calendars (data), for business-day derivations
-  questions/            model question templates + measured rates (optional)
-  approvals/            sign-offs by named lawyers over the package manifest hash
+  package.json        package, version, imports (exact versions), owners,
+                      jurisdiction and effective_from/effective_to (LIB-4),
+                      and the paths of the files below
+  policy.json         who may sign what in this package's types (records.md §3)
+  derivations.json    named derivations claims and rules cite (ADR 0016)
+  data.json           named data, such as holiday calendars (ADR 0016)
+  kinds.json          claim kinds: a value type and a renderer (ADR 0016)
+  types/<name>/
+    definition.json   claims (kinds, obligations, repeats), rules,
+                      presentation, defined terms and cross-references
+    form.docx         the approved form, with its holes (optional)
+    form_spec.json    which holes hold which claims, and the optional sections
+  sets/<name>/
+    definition.json   the document types a set holds, and its rules
 ```
+
+Every file is optional except `package.json` and each type's definition. A
+package's examples (known-good and known-bad cases with their expected
+verdicts) live beside it in the library repository, under
+`examples/<package>/`. There is no `status` field: an approval signs the
+manifest's hash and an approved version never changes, so whether a version
+is proposed or approved comes from its approvals, and when it stops applying
+is its `effective_to`.
 
 **`core`** is the shared foundation that every other package imports, much as
 Mathlib builds on Lean's core library. It holds the basic kinds (text, flag,
@@ -284,17 +296,27 @@ their renderings, the common derivations and the common rules (a date is not
 before another, amounts add up, names are consistent across a set).
 
 **Rules are propositions**, the theorems a document or set must satisfy.
-They are written in the derivation language and evaluate to true or false:
+They are written in the derivation language, evaluate to true or false, and
+live in the definition of the type or set they constrain (`schema-rules.md`):
 
-```yaml
-- id: closing-before-outside-date
-  applies_to: us.freddie-mac.sbl.loan-agreement
-  holds: { op: core.le, args: [ { claim: closing_date }, { claim: outside_date } ] }
-  explain: The closing date must not be after the outside date.
-- id: same-borrower-across-set
-  applies_to: us.freddie-mac.sbl.closing-set
-  holds: { op: core.all_equal, args: [ { claim: "*:borrower_name" } ] }
+```json
+"rules": [
+  {"id": "us.example.closing-before-outside-date",
+   "holds": {"op": "core.le", "args": [{"claim": "closing_date"}, {"claim": "outside_date"}]},
+   "explain": "The closing date must not be after the outside date."},
+  {"id": "us.example.closing-within-five-business-days",
+   "holds": {"use": {"package": "core", "name": "within-business-days"},
+             "args": {"from": {"claim": "commitment_date"}, "to": {"claim": "closing_date"},
+                      "days": {"number": "5"}}},
+   "explain": "Closing is within five business days of the commitment."}
+]
 ```
+
+A set's rules read across its documents (`{"claim": "*:borrower_name"}`). The
+second rule cites a named derivation of `core` by package and name; the
+kernel replaces the citation with its body before it checks anything
+(ADR 0016), so a rule written once in `core` is approved once and applied
+wherever it is cited.
 
 **Governance** (LIB-2, LIB-3, LIB-6): every package version is immutable once
 approved, and approval is a named lawyer's sign-off over its manifest hash.
