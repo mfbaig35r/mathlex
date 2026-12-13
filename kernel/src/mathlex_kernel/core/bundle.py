@@ -256,7 +256,8 @@ def _referenced(bundle: Obj) -> dict[str, str]:
 
 
 def _library_roles(manifests: dict[str, Obj]) -> dict[str, str]:
-    """The type, set, form, policy, derivations and data blobs the manifests name."""
+    """The type, set, form, policy, derivations, data and kinds blobs the manifests
+    name."""
     roles: dict[str, str] = {}
     for package, manifest in manifests.items():
         for entry in cast(list[Obj], manifest.get("types", [])):
@@ -269,7 +270,7 @@ def _library_roles(manifests: dict[str, Obj]) -> dict[str, str]:
             roles.setdefault(
                 cast(str, entry["definition"]), f"definition of set {entry['name']}"
             )
-        for key in ("policy", "derivations", "data"):
+        for key in ("policy", "derivations", "data", "kinds"):
             if key in manifest:
                 roles.setdefault(cast(str, manifest[key]), f"{key} of {package}")
     return roles

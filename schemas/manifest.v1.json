@@ -44,6 +44,10 @@
       "description": "Optional. A blob of the data this package names: {name: {type: \"dates\", value: [ISO dates]}}, cited as {data: {package, name}} where an operation takes it (ADR 0016).",
       "$ref": "urn:mathlex:schemas:common:1#/$defs/hash"
     },
+    "kinds": {
+      "description": "Optional. A blob of the claim kinds this package defines, each in its namespace: {kind: {type: text|number|bool|date, render: a derivation of this package taking value}}. A claim of a defined kind has its value read as that type and shown as rendered (ADR 0016).",
+      "$ref": "urn:mathlex:schemas:common:1#/$defs/hash"
+    },
     "types": {
       "description": "The document types this package defines, each at the package's version: a document of type <name>@<version> is checked against the definition (claims, obligations, rules), the policy and, when given, the approved form with its form spec. Blobs are in the bundle like any other.",
       "type": "array",

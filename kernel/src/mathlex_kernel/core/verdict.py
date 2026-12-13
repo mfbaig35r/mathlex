@@ -315,6 +315,7 @@ def _names(run: Run, package: str) -> Names:
         {p: frozenset(_closure(manifests, p)) for p in closure},
         blobs_of("derivations"),
         blobs_of("data"),
+        blobs_of("kinds"),
     )
 
 
@@ -367,7 +368,9 @@ def _document(run: Run, entry: Obj) -> Obj:
         typedef.policy if typedef else records.Policy(),
         typedef.package if typedef else "",
     )
-    scope = claims.scope_values(run.verified.irs, document_id)
+    scope = claims.scope_values(
+        run.verified.irs, document_id, None if typedef is None else typedef.names
+    )
 
     if document is None:
         outcomes = [
@@ -698,7 +701,7 @@ def _set(run: Run, set_type: str, document_statuses: list[str]) -> Obj:
         failures.extend(
             rules.check_rules(
                 setdef.schema.rules,
-                claims.scope_values(run.verified.irs, ""),
+                claims.scope_values(run.verified.irs, "", setdef.names),
                 setdef.names,
             )
         )

@@ -87,15 +87,23 @@ def normalize(text: str, ids: list[str]) -> str:
     return text
 
 
-def scope_values(irs: Mapping[str, Obj], document_id: str) -> dict[str, Value]:
-    """Every value a derivation in ``document_id`` may refer to: own, ``doc:id`` and ``*:id``."""
+def scope_values(
+    irs: Mapping[str, Obj], document_id: str, names: Names | None = None
+) -> dict[str, Value]:
+    """Every value a derivation in ``document_id`` may refer to: own, ``doc:id`` and
+    ``*:id``, each read as its kind's type when ``names`` defines the kind (ADR 0016)
+    and as written otherwise, or when it does not read."""
     values: dict[str, Value] = {}
     across: dict[str, list[Value]] = {}
     for other_id, ir in irs.items():
         for claim in cast(list[Obj], ir["claims"]):
             if "value" not in claim:
                 continue
-            value = to_value(cast(Scalar, claim["value"]))
+            scalar = cast(Scalar, claim["value"])
+            try:
+                value = read_value(cast(str, claim.get("kind", "")), scalar, names)
+            except DeriveError:
+                value = to_value(scalar)
             claim_id = cast(str, claim["id"])
             values[f"{other_id}:{claim_id}"] = value
             across.setdefault(claim_id, []).append(value)
@@ -119,6 +127,10 @@ def check_document(
     claims = cast(list[Obj], ir["claims"])
     cycles = _cycles(claims)
     outcomes = []
+
+    def kind_renderer(kind: str, value: Scalar) -> str:
+        return _render(kind, value, names, renderer)
+
     for claim in claims:
         outcome = Outcome(
             claim=cast(str, claim["id"]),
@@ -126,7 +138,10 @@ def check_document(
             kind=cast(str, claim["kind"]),
             value=cast(Scalar | None, claim.get("value")),
         )
-        _check_shown(claim, document, renderer, outcome, structural)
+        readable = _readable(outcome, names)
+        _check_shown(
+            claim, document, kind_renderer if readable else None, outcome, structural
+        )
         evidence = cast(Obj, claim["evidence"])
         if outcome.type == "value":
             _check_value(evidence, sources, derive.Scope(None, scope, names), outcome)
@@ -193,10 +208,63 @@ def _text_at(document: model.Document, at: Obj) -> str:
     return node.text[start:end]
 
 
+def read_value(kind: str, value: Scalar, names: Names | None) -> Value:
+    """``value`` as its kind's type when a package in ``names`` defines the kind (ADR
+    0016), else as written; a ``DeriveError`` when it does not read as that type."""
+    defined = None if names is None else names.kinds.get(kind)
+    if defined is None:
+        return to_value(value)
+    number = isinstance(value, int) and not isinstance(value, bool)
+    return derive.value_from_json({defined.type: str(value) if number else value})
+
+
+def _render(
+    kind: str, value: Scalar, names: Names | None, fallback: KindRenderer
+) -> str:
+    """The text a document should show: the kind's renderer when a package defines one,
+    the value's own rendering when the kind has none, else ``fallback``."""
+    defined = None if names is None else names.kinds.get(kind)
+    if defined is None:
+        return fallback(kind, value)
+    read = read_value(kind, value, names)
+    if defined.render is None:
+        return render(read)
+    package, name = defined.render
+    result = derive.run(
+        {
+            "use": {"package": package, "name": name},
+            "args": {"value": derive.value_to_json(read)},
+        },
+        derive.Scope(names=names),
+    )
+    if not isinstance(result, str):
+        raise DeriveError("type", f"the renderer of {kind} gives no text")
+    return result
+
+
+def _readable(outcome: Outcome, names: Names | None) -> bool:
+    """Whether the claim's value reads as its kind's type; a failure when it does not."""
+    if outcome.value is None:
+        return True
+    try:
+        read_value(outcome.kind, outcome.value, names)
+    except DeriveError as error:
+        outcome.failures.append(
+            _fail(
+                "value",
+                "spec_or_mapping",
+                outcome,
+                f"the value does not read as its kind's type: {error}",
+            )
+        )
+        return False
+    return True
+
+
 def _check_shown(
     claim: Obj,
     document: model.Document,
-    renderer: KindRenderer,
+    renderer: KindRenderer | None,
     outcome: Outcome,
     structural: frozenset[str],
 ) -> None:
@@ -224,9 +292,20 @@ def _check_shown(
             )
         )
         return
-    if outcome.value is None:
+    if outcome.value is None or renderer is None:
         return
-    expected = renderer(outcome.kind, outcome.value)
+    try:
+        expected = renderer(outcome.kind, outcome.value)
+    except DeriveError as error:
+        outcome.failures.append(
+            _fail(
+                "derivation",
+                "spec_or_mapping",
+                outcome,
+                f"the kind's renderer does not run: {error}",
+            )
+        )
+        return
     if outcome.shown != expected:
         outcome.failures.append(
             _fail(

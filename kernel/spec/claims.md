@@ -33,11 +33,31 @@ null` is `core.claim.location`.
 
 A location that resolves to nothing is `core.claim.location`
 (`spec_or_mapping`). Otherwise the shown text must equal the claim's value
-**as its kind renders it**: the renderer is supplied by the library; the
-default renders text as itself, a flag as `true`/`false`, an integer as its
-digits. A mismatch is `core.claim.shown` (`spec_or_mapping`) with the
-expected and found texts. Claims with no value (`copied`, `embedded`) are only
-located.
+**as its kind renders it**. A claim's kind may be **defined** by the package
+of its document's type or by a package it imports (ADR 0016; `prelude.md`
+§10): a value type (`text`, `number`, `bool` or `date`) and optionally a
+renderer, a named derivation of the kind's package with one parameter,
+`value`. For a defined kind:
+
+- the claim's value is read as that type (an integer for a `number` as its
+  digits); a value that does not read is `core.claim.value`
+  (`spec_or_mapping`), and the shown text is then not compared;
+- the expected text is the renderer's result with the read value as its
+  argument, or, with no renderer, the read value rendered as §1 of
+  `prelude.md` renders values; a renderer that does not run, or gives
+  something other than text, is `core.claim.derivation` (`spec_or_mapping`).
+
+A kind nobody defines renders by the default: text as itself, a flag as
+`true`/`false`, an integer as its digits. A mismatch is `core.claim.shown`
+(`spec_or_mapping`) with the expected and found texts. Claims with no value
+(`copied`, `embedded`) are only located.
+
+A package defines kinds in its `kinds` blob: `{kind: {"type": ...,
+"render": name}}`, each kind's name beginning with its package's name and a
+dot. A kind outside its package's namespace, with another type or key, with
+a renderer that is not one of its package's derivations taking exactly
+`value`, or defined by two packages a type can see, is refused when the
+type's names are read (`core.verdict.library`).
 
 ## 2. Normalizations
 
@@ -93,7 +113,9 @@ A derivation sees every claim value in the bundle as a typed value (text as
 text, a flag as a bool, an integer as a number): its own document's claims by
 id, every document's claims as `doc:id`, and `*:id` as the list of that id's
 values across the set, in document order. Values are the IR's declared
-values; each is checked on its own, so no evaluation order is needed.
+values, each read as its kind's type when the expression's package or an
+import defines the kind (§1), and as written when none does or the value does
+not read; each is checked on its own, so no evaluation order is needed.
 
 A claim's **dependencies** are the claim references in its derivation,
 sorted. A derived claim whose derivation reaches itself through other

@@ -408,6 +408,37 @@ class Parts:
         ]
         return library, records
 
+    def with_kind(self, kind: Obj, render: Obj) -> Obj:
+        """The clean bundle with ``term_years`` of the kind ``example.years``, which the
+        example package defines as ``kind`` with the renderer ``render`` (ADR 0016)."""
+        schema = copy.deepcopy(self.schema_value)
+        cast(Obj, cast(Obj, schema["claims"])["term_years"])["kind"] = "example.years"
+        manifest = dict(self.example_manifest_value)
+        manifest["types"] = [
+            {**entry, "definition": self.b.add_json(schema)}
+            for entry in cast(list[Obj], manifest["types"])
+        ]
+        manifest["derivations"] = self.b.add_json({"years": render})
+        manifest["kinds"] = self.b.add_json({"example.years": kind})
+        address = self.b.add_json(manifest)
+        records = self.records()
+        records["signoffs"] = [
+            *(a for a in records["signoffs"] if a != self.example_approval),
+            self.b.add_json(self.approval("example", "0.1.0", address)),
+        ]
+
+        def change(claims: list[Obj]) -> None:
+            _claim(claims, "term_years")["kind"] = "example.years"
+
+        return self.bundle(
+            records,
+            library=[
+                {"package": "core", "version": "1.2.0", "manifest": self.core_manifest},
+                {"package": "example", "version": "0.1.0", "manifest": address},
+            ],
+            documents=[self.document(ir=self.mutated_ir(change))],
+        )
+
     def recited(self, file: str, document_text: str) -> str:
         """The clean attestation, citing another file and the whole of its last paragraph."""
         attestation = dict(self.attestation_value)
@@ -678,6 +709,35 @@ def final_without_verdict(p: Parts) -> Obj:
     return p.bundle(p.with_records(signoffs=[override]))
 
 
+DIGITS: Obj = {
+    "params": ["value"],
+    "body": {
+        "op": "core.format",
+        "args": [{"param": "value"}],
+        "opts": {"pattern": "{n}", "names": ["n"]},
+    },
+}
+
+
+def named_kind(p: Parts) -> Obj:
+    """ADR 0016: a kind the package defines, rendered by its own derivation."""
+    return p.with_kind({"type": "number", "render": "years"}, DIGITS)
+
+
+def kind_renders_otherwise(p: Parts) -> Obj:
+    """The kind's renderer writes the number in words; the document shows digits."""
+    words: Obj = {
+        "params": ["value"],
+        "body": {"op": "core.integer_words", "args": [{"param": "value"}]},
+    }
+    return p.with_kind({"type": "number", "render": "years"}, words)
+
+
+def kind_misread(p: Parts) -> Obj:
+    """The kind says its values are dates; 3 is not one."""
+    return p.with_kind({"type": "date"}, DIGITS)
+
+
 def unknown_set(p: Parts) -> Obj:
     return p.bundle(set_type="example.closing_set@0.1.0")
 
@@ -700,6 +760,9 @@ CASES: dict[str, Callable[[Parts], Obj]] = {
     "document_set": document_set,
     "set_members": set_members,
     "unknown_set": unknown_set,
+    "named_kind": named_kind,
+    "kind_renders_otherwise": kind_renders_otherwise,
+    "kind_misread": kind_misread,
     "final_without_verdict": final_without_verdict,
 }
 

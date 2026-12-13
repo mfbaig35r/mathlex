@@ -1,4 +1,5 @@
-"""Named derivations and library data (ADR 0016; ``kernel/spec/prelude.md`` §10).
+"""Named derivations, library data and kinds (ADR 0016; ``prelude.md`` §10,
+``claims.md`` §1).
 
 A package may name derivations (templates with parameters) and data (a list of
 dates, such as a holiday calendar). :func:`expand` replaces every citation in an
@@ -22,6 +23,8 @@ Obj = dict[str, Json]
 Ref = tuple[str, str]
 #: The most nodes (leaves and operations) one expanded expression may hold.
 MAX_NODES = 10_000
+#: The value types a kind may declare.
+KIND_TYPES = ("text", "number", "bool", "date")
 
 
 class NamesError(ValueError):
@@ -35,6 +38,15 @@ class Definition:
 
 
 @dataclass(frozen=True)
+class Kind:
+    """A claim kind a package defines: its value type, and the derivation (one
+    parameter, ``value``) that renders a value as the text a document shows."""
+
+    type: str
+    render: Ref | None = None
+
+
+@dataclass(frozen=True)
 class Names:
     """The names one expression may cite: ``package``'s own and its imports'."""
 
@@ -43,6 +55,7 @@ class Names:
     #: package -> the packages its names may cite: itself and its imports.
     visible: Mapping[str, frozenset[str]] = field(default_factory=dict)
     package: str = ""
+    kinds: Mapping[str, Kind] = field(default_factory=dict)
 
     @classmethod
     def read(
@@ -51,9 +64,11 @@ class Names:
         visible: Mapping[str, frozenset[str]],
         derivations: Mapping[str, Json],
         data: Mapping[str, Json],
+        kinds: Mapping[str, Json] | None = None,
     ) -> Names:
-        """Each package's derivations and data blobs; a malformed one, or derivations
-        that cite each other in a cycle, is a :class:`NamesError`."""
+        """Each package's derivations, data and kinds blobs; a malformed one,
+        derivations that cite each other in a cycle, or a kind defined twice, is a
+        :class:`NamesError`."""
         named: dict[Ref, Definition] = {}
         for owner, blob in derivations.items():
             for name, entry in _entries(blob, f"derivations of {owner}").items():
@@ -84,7 +99,13 @@ class Names:
                         raise NamesError(f"data {owner}:{name}: {error}") from error
                 values[owner, name] = cast(list[str], dates)
         _acyclic(named)
-        return cls(named, values, visible, package)
+        defined: dict[str, Kind] = {}
+        for owner, blob in (kinds or {}).items():
+            for kind, entry in _entries(blob, f"kinds of {owner}").items():
+                if kind in defined:
+                    raise NamesError(f"kind {kind} is defined twice")
+                defined[kind] = _kind(owner, kind, entry, named)
+        return cls(named, values, visible, package, defined)
 
 
 def expand(expression: Json, names: Names) -> Json:
@@ -175,6 +196,25 @@ class _Expansion:
         ):
             raise DeriveError("unknown_name", f"no {key} {owner}:{name} here", path)
         return owner, table[owner, name]
+
+
+def _kind(owner: str, kind: str, entry: Obj, named: Mapping[Ref, Definition]) -> Kind:
+    """A kind of ``owner``: in its namespace, a value type, and a renderer that is one
+    of its derivations taking ``value``."""
+    render = entry.get("render")
+    if (
+        not kind.startswith(f"{owner}.")
+        or entry.get("type") not in KIND_TYPES
+        or set(entry) - {"type", "render"}
+    ):
+        raise NamesError(f"kind {kind} of {owner}: in {owner}'s namespace, with a type")
+    if render is None:
+        return Kind(cast(str, entry["type"]))
+    if not isinstance(render, str) or named.get((owner, render)) is None:
+        raise NamesError(f"kind {kind}: render names a derivation of {owner}")
+    if named[owner, render].params != ("value",):
+        raise NamesError(f"kind {kind}: its renderer takes one parameter, value")
+    return Kind(cast(str, entry["type"]), (owner, render))
 
 
 def _entries(blob: Json, what: str) -> dict[str, Obj]:
