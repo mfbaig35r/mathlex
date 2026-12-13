@@ -21,6 +21,7 @@ from decimal import (
 )
 
 from mathlex_kernel.core.canonical import Json
+from mathlex_kernel.core.names import Names, expand
 from mathlex_kernel.core.prelude import OPERATIONS
 from mathlex_kernel.core.values import (
     DECIMAL,
@@ -42,6 +43,7 @@ __all__ = [
     "Value",
     "check",
     "evaluate",
+    "expand",
     "render",
     "run",
     "type_of",
@@ -59,13 +61,18 @@ LEAVES = ("quote", "claim", "number", "text", "bool", "date")
 
 
 class Scope:
-    """What an expression may refer to: the evidence quote and other claims' values."""
+    """What an expression may refer to: the evidence quote, other claims' values, and
+    the names it may cite (ADR 0016)."""
 
     def __init__(
-        self, quote: str | None = None, claims: Mapping[str, Value] | None = None
+        self,
+        quote: str | None = None,
+        claims: Mapping[str, Value] | None = None,
+        names: Names | None = None,
     ) -> None:
         self.quote = quote
         self.claims = dict(claims or {})
+        self.names = Names() if names is None else names
 
     def claim(self, reference: str, path: str) -> Value:
         if reference not in self.claims:
@@ -74,9 +81,10 @@ class Scope:
 
 
 def run(expression: Json, scope: Scope) -> Value:
-    """Type-check then evaluate."""
-    check(expression, scope)
-    return evaluate(expression, scope)
+    """Expand the names it cites, then type-check, then evaluate."""
+    expanded = expand(expression, scope.names)
+    check(expanded, scope)
+    return evaluate(expanded, scope)
 
 
 def check(expression: Json, scope: Scope, path: str = "") -> str:

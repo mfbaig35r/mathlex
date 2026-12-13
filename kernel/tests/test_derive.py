@@ -12,6 +12,7 @@ import pytest
 
 from mathlex_kernel.core import derive, prelude
 from mathlex_kernel.core.canonical import Json
+from mathlex_kernel.core.names import Names, NamesError
 
 VECTOR_FILES = sorted(
     (Path(__file__).resolve().parents[2] / "conformance" / "vectors" / "prelude").glob(
@@ -25,17 +26,34 @@ CASES: list[dict[str, Any]] = [
 ]
 
 
+def _names(case: dict[str, Any]) -> Names | None:
+    """prelude.md section 10: the names a case's expression may cite."""
+    if "names" not in case:
+        return None
+    names = case["names"]
+    return Names.read(
+        names["package"],
+        {package: frozenset(seen) for package, seen in names["see"].items()},
+        names["derivations"],
+        names["data"],
+    )
+
+
 def _scope(case: dict[str, Any]) -> derive.Scope:
     scope = case.get("scope", {})
     claims = {
         ref: derive.value_from_json(value)
         for ref, value in scope.get("claims", {}).items()
     }
-    return derive.Scope(scope.get("quote"), claims)
+    return derive.Scope(scope.get("quote"), claims, _names(case))
 
 
 @pytest.mark.parametrize("case", CASES, ids=[c["name"] for c in CASES])
 def test_vector(case: dict[str, Any]) -> None:
+    if case.get("refused"):
+        with pytest.raises(NamesError):
+            _names(case)
+        return
     scope = _scope(case)
     if "error" in case:
         with pytest.raises(derive.DeriveError) as info:
@@ -44,21 +62,23 @@ def test_vector(case: dict[str, Any]) -> None:
         if "path" in case:
             assert info.value.path == case["path"]
         return
-    declared = derive.check(case["expression"], scope)
-    value = derive.evaluate(case["expression"], scope)
+    expanded = derive.expand(case["expression"], scope.names)
+    declared = derive.check(expanded, scope)
+    value = derive.evaluate(expanded, scope)
     assert derive.value_to_json(value) == case["result"]
     assert derive.type_of(value) == declared or (
         declared.startswith("list:") and value == []
     )
 
 
-def test_every_case_is_a_result_or_an_error_not_both() -> None:
+def test_every_case_is_a_result_an_error_or_refused_names() -> None:
     for case in CASES:
-        assert ("result" in case) != ("error" in case), case["name"]
+        outcomes = [key for key in ("result", "error", "refused") if key in case]
+        assert len(outcomes) == 1, case["name"]
 
 
 def test_vector_files_exist() -> None:
-    assert [p.name for p in VECTOR_FILES] == ["part1.json", "part2.json"]
+    assert [p.name for p in VECTOR_FILES] == ["part1.json", "part2.json", "part3.json"]
 
 
 def test_every_prelude_operation_has_a_vector() -> None:
@@ -75,7 +95,7 @@ def test_every_prelude_operation_has_a_vector() -> None:
                 walk(child)
 
     for case in CASES:
-        walk(case["expression"])
+        walk(case.get("expression"))
     assert set(derive.OPERATIONS) <= used, sorted(set(derive.OPERATIONS) - used)
 
 

@@ -237,9 +237,61 @@
           }
         },
         {
+          "description": "A named derivation cited by package and name, with an expression for each of its parameters; expanded before checking (ADR 0016).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "use",
+            "args"
+          ],
+          "properties": {
+            "use": {
+              "$ref": "#/$defs/name_ref"
+            },
+            "args": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/expression"
+              }
+            }
+          }
+        },
+        {
+          "description": "A parameter of the named derivation this expression is the body of (ADR 0016).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "param"
+          ],
+          "properties": {
+            "param": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
           "$ref": "#/$defs/operation"
         }
       ]
+    },
+    "name_ref": {
+      "description": "A named derivation or datum: the package that names it and its name there (ADR 0016).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "package",
+        "name"
+      ],
+      "properties": {
+        "package": {
+          "$ref": "#/$defs/dotted_name"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
     },
     "operation": {
       "type": "object",
@@ -261,7 +313,24 @@
         "opts": {
           "type": "object",
           "additionalProperties": {
-            "$ref": "#/$defs/scalar"
+            "oneOf": [
+              {
+                "$ref": "#/$defs/scalar"
+              },
+              {
+                "description": "Named library data, such as a holiday calendar, where the operation takes it (ADR 0016).",
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "data"
+                ],
+                "properties": {
+                  "data": {
+                    "$ref": "#/$defs/name_ref"
+                  }
+                }
+              }
+            ]
           }
         }
       }

@@ -18,6 +18,7 @@ from typing import cast
 from mathlex_kernel.core import derive
 from mathlex_kernel.core.canonical import Json
 from mathlex_kernel.core.failures import Failure
+from mathlex_kernel.core.names import Names
 from mathlex_kernel.core.values import DeriveError, Value
 
 Obj = dict[str, Json]
@@ -185,12 +186,15 @@ def check_schema(ir: Obj, schema: TypeSchema) -> list[Failure]:
 # --------------------------------------------------------------------------
 
 
-def check_rules(rules: tuple[Rule, ...], scope: Mapping[str, Value]) -> list[Failure]:
-    """Every rule evaluates to true over the scope; anything else is a failure."""
+def check_rules(
+    rules: tuple[Rule, ...], scope: Mapping[str, Value], names: Names | None = None
+) -> list[Failure]:
+    """Every rule evaluates to true over the scope; anything else is a failure. A rule
+    may cite the ``names`` its package can see (ADR 0016)."""
     failures: list[Failure] = []
     for rule in rules:
         try:
-            result = derive.run(rule.holds, derive.Scope(None, scope))
+            result = derive.run(rule.holds, derive.Scope(None, scope, names))
         except DeriveError as error:
             failures.append(
                 _fail(

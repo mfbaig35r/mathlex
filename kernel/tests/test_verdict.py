@@ -357,6 +357,82 @@ def test_a_type_definition_that_does_not_load(tmp_path: Path) -> None:
     assert _codes(cast(list[Obj], document["failures"])) == ["core.verdict.library"]
 
 
+def _named(tmp_path: Path, derivations: Obj, at_most: str) -> Obj:
+    """The clean bundle with the example package naming ``derivations`` and a calendar,
+    and its rule citing ``at-most`` instead of writing the comparison out (ADR 0016)."""
+    parts = Parts()
+    schema = dict(parts.schema_value)
+    schema["rules"] = [
+        {
+            "id": "example.term-at-most",
+            "holds": {
+                "use": {"package": "example", "name": "at-most"},
+                "args": {"n": {"number": at_most}},
+            },
+            "explain": "The confidentiality term is at most the named number of years.",
+        }
+    ]
+    manifest = dict(parts.example_manifest_value)
+    manifest["types"] = [
+        {**entry, "definition": parts.b.add_json(schema)}
+        for entry in cast(list[Obj], manifest["types"])
+    ]
+    manifest["derivations"] = parts.b.add_json(derivations)
+    manifest["data"] = parts.b.add_json(
+        {"holidays": {"type": "dates", "value": ["2026-12-25"]}}
+    )
+    address = parts.b.add_json(manifest)
+    records = parts.records()
+    records["signoffs"] = [
+        a
+        for a in records["signoffs"]
+        if a != parts.example_approval  # the approval of the old manifest
+    ] + [parts.b.add_json(parts.approval("example", "0.1.0", address))]
+    library: list[Json] = [
+        {"package": "core", "version": "1.2.0", "manifest": parts.core_manifest},
+        {"package": "example", "version": "0.1.0", "manifest": address},
+    ]
+    parts.b.write(tmp_path, parts.bundle(records, library=library))
+    return cast(list[Obj], cast(Obj, check.check(tmp_path).verdict)["documents"])[0]
+
+
+AT_MOST: Obj = {
+    "at-most": {
+        "params": ["n"],
+        "body": {"op": "core.le", "args": [{"claim": "term_years"}, {"param": "n"}]},
+    }
+}
+
+
+def test_a_rule_may_cite_a_name_its_package_defines(tmp_path: Path) -> None:
+    """ADR 0016: the cited rule checks exactly as the rule written out did."""
+    clean = _document("clean")
+    named = _named(tmp_path / "three", AT_MOST, "3")
+    assert named["status"] == clean["status"] == "final_eligible"
+    assert named["failures"] == []
+    assert _levels(named) == _levels(clean)
+    tighter = _named(tmp_path / "one", AT_MOST, "1")
+    assert _codes(cast(list[Obj], tighter["failures"])) == ["core.rule.false"]
+
+
+def test_names_that_cite_each_other_in_a_cycle_do_not_load(tmp_path: Path) -> None:
+    cycle: Obj = {
+        **AT_MOST,
+        "a": {
+            "params": [],
+            "body": {"use": {"package": "example", "name": "b"}, "args": {}},
+        },
+        "b": {
+            "params": [],
+            "body": {"use": {"package": "example", "name": "a"}, "args": {}},
+        },
+    }
+    document = _named(tmp_path, cycle, "3")
+    assert _codes(cast(list[Obj], document["failures"])) == ["core.verdict.library"]
+    message = cast(list[Obj], document["failures"])[0]["message"]
+    assert "example:a -> example:b -> example:a" in cast(str, message)
+
+
 def test_a_form_that_does_not_read(tmp_path: Path) -> None:
     parts = Parts()
     manifest = dict(parts.example_manifest_value)

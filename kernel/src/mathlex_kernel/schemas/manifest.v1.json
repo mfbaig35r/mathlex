@@ -36,6 +36,14 @@
         "$ref": "#/$defs/owner"
       }
     },
+    "derivations": {
+      "description": "Optional. A blob of the derivations this package names: {name: {params: [...], body: expression}}, cited as {use: {package, name}, args} by this package and its importers (ADR 0016).",
+      "$ref": "urn:mathlex:schemas:common:1#/$defs/hash"
+    },
+    "data": {
+      "description": "Optional. A blob of the data this package names: {name: {type: \"dates\", value: [ISO dates]}}, cited as {data: {package, name}} where an operation takes it (ADR 0016).",
+      "$ref": "urn:mathlex:schemas:common:1#/$defs/hash"
+    },
     "types": {
       "description": "The document types this package defines, each at the package's version: a document of type <name>@<version> is checked against the definition (claims, obligations, rules), the policy and, when given, the approved form with its form spec. Blobs are in the bundle like any other.",
       "type": "array",

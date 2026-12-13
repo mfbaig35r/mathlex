@@ -29,9 +29,17 @@ manifest has that version and a `types` entry with that name (the
 `manifest` schema). The entry names the type's **definition** blob (its schema and rules,
 `schema-rules.md` §1), and optionally its **form** blob with the reader to
 read it and its **form spec** blob (`forms.md`). The manifest may name the
-package's **policy** blob (`records.md` §3) and `sets` entries for
-document-set types, whose definition holds only rules. The bundle stage reads
-these blobs like any other; a missing or mismatched one is fatal there.
+package's **policy** blob (`records.md` §3), its **derivations** and
+**data** blobs (`prelude.md` §10), and `sets` entries for document-set types,
+whose definition holds only rules. The bundle stage reads these blobs like
+any other; a missing or mismatched one is fatal there.
+
+Every expression of a type or set type (its claims' derivations and its
+rules) may cite the names of the type's package and of the packages it
+imports, transitively (`prelude.md` §10). Those names are read when the type
+is loaded: a malformed derivations or data blob, or derivations that cite
+each other in a cycle, is `core.verdict.library` like any definition that
+does not load.
 
 A type no listed package defines is `core.verdict.unknown_type`
 (`spec_or_mapping`) on the document, which is then Draft; its claims are

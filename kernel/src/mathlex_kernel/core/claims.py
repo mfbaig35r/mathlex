@@ -21,6 +21,7 @@ from typing import cast
 from mathlex_kernel.core import derive, model
 from mathlex_kernel.core.canonical import Json
 from mathlex_kernel.core.failures import Failure
+from mathlex_kernel.core.names import Names
 from mathlex_kernel.core.prelude import UPPER_TO_LOWER
 from mathlex_kernel.core.values import DeriveError, Value, render
 
@@ -111,6 +112,7 @@ def check_document(
     scope: Mapping[str, Value],
     renderer: KindRenderer = default_renderer,
     structural: frozenset[str] = frozenset(),
+    names: Names | None = None,
 ) -> list[Outcome]:
     """Locate and check every claim of one document. Never raises. ``structural`` names
     the claims the type's form lets govern a section or row; only they may be unlocated."""
@@ -127,9 +129,9 @@ def check_document(
         _check_shown(claim, document, renderer, outcome, structural)
         evidence = cast(Obj, claim["evidence"])
         if outcome.type == "value":
-            _check_value(evidence, sources, scope, outcome)
+            _check_value(evidence, sources, derive.Scope(None, scope, names), outcome)
         elif outcome.type == "derived":
-            _check_derived(evidence, scope, outcome)
+            _check_derived(evidence, derive.Scope(None, scope, names), outcome)
         elif outcome.type == "copied":
             _check_copied(evidence, document, claim, sources, outcome)
         elif outcome.type == "embedded":
@@ -274,7 +276,7 @@ def _source_node(
 def _check_value(
     evidence: Obj,
     sources: Mapping[str, model.Document],
-    scope: Mapping[str, Value],
+    scope: derive.Scope,
     outcome: Outcome,
 ) -> None:
     located = _source_node(evidence, "locator", sources, outcome)
@@ -326,7 +328,7 @@ def _check_value(
                 )
             )
         return
-    _run_derivation(derivation, derive.Scope(quote, scope), outcome)
+    _run_derivation(derivation, derive.Scope(quote, scope.claims, scope.names), outcome)
 
 
 def _span(node: model.Node | model.CellValue, start: int, end: int | None) -> str:
@@ -340,8 +342,8 @@ def _span(node: model.Node | model.CellValue, start: int, end: int | None) -> st
     return node.text[start:end]
 
 
-def _check_derived(evidence: Obj, scope: Mapping[str, Value], outcome: Outcome) -> None:
-    _run_derivation(evidence["derivation"], derive.Scope(None, scope), outcome)
+def _check_derived(evidence: Obj, scope: derive.Scope, outcome: Outcome) -> None:
+    _run_derivation(evidence["derivation"], scope, outcome)
 
 
 def _run_derivation(derivation: Json, scope: derive.Scope, outcome: Outcome) -> None:

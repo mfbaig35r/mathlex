@@ -175,7 +175,7 @@ def _numbers_or_list(types: list[str], opts: Opts, path: str) -> str:
 
 def _mode(opts: Opts, path: str) -> str:
     mode = opts.get("mode", "half_even")
-    if mode not in MODES:
+    if not isinstance(mode, str) or mode not in MODES:
         raise DeriveError(
             "option", f"mode must be half_even or half_up, not {mode!r}", path
         )

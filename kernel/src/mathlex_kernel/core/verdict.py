@@ -30,6 +30,7 @@ from mathlex_kernel.core import (
 )
 from mathlex_kernel.core.canonical import CanonicalError, Json
 from mathlex_kernel.core.failures import Failure
+from mathlex_kernel.core.names import Names
 
 Obj = dict[str, Json]
 Reader = Callable[[bytes], model.Document]
@@ -76,6 +77,8 @@ class TypeDef:
     spec: forms.FormSpec | None = None
     presentation: presentation.Spec = field(default_factory=presentation.Spec)
     terms: terms.Spec = field(default_factory=terms.Spec)
+    #: The derivations and data its package and imports name (ADR 0016).
+    names: Names = field(default_factory=Names)
 
 
 @dataclass
@@ -269,6 +272,7 @@ def _load_type(
                 canonical.loads(blobs[cast(str, policy_address)])
             )
         )
+        names = _names(run, package)
         form = spec = None
         if "form" in entry:
             spec = forms.FormSpec.from_json(
@@ -291,7 +295,27 @@ def _load_type(
             )
         )
         return None
-    return TypeDef(package, schema, policy, form, spec, looks, named)
+    return TypeDef(package, schema, policy, form, spec, looks, named, names)
+
+
+def _names(run: Run, package: str) -> Names:
+    """The names ``package`` and its imports define, each visible to its importers."""
+    manifests, blobs = run.verified.manifests, run.verified.blobs
+    closure = _closure(manifests, package)
+
+    def blobs_of(key: str) -> dict[str, Json]:
+        return {
+            p: canonical.loads(blobs[cast(str, manifests[p][key])])
+            for p in closure
+            if key in manifests[p]
+        }
+
+    return Names.read(
+        package,
+        {p: frozenset(_closure(manifests, p)) for p in closure},
+        blobs_of("derivations"),
+        blobs_of("data"),
+    )
 
 
 def _statuses(run: Run, policy: records.Policy, key: str) -> dict[str, records.Status]:
@@ -369,7 +393,12 @@ def _document(run: Run, entry: Obj) -> Obj:
             else ()
         )
         outcomes = claims.check_document(
-            ir, document, run.sources, scope, structural=structural
+            ir,
+            document,
+            run.sources,
+            scope,
+            structural=structural,
+            names=None if typedef is None else typedef.names,
         )
 
     if typedef is not None:
@@ -389,7 +418,7 @@ def _document(run: Run, entry: Obj) -> Obj:
             )
             caps["*"] = "Assumed"
         failures.extend(rules.check_schema(ir, typedef.schema))
-        failures.extend(rules.check_rules(typedef.schema.rules, scope))
+        failures.extend(rules.check_rules(typedef.schema.rules, scope, typedef.names))
         if document is not None:
             failures.extend(presentation.check(document, typedef.presentation))
             failures.extend(terms.check(document, typedef.terms))
@@ -668,7 +697,9 @@ def _set(run: Run, set_type: str, document_statuses: list[str]) -> Obj:
         failures.extend(rules.check_members(setdef.schema.members, types))
         failures.extend(
             rules.check_rules(
-                setdef.schema.rules, claims.scope_values(run.verified.irs, "")
+                setdef.schema.rules,
+                claims.scope_values(run.verified.irs, ""),
+                setdef.names,
             )
         )
     final = not failures and all(

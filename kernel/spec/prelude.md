@@ -170,10 +170,69 @@ parsing.
 | `core.present` | 1 text | true when the text is not empty after trimming ASCII whitespace |
 | `core.absent` | 1 text | the opposite |
 
-## 10. Vectors
+## 10. Named derivations and data
 
-`conformance/vectors/prelude/part1.json` (sections 3 to 6) and `part2.json` (sections 7
-to 9) hold cases with a `name`, an `expression`, an optional `scope` (`quote`
+ADR 0016. A library package may name **derivations** and **data**, and an
+expression may cite them. Citations are replaced before anything is checked
+(**expansion**), so §2 to §9 only ever see ordinary trees.
+
+**Definitions.** A package's `derivations` blob is an object of named
+entries, each `{"params": [...], "body": expression}` with distinct,
+non-empty parameter names. Its `data` blob is an object of named entries,
+each `{"type": "dates", "value": [...]}`, every value an ISO calendar date.
+A malformed blob is refused when the package's names are read, as is a set
+of derivations that cite each other in a cycle (one citing itself
+included). Names are local to their package: `money-in-words` in `core` is
+cited as `{"package": "core", "name": "money-in-words"}`.
+
+**Visibility.** An expression of a document type, set type or rule may cite
+the names of the package that defines it and of the packages that package
+imports, transitively. A named body may cite the names its own package can
+see, not those of whoever cites it.
+
+**Expansion.** Depth first, left to right:
+
+| Expression | Becomes |
+|---|---|
+| `{"use": {"package", "name"}, "args": {param: expression}}` | each argument expanded where it is written, in the order the definition lists its parameters; then the definition's body expanded with each `{"param": p}` replaced by argument `p` |
+| `{"param": p}` | the argument bound to `p` by the citation whose body this is |
+| an operation | itself, with its arguments expanded and each option written `{"data": {"package", "name"}}` replaced by that datum's list of dates |
+| any other leaf | itself |
+
+Errors, found before evaluation like those of §2, each at a JSON pointer:
+
+| Code | When |
+|---|---|
+| `unknown_name` | a citation names a package the citing package cannot see, or a name that package does not define |
+| `args` | a `use` has a key other than `use` and `args`, or its arguments are not exactly the definition's parameters |
+| `param` | a `param` outside a named body, naming a parameter its body does not declare, or with another key |
+| `too_large` | the expansion would hold more than **10,000 nodes** |
+| `syntax` | a `use` or `data` reference that is not exactly a package and a name, or a `data` option with another key |
+
+A `use` is read in this order: its reference (`syntax`, then
+`unknown_name`), its keys and arguments (`args`), each argument, the body.
+A node is a leaf or an operation of the expanded tree, and the count is
+checked as expansion proceeds. An argument's nodes count while it is
+expanded; once the body begins they count again only where its parameter is
+substituted, once per occurrence, so an argument the body never uses adds
+nothing to the result (an error inside it is still an error). Pointers
+inside a named body continue from the citation's own pointer, and pointers
+after expansion point into the expanded tree. An expression with no citation expands to itself, so
+every earlier vector and verdict is unchanged.
+
+Data are cited as option values: every option written as a `data` citation
+is replaced by its list of dates, and the operation's own option check then
+judges it, so only an option that takes a list of dates
+(`core.add_business_days`'s `calendar`) accepts one; anywhere else it is
+`option`. A `data` citation in place of an expression is no expression
+(`syntax`).
+
+## 11. Vectors
+
+`conformance/vectors/prelude/part1.json` (sections 3 to 6), `part2.json` (sections 7
+to 9) and `part3.json` (section 10, each case adding `names`: the citing
+`package`, the packages each one may `see`, and each package's
+`derivations` and `data`) hold cases with a `name`, an `expression`, an optional `scope` (`quote`
 text and `claims` as a map of reference to typed value), and either `result`
 (a typed value) or `error` (a code). Error cases may also give `path`, the
 JSON pointer the error must name. A kernel passes when checking and
