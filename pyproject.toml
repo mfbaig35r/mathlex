@@ -89,7 +89,7 @@ filterwarnings = ["error"]
 
 [tool.coverage.run]
 branch = true
-source = ["mathlex_kernel"]
+source = ["mathlex_kernel", "mathlex_service"]
 
 [tool.coverage.report]
 show_missing = true

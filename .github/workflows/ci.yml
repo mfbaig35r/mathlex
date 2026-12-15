@@ -62,7 +62,15 @@ jobs:
           version: ${{ env.UV_VERSION }}
           enable-cache: true
       - run: uv sync --locked --all-packages
+      # The service's tests make a throwaway PostgreSQL with initdb and pg_ctl;
+      # the gate fails, rather than skips, without one.
+      - if: runner.os == 'Linux'
+        run: echo "$(ls -d /usr/lib/postgresql/*/bin | sort -V | tail -1)" >> "$GITHUB_PATH"
+      - if: runner.os == 'Windows'
+        run: echo "$env:PGBIN" >> $env:GITHUB_PATH
       - run: uv run --no-sync pytest
+        env:
+          MATHLEX_REQUIRE_POSTGRES: "1"
 
   audit:
     name: Dependency audit
