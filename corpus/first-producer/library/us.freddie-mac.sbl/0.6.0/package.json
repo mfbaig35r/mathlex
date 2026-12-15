@@ -1,0 +1,26 @@
+{
+  "package": "us.freddie-mac.sbl",
+  "version": "0.6.0",
+  "imports": [
+    {
+      "package": "core",
+      "version": "2.0.0"
+    }
+  ],
+  "policy": "policy.json",
+  "types": [
+    {
+      "name": "us.freddie-mac.sbl.loan-agreement",
+      "definition": "types/loan-agreement/definition.json",
+      "form": "types/loan-agreement/form.docx",
+      "form_media_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "form_spec": "types/loan-agreement/form_spec.json"
+    }
+  ],
+  "sets": [
+    {
+      "name": "us.freddie-mac.sbl.portfolio",
+      "definition": "sets/portfolio/definition.json"
+    }
+  ]
+}

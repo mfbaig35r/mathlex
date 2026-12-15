@@ -1,0 +1,1 @@
+{"core.address":{"type":"text"},"core.date":{"render":"long-date","type":"date"},"core.entity.type":{"type":"text"},"core.flag":{"type":"bool"},"core.integer":{"type":"number"},"core.money.usd":{"render":"usd","type":"number"},"core.option":{"type":"text"},"core.party.name":{"type":"text"},"core.percent":{"render":"percent","type":"number"},"core.text":{"type":"text"}}

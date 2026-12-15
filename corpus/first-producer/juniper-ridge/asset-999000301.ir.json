@@ -137,6 +137,17 @@
         "anchor": "tag:effective_date"
       },
       "evidence": {
+        "derivation": {
+          "args": [
+            {
+              "quote": true
+            }
+          ],
+          "op": "core.parse_date",
+          "opts": {
+            "pattern": "long"
+          }
+        },
         "locator": {
           "path": [
             "body",
@@ -157,7 +168,7 @@
       "id": "effective_date",
       "kind": "core.date",
       "type": "value",
-      "value": "December 1, 2026"
+      "value": "2026-12-01"
     },
     {
       "at": null,
@@ -366,6 +377,17 @@
         "anchor": "tag:repairs.1.completion_date"
       },
       "evidence": {
+        "derivation": {
+          "args": [
+            {
+              "quote": true
+            }
+          ],
+          "op": "core.parse_date",
+          "opts": {
+            "pattern": "long"
+          }
+        },
         "locator": {
           "path": [
             "body",
@@ -386,7 +408,7 @@
       "id": "repairs[0].completion_date",
       "kind": "core.date",
       "type": "value",
-      "value": "June 1, 2027"
+      "value": "2027-06-01"
     },
     {
       "at": {
@@ -420,6 +442,14 @@
         "anchor": "tag:repairs.1.estimated_cost"
       },
       "evidence": {
+        "derivation": {
+          "args": [
+            {
+              "quote": true
+            }
+          ],
+          "op": "core.number"
+        },
         "locator": {
           "path": [
             "body",
@@ -440,7 +470,7 @@
       "id": "repairs[0].estimated_cost",
       "kind": "core.money.usd",
       "type": "value",
-      "value": "$64,000.00"
+      "value": "64000.00"
     },
     {
       "at": {
@@ -452,7 +482,7 @@
       "id": "repairs[0].maximum_cost",
       "kind": "core.money.usd",
       "type": "assumed",
-      "value": "$80,000.00"
+      "value": "80000.00"
     },
     {
       "at": null,
@@ -471,6 +501,17 @@
         "anchor": "tag:repairs.2.completion_date"
       },
       "evidence": {
+        "derivation": {
+          "args": [
+            {
+              "quote": true
+            }
+          ],
+          "op": "core.parse_date",
+          "opts": {
+            "pattern": "long"
+          }
+        },
         "locator": {
           "path": [
             "body",
@@ -491,7 +532,7 @@
       "id": "repairs[1].completion_date",
       "kind": "core.date",
       "type": "value",
-      "value": "March 1, 2027"
+      "value": "2027-03-01"
     },
     {
       "at": {
@@ -525,6 +566,14 @@
         "anchor": "tag:repairs.2.estimated_cost"
       },
       "evidence": {
+        "derivation": {
+          "args": [
+            {
+              "quote": true
+            }
+          ],
+          "op": "core.number"
+        },
         "locator": {
           "path": [
             "body",
@@ -545,7 +594,7 @@
       "id": "repairs[1].estimated_cost",
       "kind": "core.money.usd",
       "type": "value",
-      "value": "$18,500.00"
+      "value": "18500.00"
     },
     {
       "at": {
@@ -557,7 +606,7 @@
       "id": "repairs[1].maximum_cost",
       "kind": "core.money.usd",
       "type": "assumed",
-      "value": "$23,125.00"
+      "value": "23125.00"
     },
     {
       "at": null,
@@ -576,6 +625,17 @@
         "anchor": "tag:repairs.3.completion_date"
       },
       "evidence": {
+        "derivation": {
+          "args": [
+            {
+              "quote": true
+            }
+          ],
+          "op": "core.parse_date",
+          "opts": {
+            "pattern": "long"
+          }
+        },
         "locator": {
           "path": [
             "body",
@@ -596,7 +656,7 @@
       "id": "repairs[2].completion_date",
       "kind": "core.date",
       "type": "value",
-      "value": "February 1, 2027"
+      "value": "2027-02-01"
     },
     {
       "at": {
@@ -630,6 +690,14 @@
         "anchor": "tag:repairs.3.estimated_cost"
       },
       "evidence": {
+        "derivation": {
+          "args": [
+            {
+              "quote": true
+            }
+          ],
+          "op": "core.number"
+        },
         "locator": {
           "path": [
             "body",
@@ -650,7 +718,7 @@
       "id": "repairs[2].estimated_cost",
       "kind": "core.money.usd",
       "type": "value",
-      "value": "$7,240.00"
+      "value": "7240.00"
     },
     {
       "at": {
@@ -662,7 +730,7 @@
       "id": "repairs[2].maximum_cost",
       "kind": "core.money.usd",
       "type": "assumed",
-      "value": "$9,050.00"
+      "value": "9050.00"
     },
     {
       "at": null,
@@ -962,7 +1030,7 @@
       "value": "[INSERT SCHEDULE 4 PREPAYMENT PREMIUM FOR APPLICABLE INTEREST RATE TYPE]"
     }
   ],
-  "document_type": "us.fannie-mae.form-6001nr.loan-and-security-agreement@0.3.0",
+  "document_type": "us.fannie-mae.form-6001nr.loan-and-security-agreement@0.4.0",
   "ir": "1",
   "producer": {
     "name": "generic",

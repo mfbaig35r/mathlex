@@ -6,7 +6,7 @@
       "id": "asset-999000301",
       "ir": "asset-999000301.ir.json",
       "media_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-      "type": "us.fannie-mae.form-6001nr.loan-and-security-agreement@0.3.0"
+      "type": "us.fannie-mae.form-6001nr.loan-and-security-agreement@0.4.0"
     }
   ],
   "library": "../library",

@@ -10,7 +10,7 @@
       "id": "additional_capital_replacements_completion_days",
       "kind": "core.integer",
       "type": "assumed",
-      "value": "___"
+      "value": null
     },
     {
       "at": {
@@ -265,7 +265,7 @@
         "source": "@file:commitment-letter.docx"
       },
       "id": "base_recourse_percent",
-      "kind": "core.percent",
+      "kind": "core.text",
       "type": "value",
       "value": "0%"
     },
@@ -829,7 +829,7 @@
       "id": "capital_replacement_one_time_deposit",
       "kind": "core.money.usd",
       "type": "assumed",
-      "value": "$__________"
+      "value": null
     },
     {
       "at": {
@@ -848,6 +848,17 @@
         "anchor": "tag:effective_date"
       },
       "evidence": {
+        "derivation": {
+          "args": [
+            {
+              "quote": true
+            }
+          ],
+          "op": "core.parse_date",
+          "opts": {
+            "pattern": "long"
+          }
+        },
         "locator": {
           "path": [
             "body",
@@ -868,7 +879,7 @@
       "id": "effective_date",
       "kind": "core.date",
       "type": "value",
-      "value": "November 18, 2026"
+      "value": "2026-11-18"
     },
     {
       "at": {
@@ -1212,10 +1223,15 @@
         "derivation": {
           "args": [
             {
-              "quote": true
+              "args": [
+                {
+                  "quote": true
+                }
+              ],
+              "op": "core.money"
             }
           ],
-          "op": "core.money"
+          "op": "core.number"
         },
         "locator": {
           "path": [
@@ -1233,7 +1249,7 @@
       "id": "loan_amount",
       "kind": "core.money.usd",
       "type": "value",
-      "value": "$1,575,000.00"
+      "value": "1575000.00"
     },
     {
       "at": {
@@ -1867,10 +1883,15 @@
         "derivation": {
           "args": [
             {
-              "quote": true
+              "args": [
+                {
+                  "quote": true
+                }
+              ],
+              "op": "core.money"
             }
           ],
-          "op": "core.money"
+          "op": "core.number"
         },
         "locator": {
           "path": [
@@ -1888,7 +1909,7 @@
       "id": "priority_repairs_one_time_deposit",
       "kind": "core.money.usd",
       "type": "value",
-      "value": "$31,187.50"
+      "value": "31187.50"
     },
     {
       "at": {
@@ -2641,10 +2662,15 @@
         "derivation": {
           "args": [
             {
-              "quote": true
+              "args": [
+                {
+                  "quote": true
+                }
+              ],
+              "op": "core.money"
             }
           ],
-          "op": "core.money"
+          "op": "core.number"
         },
         "locator": {
           "path": [
@@ -2662,7 +2688,7 @@
       "id": "repairs[0].cost",
       "kind": "core.money.usd",
       "type": "value",
-      "value": "$21,750.00"
+      "value": "21750.00"
     },
     {
       "at": {
@@ -2744,7 +2770,7 @@
       "id": "repairs[9].cost",
       "kind": "core.money.usd",
       "type": "assumed",
-      "value": "$"
+      "value": null
     },
     {
       "at": {
@@ -2804,7 +2830,7 @@
       "id": "repairs[10].cost",
       "kind": "core.money.usd",
       "type": "assumed",
-      "value": "$"
+      "value": null
     },
     {
       "at": {
@@ -2996,10 +3022,15 @@
         "derivation": {
           "args": [
             {
-              "quote": true
+              "args": [
+                {
+                  "quote": true
+                }
+              ],
+              "op": "core.money"
             }
           ],
-          "op": "core.money"
+          "op": "core.number"
         },
         "locator": {
           "path": [
@@ -3017,7 +3048,7 @@
       "id": "repairs[1].cost",
       "kind": "core.money.usd",
       "type": "value",
-      "value": "$3,200.00"
+      "value": "3200.00"
     },
     {
       "at": {
@@ -3099,7 +3130,7 @@
       "id": "repairs[2].cost",
       "kind": "core.money.usd",
       "type": "assumed",
-      "value": "$"
+      "value": null
     },
     {
       "at": {
@@ -3159,7 +3190,7 @@
       "id": "repairs[3].cost",
       "kind": "core.money.usd",
       "type": "assumed",
-      "value": "$"
+      "value": null
     },
     {
       "at": {
@@ -3219,7 +3250,7 @@
       "id": "repairs[4].cost",
       "kind": "core.money.usd",
       "type": "assumed",
-      "value": "$"
+      "value": null
     },
     {
       "at": {
@@ -3279,7 +3310,7 @@
       "id": "repairs[5].cost",
       "kind": "core.money.usd",
       "type": "assumed",
-      "value": "$"
+      "value": null
     },
     {
       "at": {
@@ -3339,7 +3370,7 @@
       "id": "repairs[6].cost",
       "kind": "core.money.usd",
       "type": "assumed",
-      "value": "$"
+      "value": null
     },
     {
       "at": {
@@ -3399,7 +3430,7 @@
       "id": "repairs[7].cost",
       "kind": "core.money.usd",
       "type": "assumed",
-      "value": "$"
+      "value": null
     },
     {
       "at": {
@@ -3459,7 +3490,7 @@
       "id": "repairs[8].cost",
       "kind": "core.money.usd",
       "type": "assumed",
-      "value": "$"
+      "value": null
     },
     {
       "at": {
@@ -3651,10 +3682,15 @@
         "derivation": {
           "args": [
             {
-              "quote": true
+              "args": [
+                {
+                  "quote": true
+                }
+              ],
+              "op": "core.money"
             }
           ],
-          "op": "core.money"
+          "op": "core.number"
         },
         "locator": {
           "path": [
@@ -3672,7 +3708,7 @@
       "id": "replacement_reserve_monthly_deposit",
       "kind": "core.money.usd",
       "type": "value",
-      "value": "$2,750.00"
+      "value": "2750.00"
     },
     {
       "at": {
@@ -3708,7 +3744,7 @@
       "id": "special_purpose_reserve_deposit",
       "kind": "core.money.usd",
       "type": "assumed",
-      "value": "$________"
+      "value": null
     },
     {
       "at": {
@@ -3732,7 +3768,7 @@
       "id": "special_purpose_reserve_termination_days",
       "kind": "core.integer",
       "type": "assumed",
-      "value": "___"
+      "value": null
     },
     {
       "at": {
@@ -3893,7 +3929,7 @@
       "value": "☐"
     }
   ],
-  "document_type": "us.freddie-mac.sbl.loan-agreement@0.5.0",
+  "document_type": "us.freddie-mac.sbl.loan-agreement@0.6.0",
   "ir": "1",
   "producer": {
     "name": "generic",
