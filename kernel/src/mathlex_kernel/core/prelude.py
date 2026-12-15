@@ -622,6 +622,24 @@ def _percent(values: list[Value], opts: Opts, path: str) -> Value:
     return f"{format(rate, 'f')}%"
 
 
+def _check_number(types: list[str], opts: Opts, path: str) -> str:
+    _number_or_text(types, opts, path)
+    _bool_option(opts, "percent", path, False)
+    return "number"
+
+
+def _number(values: list[Value], opts: Opts, path: str) -> Value:
+    """The number a text denotes, decimals kept; with ``percent``, a text ending in
+    ``%`` as the fraction it denotes. A number is returned as it is."""
+    value = values[0]
+    if not _bool_option(opts, "percent", path, False) or isinstance(value, Decimal):
+        return _parse_number(value, path)
+    text = str(value).strip(WHITESPACE)
+    if not text.endswith("%"):
+        raise DeriveError("parse", f"{text!r} is not a percentage", path)
+    return _parse_number(text[:-1], path) / 100
+
+
 def _integer(values: list[Value], _: Opts, path: str) -> Value:
     return Decimal(_integral(_parse_number(values[0], path), path))
 
@@ -804,6 +822,7 @@ OPERATIONS: dict[str, Operation] = {
     "core.ordinal": Operation((1, 1), _check_ordinal, _ordinal),
     "core.percent": Operation((1, 1), _check_percent, _percent),
     "core.integer": Operation((1, 1), _check_number_or_text("number"), _integer),
+    "core.number": Operation((1, 1), _check_number, _number),
     # Dates
     "core.parse_date": Operation((1, 1), _check_parse_date, _parse_date),
     "core.date_format": Operation((1, 1), _check_date_format, _date_format),

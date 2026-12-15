@@ -136,6 +136,7 @@ fraction.
 | `core.ordinal` | 1 whole number ≥ 1 or text; `opts.words` bool (default false) | `1st`, `2nd`, `3rd`, `4th`, `11th`, `12th`, `13th`, `21st`, `111th`; with `words`, the integer words with the last word made ordinal: `first`, `second`, `third`, `fifth`, `eighth`, `ninth`, `twelfth`, `twentieth`, `twenty-first`, `one hundredth`; 0 or less is `domain` |
 | `core.percent` | 1 number or text, a fraction; `opts.places` integer ≥ 0 (default 2), `opts.mode` | the fraction times 100, rounded to `places` by `mode`, with `%`: `0.0525` → `5.25%` |
 | `core.integer` | 1 number or text | the whole number it denotes, as a number with no scale: `"1,250,000"` → `1250000`; a fraction is `domain` |
+| `core.number` | 1 number or text; `opts.percent` bool (default false) | the number it denotes, decimals kept: `"$4,250,000.00"` → `4250000.00`, `"(1,234.50)"` → `-1234.50`; with `percent`, a text must end in `%` and gives the fraction it denotes: `"5.25%"` → `0.0525`, `"5.25"` is `parse`; a number is returned as it is |
 
 ## 8. Dates
 

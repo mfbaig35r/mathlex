@@ -2393,6 +2393,201 @@
         ]
       },
       "error": "type"
+    },
+    {
+      "name": "number from money text keeps its cents",
+      "expression": {
+        "op": "core.number",
+        "args": [
+          {
+            "text": "$4,250,000.00"
+          }
+        ]
+      },
+      "result": {
+        "number": "4250000.00"
+      }
+    },
+    {
+      "name": "number from grouped digits",
+      "expression": {
+        "op": "core.number",
+        "args": [
+          {
+            "text": "4,250,000"
+          }
+        ]
+      },
+      "result": {
+        "number": "4250000"
+      }
+    },
+    {
+      "name": "number from parentheses is negative",
+      "expression": {
+        "op": "core.number",
+        "args": [
+          {
+            "text": "(1,234.50)"
+          }
+        ]
+      },
+      "result": {
+        "number": "-1234.50"
+      }
+    },
+    {
+      "name": "number from a minus and a sign",
+      "expression": {
+        "op": "core.number",
+        "args": [
+          {
+            "text": "-$12.5"
+          }
+        ]
+      },
+      "result": {
+        "number": "-12.5"
+      }
+    },
+    {
+      "name": "number given a number returns it",
+      "expression": {
+        "op": "core.number",
+        "args": [
+          {
+            "number": "0.0525"
+          }
+        ],
+        "opts": {
+          "percent": true
+        }
+      },
+      "result": {
+        "number": "0.0525"
+      }
+    },
+    {
+      "name": "number of a percentage is its fraction",
+      "expression": {
+        "op": "core.number",
+        "args": [
+          {
+            "text": "5.25%"
+          }
+        ],
+        "opts": {
+          "percent": true
+        }
+      },
+      "result": {
+        "number": "0.0525"
+      }
+    },
+    {
+      "name": "number of zero percent",
+      "expression": {
+        "op": "core.number",
+        "args": [
+          {
+            "text": "0%"
+          }
+        ],
+        "opts": {
+          "percent": true
+        }
+      },
+      "result": {
+        "number": "0"
+      }
+    },
+    {
+      "name": "number of a percentage ignores surrounding spaces",
+      "expression": {
+        "op": "core.number",
+        "args": [
+          {
+            "text": " 7.5 % "
+          }
+        ],
+        "opts": {
+          "percent": true
+        }
+      },
+      "result": {
+        "number": "0.075"
+      }
+    },
+    {
+      "name": "number with percent needs a percent sign",
+      "expression": {
+        "op": "core.number",
+        "args": [
+          {
+            "text": "5.25"
+          }
+        ],
+        "opts": {
+          "percent": true
+        }
+      },
+      "error": "parse",
+      "path": ""
+    },
+    {
+      "name": "number without percent refuses a percent sign",
+      "expression": {
+        "op": "core.number",
+        "args": [
+          {
+            "text": "5%"
+          }
+        ]
+      },
+      "error": "parse",
+      "path": ""
+    },
+    {
+      "name": "number refuses words",
+      "expression": {
+        "op": "core.number",
+        "args": [
+          {
+            "text": "about $5"
+          }
+        ]
+      },
+      "error": "parse",
+      "path": ""
+    },
+    {
+      "name": "number takes a number or text",
+      "expression": {
+        "op": "core.number",
+        "args": [
+          {
+            "bool": true
+          }
+        ]
+      },
+      "error": "type",
+      "path": ""
+    },
+    {
+      "name": "number percent option is a bool",
+      "expression": {
+        "op": "core.number",
+        "args": [
+          {
+            "text": "5%"
+          }
+        ],
+        "opts": {
+          "percent": "yes"
+        }
+      },
+      "error": "option",
+      "path": ""
     }
   ]
 }
