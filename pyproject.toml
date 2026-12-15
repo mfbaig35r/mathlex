@@ -11,10 +11,11 @@ package = false
 required-version = ">=0.13"
 
 [tool.uv.workspace]
-members = ["kernel", "platform"]
+members = ["kernel", "platform", "service"]
 
 [tool.uv.sources]
 mathlex-kernel = { workspace = true }
+mathlex = { workspace = true }
 
 [dependency-groups]
 dev = [
@@ -34,7 +35,7 @@ dev = [
 [tool.ruff]
 line-length = 88
 target-version = "py313"
-src = ["kernel/src", "platform/src"]
+src = ["kernel/src", "platform/src", "service/src"]
 extend-exclude = [".venv"]
 
 [tool.ruff.lint]
@@ -63,7 +64,7 @@ ignore = [
 "kernel/tests/guards/**" = ["S603", "S607"]  # the guards call git with a fixed argv
 
 [tool.ruff.lint.isort]
-known-first-party = ["mathlex_kernel", "mathlex", "guards"]
+known-first-party = ["mathlex_kernel", "mathlex", "mathlex_service", "guards"]
 
 [tool.ruff.format]
 docstring-code-format = true
@@ -73,16 +74,16 @@ python_version = "3.13"
 strict = true
 warn_unreachable = true
 pretty = true
-files = ["kernel/src", "kernel/tests", "platform/src", "platform/tests"]
+files = ["kernel/src", "kernel/tests", "platform/src", "platform/tests", "service/src", "service/tests"]
 
 [tool.pytest.ini_options]
-testpaths = ["kernel/tests", "platform/tests"]
+testpaths = ["kernel/tests", "platform/tests", "service/tests"]
 # Default (prepend) import mode on purpose: importlib mode derives module names
 # from the repository root, which turns the platform/ directory into a dummy
 # "platform" package in sys.modules and shadows the standard-library module.
 # Test modules therefore need unique basenames across the workspace.
 addopts = "-q --strict-markers --strict-config"
-pythonpath = ["kernel/tests"]
+pythonpath = ["kernel/tests", "service/tests"]
 xfail_strict = true
 filterwarnings = ["error"]
 
