@@ -10,6 +10,7 @@
     "kernel",
     "bundle",
     "trust_root",
+    "authority",
     "rehearsal",
     "as_of",
     "documents",
@@ -56,6 +57,39 @@
     },
     "trust_root": {
       "$ref": "urn:mathlex:schemas:common:1#/$defs/hash"
+    },
+    "authority": {
+      "description": "Who vouched for the records and approvers this verdict relied on: the trust root's authority, and the address of its published statement of what it warrants, or null when it has published none (ADR 0015). A non-rehearsal authority with no statement is a rehearsal in all but name.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "statement"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "ledger",
+            "producer",
+            "rehearsal"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "statement": {
+          "oneOf": [
+            {
+              "$ref": "urn:mathlex:schemas:common:1#/$defs/hash"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
     },
     "rehearsal": {
       "description": "True when the trust root's authority is rehearsal. A rehearsal verdict can never make a real final.",

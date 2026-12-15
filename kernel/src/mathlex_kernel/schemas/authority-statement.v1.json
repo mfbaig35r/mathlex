@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mathlex:schemas:authority-statement:1",
+  "title": "Mathlex authority statement, version 1",
+  "description": "What an authority warrants (ADR 0015): published, versioned and hashed, and cited by address from every trust root the authority issues. It warrants process, never law: that a named person in a named role made a record, and that a package was approved by people the roster allowed; never that anyone was right. The kernel checks nothing about it; hosts read it to decide whether they recognise the authority.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "statement",
+    "authority",
+    "version",
+    "issued_at",
+    "identity",
+    "roles",
+    "roster",
+    "disputes",
+    "evidence",
+    "liability",
+    "does_not_warrant"
+  ],
+  "properties": {
+    "statement": {
+      "const": "1"
+    },
+    "authority": {
+      "description": "The authority this is the statement of, as its trust roots name it.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "ledger",
+            "producer",
+            "rehearsal"
+          ]
+        },
+        "id": {
+          "$ref": "#/$defs/text"
+        },
+        "name": {
+          "description": "Who runs it, as a reader should see it.",
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "version": {
+      "$ref": "urn:mathlex:schemas:common:1#/$defs/semver"
+    },
+    "issued_at": {
+      "$ref": "urn:mathlex:schemas:common:1#/$defs/timestamp"
+    },
+    "identity": {
+      "description": "How the authority knows who a person is.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "how"
+      ],
+      "properties": {
+        "provider": {
+          "description": "The identity provider people sign in through.",
+          "$ref": "#/$defs/text"
+        },
+        "how": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "roles": {
+      "description": "How roles are granted and withdrawn (ADR 0015 section 5, answer 2).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "approvers",
+        "signers",
+        "withdrawal"
+      ],
+      "properties": {
+        "approvers": {
+          "$ref": "#/$defs/text"
+        },
+        "signers": {
+          "$ref": "#/$defs/text"
+        },
+        "withdrawal": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "roster": {
+      "description": "How a record enters a trust root's roster, and through which channels.",
+      "$ref": "#/$defs/text"
+    },
+    "disputes": {
+      "description": "What the authority does when a record is disputed.",
+      "$ref": "#/$defs/text"
+    },
+    "evidence": {
+      "description": "What it keeps for each record, and for how long.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kept",
+        "retention"
+      ],
+      "properties": {
+        "kept": {
+          "$ref": "#/$defs/text"
+        },
+        "retention": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "liability": {
+      "description": "What the authority answers for, and what it does not.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "for",
+        "not_for"
+      ],
+      "properties": {
+        "for": {
+          "$ref": "#/$defs/text"
+        },
+        "not_for": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "does_not_warrant": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

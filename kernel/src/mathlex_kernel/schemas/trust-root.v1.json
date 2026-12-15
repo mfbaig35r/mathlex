@@ -17,7 +17,11 @@
           "description": "rehearsal marks every verdict rehearsal; such a verdict can never make a real final.",
           "enum": ["ledger", "producer", "rehearsal"]
         },
-        "id": { "type": "string", "minLength": 1 }
+        "id": { "type": "string", "minLength": 1 },
+        "statement": {
+          "description": "The address of the authority's published statement of what it warrants (authority-statement schema, ADR 0015). Optional until M4 closes, then required for every kind but rehearsal. The kernel carries it into the verdict and checks nothing about its content.",
+          "$ref": "urn:mathlex:schemas:common:1#/$defs/hash"
+        }
       }
     },
     "issued_at": { "$ref": "urn:mathlex:schemas:common:1#/$defs/timestamp" },

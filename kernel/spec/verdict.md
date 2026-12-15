@@ -141,8 +141,9 @@ failure and every document is.
 A bundle whose `purpose` is `final` while any document or the set is draft
 gets `core.verdict.purpose` (`bundle`) at the top level.
 
-The verdict names the bundle's address, the trust root (HR-9) and whether it
-is a rehearsal, the as-of date, every record relied on (HR-5: the record
+The verdict names the bundle's address, the trust root (HR-9), its
+**authority** (kind, id, and the address of its statement of what it warrants,
+or null when it has published none, ADR 0015) and whether it is a rehearsal, the as-of date, every record relied on (HR-5: the record
 addresses that backed a level, accepted a goal or deviation, approved a
 package or established source currency), the unrostered records the bundle
 cited, and the top-level failures: the bundle stage's non-fatal ones, reader

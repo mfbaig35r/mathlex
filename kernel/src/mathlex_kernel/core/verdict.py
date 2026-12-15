@@ -141,6 +141,7 @@ def build(verified: bundle.Verified, failures: list[Failure], readers: Readers) 
         },
         "bundle": verified.hash,
         "trust_root": cast(str, verified.bundle["trust_root"]),
+        "authority": _authority(verified.trust_root),
         "rehearsal": verified.rehearsal,
         "as_of": verified.bundle["as_of"],
         "documents": cast(list[Json], documents),
@@ -712,6 +713,17 @@ def _set(run: Run, set_type: str, document_statuses: list[str]) -> Obj:
         "type": set_type,
         "status": "final_eligible" if final else "draft",
         "failures": [f.to_json() for f in failures],
+    }
+
+
+def _authority(trust_root: Obj) -> Obj:
+    """Whose word the verdict rests on: the root's authority and its statement, or None
+    when it has published none (ADR 0015)."""
+    authority = cast(Obj, trust_root["authority"])
+    return {
+        "kind": authority["kind"],
+        "id": authority["id"],
+        "statement": authority.get("statement"),
     }
 
 

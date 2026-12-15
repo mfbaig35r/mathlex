@@ -64,6 +64,11 @@ Nothing raises.
    This is not a failure: what depends on an unapproved package is capped at
    Assumed (architecture §4 step 1).
 
+A trust root's `authority` may cite, by address, the authority's published
+**statement** of what it warrants (`authority-statement.v1.json`, ADR 0015).
+The kernel carries it into the verdict and checks nothing about it; it is
+optional until M4 closes and then required for every kind but `rehearsal`.
+
 A manifest may also say where and when its rules apply: `jurisdiction`
 (ISO 3166 codes), `effective_from` and `effective_to` (LIB-4, M3 PR 3.6).
 They are validated with the manifest and signed with it by every approval,
