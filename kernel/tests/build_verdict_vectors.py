@@ -738,6 +738,15 @@ def kind_misread(p: Parts) -> Obj:
     return p.with_kind({"type": "date"}, DIGITS)
 
 
+def blank_assumed(p: Parts) -> Obj:
+    """The term's unit left blank: its assumption stands, and there is nothing to show."""
+
+    def blank(claims: list[Obj]) -> None:
+        _claim(claims, "term_unit")["value"] = None
+
+    return p.bundle(documents=[p.document(ir=p.mutated_ir(blank))])
+
+
 def unknown_set(p: Parts) -> Obj:
     return p.bundle(set_type="example.closing_set@0.1.0")
 
@@ -760,6 +769,7 @@ CASES: dict[str, Callable[[Parts], Obj]] = {
     "document_set": document_set,
     "set_members": set_members,
     "unknown_set": unknown_set,
+    "blank_assumed": blank_assumed,
     "named_kind": named_kind,
     "kind_renders_otherwise": kind_renders_otherwise,
     "kind_misread": kind_misread,

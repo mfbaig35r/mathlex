@@ -97,6 +97,13 @@ error is `core.claim.derivation`.
 **`decided`, `assumed`, `attested`.** Only located and compared (§1). Their
 records are checked at the records stage.
 
+An `assumed` claim's value may be `null`: the document leaves it **blank**,
+as a fill-in line or an empty row, and its assumption says so. A blank is
+located (§1) and nothing is compared, since there is no value to show; it is
+in no expression's scope (§4), so a derivation or rule that reads it fails
+as one that reads a claim the document does not have; and its kind is not
+read (a blank is not a value of any type).
+
 **`copied`.** The node at `at` and the node at the source `locator` must have
 the same **structure**: paragraph texts and object hashes, table shape, and
 nesting, ignoring run properties. Else `core.claim.copied`.
@@ -112,10 +119,11 @@ that paragraph, so a tagged block around a picture is a valid location. Else
 A derivation sees every claim value in the bundle as a typed value (text as
 text, a flag as a bool, an integer as a number): its own document's claims by
 id, every document's claims as `doc:id`, and `*:id` as the list of that id's
-values across the set, in document order. Values are the IR's declared
-values, each read as its kind's type when the expression's package or an
-import defines the kind (§1), and as written when none does or the value does
-not read; each is checked on its own, so no evaluation order is needed.
+values across the set, in document order (blanks, §3, are not among them).
+Values are the IR's declared values, each read as its kind's type when the
+expression's package or an import defines the kind (§1), and as written when
+none does or the value does not read; each is checked on its own, so no
+evaluation order is needed.
 
 A claim's **dependencies** are the claim references in its derivation,
 sorted. A derived claim whose derivation reaches itself through other

@@ -223,7 +223,15 @@
           ]
         },
         "value": {
-          "$ref": "urn:mathlex:schemas:common:1#/$defs/scalar"
+          "description": "The assumed value, or null when the document leaves it blank: a fill-in line or an empty row the assumption says is meant to be empty (claims.md section 3).",
+          "oneOf": [
+            {
+              "$ref": "urn:mathlex:schemas:common:1#/$defs/scalar"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "evidence": {
           "$ref": "urn:mathlex:schemas:common:1#/$defs/evidence_assumed"

@@ -1286,6 +1286,110 @@
           "cap": null
         }
       }
+    },
+    {
+      "name": "a blank assumed claim is located and nothing is compared",
+      "document": "# Agreement\n\nDeposit: $__________",
+      "sources": {},
+      "claims": [
+        {
+          "id": "deposit",
+          "type": "assumed",
+          "kind": "core.money.usd",
+          "at": {
+            "path": [
+              "body",
+              "p",
+              1
+            ],
+            "start": 9,
+            "end": 20
+          },
+          "value": null,
+          "evidence": {
+            "assumption": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      ],
+      "expected": {
+        "deposit": {
+          "failures": [],
+          "depends_on": [],
+          "normalizations": [],
+          "cap": null
+        }
+      }
+    },
+    {
+      "name": "a derivation that reads a blank fails",
+      "document": "# Agreement\n\nDeposit: $__________\n\nTwice: x",
+      "sources": {},
+      "claims": [
+        {
+          "id": "deposit",
+          "type": "assumed",
+          "kind": "core.money.usd",
+          "at": {
+            "path": [
+              "body",
+              "p",
+              1
+            ],
+            "start": 9,
+            "end": 20
+          },
+          "value": null,
+          "evidence": {
+            "assumption": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        },
+        {
+          "id": "twice",
+          "type": "derived",
+          "kind": "core.text",
+          "at": {
+            "path": [
+              "body",
+              "p",
+              2
+            ],
+            "start": 7,
+            "end": 8
+          },
+          "value": "x",
+          "evidence": {
+            "derivation": {
+              "op": "core.add",
+              "args": [
+                {
+                  "claim": "deposit"
+                },
+                {
+                  "claim": "deposit"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "expected": {
+        "deposit": {
+          "failures": [],
+          "depends_on": [],
+          "normalizations": [],
+          "cap": null
+        },
+        "twice": {
+          "failures": [
+            "core.claim.derivation"
+          ],
+          "depends_on": [
+            "deposit"
+          ],
+          "normalizations": [],
+          "cap": null
+        }
+      }
     }
   ]
 }

@@ -97,8 +97,8 @@ def scope_values(
     across: dict[str, list[Value]] = {}
     for other_id, ir in irs.items():
         for claim in cast(list[Obj], ir["claims"]):
-            if "value" not in claim:
-                continue
+            if claim.get("value") is None:
+                continue  # copied and embedded claims, and blanks (§3), have no value
             scalar = cast(Scalar, claim["value"])
             try:
                 value = read_value(cast(str, claim.get("kind", "")), scalar, names)

@@ -174,7 +174,8 @@ set admits at most two of), `unknown_set`,
 listed in its `overrides`), and three kinds the example package defines for
 the term (ADR 0016): `named_kind` (a number rendered by its own derivation,
 as the document shows it), `kind_renders_otherwise` (a renderer that writes
-the number in words) and `kind_misread` (a kind whose values are dates).
+the number in words) and `kind_misread` (a kind whose values are dates); and
+`blank_assumed` (the term's unit left blank, `claims.md` §3).
 
 The text reader anchors only headings, so the vectors' form has one hole,
 the title; forms with inline holes are exercised by the corpus (PR 1.14).
