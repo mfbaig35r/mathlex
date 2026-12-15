@@ -114,6 +114,12 @@ happens in both repositories, and its PRs follow its own repository's rules.
 
 ## M3. The Mathlex Library
 
+**Closed 2026-12-15 on rehearsal approvals** (`docs/roadmap/M3.md`, "The
+exit"): the library, `core` 2.0.0, the public packages with examples,
+governance and the spec review reports are built, and every defect class is
+caught with no false alarm; the named approvers (D2) and the first outside
+reading of the reports carry to M4.
+
 1. With Fahad's OK, create the `mfbaig35r/mathlex-library` repository: package
    format, CI, `mathlex library lint`, import resolution, and a synthetic
    example corpus per document type.
@@ -280,7 +286,7 @@ but the call is Fahad's.
 | | Decision | When | Recommendation |
 |---|---|---|---|
 | D1 | Open-source the kernel, specifications and shared library? | after the M2 exit (moved from M8 at the M1 exit) | **Decided 2026-12-10: yes, published when the M2 gate passes.** The standard (kernel and specifications, schemas, conformance suite, synthetic corpus, `core` and public-form packages, charter, requirements, architecture, ADRs) goes to a public `mfbaig35r/mathlex` under Apache-2.0 with a trademark notice; this repository becomes `mathlex-platform` and stays private with the platform and library governance; firm packages are never published. Plan kept with the platform (ADR 0012 Amendment 1). **Publication PR landed 2026-12-10**; the split, rename and first tag are Fahad's. |
-| D2 | Who approves shared library packages, and who are the supervising lawyers for the gates? | M2 exit / M3 | **Decided 2026-12-10: two named lawyers per namespace**, enrolled under D11's two-person rule and accountable for an approval as a signing partner is for a signature; `core` and the public-form packages need both. The people are named in M3 when the library repository exists; until then Fahad approves synthetic and public packages as rehearsal, which cannot make a real final (ADR 0011 Amendment 1). |
+| D2 | Who approves shared library packages, and who are the supervising lawyers for the gates? | M2 exit / M3 | **Decided 2026-12-10: two named lawyers per namespace**, enrolled under D11's two-person rule and accountable for an approval as a signing partner is for a signature; `core` and the public-form packages need both. The people are named in M3 when the library repository exists; until then Fahad approves synthetic and public packages as rehearsal, which cannot make a real final (ADR 0011 Amendment 1). **M3 closed 2026-12-15 without them, on rehearsal approvals with the gap named; carried to M4.** |
 | D3 | Does the first producer require a Final-eligible verdict before making a final? | M2 exit | **Decided 2026-12-10: yes, once the M2 gate passes on its three exported deals**, with one escape that is never silent: a final made without a final-eligible verdict needs a `final_without_verdict` sign-off by an approver naming the reason, rostered like any sign-off and shown in the verdict and the gate report. Until the gate passes, finals stay ungated with the verdict shown beside them (ADR 0009 Amendment 1). |
 | D4 | Where do review views live: Mathlex's own web app, or the first producer's? | M9 | Mathlex's own small app, because Mathlex serves more than one producer. |
 | D5 | OCR text layers and tracked changes in human drafts | M5 | Claims citing text layers stop at Assumed unless signed. Drafts with tracked changes are checked as two documents (accepted view and original), and every change is a form deviation. |
