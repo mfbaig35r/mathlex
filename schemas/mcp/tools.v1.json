@@ -835,6 +835,81 @@
         }
       },
       {
+        "description": "Propose a repair of one claim the kernel failed: the claim's replacement in the document's IR, keeping its id. The repaired bundle is checked again from scratch beside the original; the repair sets no level and signs nothing. Returns the claim and document before and after, and the new verdict.",
+        "input": {
+          "properties": {
+            "claim": {
+              "title": "Claim",
+              "type": "string"
+            },
+            "document": {
+              "title": "Document",
+              "type": "string"
+            },
+            "matter": {
+              "title": "Matter",
+              "type": "string"
+            },
+            "replacement": {
+              "additionalProperties": true,
+              "title": "Replacement",
+              "type": "object"
+            },
+            "verdict": {
+              "title": "Verdict",
+              "type": "string"
+            }
+          },
+          "required": [
+            "matter",
+            "verdict",
+            "document",
+            "claim",
+            "replacement"
+          ],
+          "title": "propose_repairArguments",
+          "type": "object"
+        },
+        "name": "propose_repair",
+        "output": {
+          "$defs": {
+            "Json": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "items": {
+                    "$ref": "#/$defs/Json"
+                  },
+                  "type": "array"
+                },
+                {
+                  "additionalProperties": {
+                    "$ref": "#/$defs/Json"
+                  },
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/Json"
+          },
+          "title": "propose_repairDictOutput",
+          "type": "object"
+        }
+      },
+      {
         "description": "Propose a sign-off of one claim's value, or accepting one open item, on a document as a verdict checked it. Nothing is signed: this returns a link for the person who would sign to open, see exactly what they would sign, and confirm or decline themselves. Give them the link; never say it is signed.",
         "input": {
           "properties": {
