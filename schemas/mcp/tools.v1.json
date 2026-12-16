@@ -910,7 +910,7 @@
         }
       },
       {
-        "description": "Propose a sign-off of one claim's value, or accepting one open item, on a document as a verdict checked it. Nothing is signed: this returns a link for the person who would sign to open, see exactly what they would sign, and confirm or decline themselves. Give them the link; never say it is signed.",
+        "description": "Propose a sign-off of one claim's value, or accepting one open item, on a document as a verdict checked it, optionally only until a date (YYYY-MM-DD). Nothing is signed: this returns a link for the person who would sign to open, see exactly what they would sign, and confirm or decline themselves. Give them the link; never say it is signed.",
         "input": {
           "properties": {
             "claim": {
@@ -956,6 +956,18 @@
               ],
               "default": null,
               "title": "Note"
+            },
+            "valid_until": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Valid Until"
             },
             "verdict": {
               "title": "Verdict",

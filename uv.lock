@@ -961,6 +961,7 @@ source = { editable = "service" }
 dependencies = [
     { name = "alembic" },
     { name = "fastapi" },
+    { name = "httpx" },
     { name = "mathlex" },
     { name = "mathlex-kernel" },
     { name = "psycopg", extra = ["binary"] },
@@ -974,6 +975,7 @@ dependencies = [
 requires-dist = [
     { name = "alembic", specifier = ">=1.16" },
     { name = "fastapi", specifier = ">=0.120" },
+    { name = "httpx", specifier = ">=0.28" },
     { name = "mathlex", editable = "platform" },
     { name = "mathlex-kernel", editable = "kernel" },
     { name = "psycopg", extras = ["binary"], specifier = ">=3.2" },
