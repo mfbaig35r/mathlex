@@ -14,6 +14,13 @@ validate here, and the kernel accepts nothing else (ADR 0003, ADR 0012).
 | `manifest.v1.json` | a library package manifest: identity and imports (M1 minimum; content joins in M3) | `"manifest": "1"` |
 | `verdict.v1.json` | the kernel's output for one bundle (architecture §4) | `"verdict": "1"` |
 
+The MCP tools' schemas are published in `mcp/tools.v1.json` (MCP-10): every tool of
+the local server (`mathlex-mcp --stdio`) and the remote one (the service's `/mcp`),
+with its description and input and output schemas, as the servers derive them. A
+test keeps the file equal to what the servers offer; regenerate it with
+`uv run mathlex-service tool-schemas > schemas/mcp/tools.v1.json`. It sits in a
+folder of its own so the kernel's embedded copies never include it (MCP-12).
+
 Schemas are identified by URN (`urn:mathlex:schemas:<name>:<version>`) and
 reference each other by URN, so they resolve offline from this directory.
 
