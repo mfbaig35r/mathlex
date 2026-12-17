@@ -65,8 +65,10 @@ class Verified:
 
     @property
     def rehearsal(self) -> bool:
+        """A rehearsal root, or one whose authority has published no statement of what
+        it warrants: a rehearsal in all but name (ADR 0015, bundle.md §2)."""
         authority = cast(Obj, self.trust_root["authority"])
-        return authority["kind"] == "rehearsal"
+        return authority["kind"] == "rehearsal" or "statement" not in authority
 
 
 @dataclass(frozen=True)

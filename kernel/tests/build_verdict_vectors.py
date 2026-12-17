@@ -58,6 +58,16 @@ class Case:
     builder: BundleBuilder
 
 
+#: The authority the vectors' roots name: a ledger that has published its statement
+#: (ADR 0015), so the vectors exercise real verdicts; `unstated_authority` is the one
+#: without.
+LEDGER: Obj = {
+    "kind": "ledger",
+    "id": "ledger.example.internal",
+    "statement": "sha256:" + "5" * 64,
+}
+
+
 class Parts:
     """The clean bundle, built piece by piece so a case can change one piece."""
 
@@ -330,8 +340,7 @@ class Parts:
         return self.b.add_json(
             {
                 "trust_root": "1",
-                "authority": authority
-                or {"kind": "ledger", "id": "ledger.example.internal"},
+                "authority": authority or LEDGER,
                 "issued_at": AT,
                 "records": [a for addresses in records.values() for a in addresses],
                 "approvers": [
@@ -537,6 +546,11 @@ def final_requested(p: Parts) -> Obj:
 
 def rehearsal(p: Parts) -> Obj:
     return p.bundle(authority={"kind": "rehearsal", "id": "rehearsal"})
+
+
+def unstated_authority(p: Parts) -> Obj:
+    """A ledger that has published no statement: a rehearsal in all but name."""
+    return p.bundle(authority={"kind": "ledger", "id": "ledger.example.internal"})
 
 
 def open_value(p: Parts) -> Obj:
@@ -755,6 +769,7 @@ CASES: dict[str, Callable[[Parts], Obj]] = {
     "clean": clean,
     "final_requested": final_requested,
     "rehearsal": rehearsal,
+    "unstated_authority": unstated_authority,
     "open_value": open_value,
     "accepted_open_item": accepted_open_item,
     "no_source_currency": no_source_currency,

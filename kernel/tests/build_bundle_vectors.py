@@ -188,7 +188,11 @@ class Parts:
             {
                 "trust_root": "1",
                 "authority": authority
-                or {"kind": "ledger", "id": "ledger.example.internal"},
+                or {
+                    "kind": "ledger",
+                    "id": "ledger.example.internal",
+                    "statement": "sha256:" + "5" * 64,
+                },
                 "issued_at": AT,
                 "records": self.records if roster is None else roster,
                 "approvers": default_approvers if approvers is None else approvers,

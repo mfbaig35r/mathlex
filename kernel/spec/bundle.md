@@ -64,10 +64,14 @@ Nothing raises.
    This is not a failure: what depends on an unapproved package is capped at
    Assumed (architecture §4 step 1).
 
-A trust root's `authority` may cite, by address, the authority's published
+A trust root's `authority` cites, by address, the authority's published
 **statement** of what it warrants (`authority-statement.v1.json`, ADR 0015).
-The kernel carries it into the verdict and checks nothing about it; it is
-optional until M4 closes and then required for every kind but `rehearsal`.
+The kernel carries it into the verdict and checks nothing about its content.
+**A root whose authority cites no statement is a rehearsal** whatever its
+kind: the verdict's `rehearsal` is true and it can never make a real final,
+as ADR 0015 says a host should treat it ("a rehearsal in all but name"). This
+is how the statement is required for every kind but `rehearsal` at M4's
+close; the schema keeps it optional, so no v1 instance becomes invalid.
 
 A manifest may also say where and when its rules apply: `jurisdiction`
 (ISO 3166 codes), `effective_from` and `effective_to` (LIB-4, M3 PR 3.6).

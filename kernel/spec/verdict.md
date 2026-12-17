@@ -171,7 +171,8 @@ exact canonical bytes the kernel must emit. The cases start from one clean
 plain-text mutual NDA checked against a two-package library and change one
 thing each:
 
-`clean`, `final_requested`, `rehearsal`, `open_value` (a wrong quote under
+`clean`, `final_requested`, `rehearsal`, `unstated_authority` (a ledger with no
+statement: a rehearsal, `bundle.md` §2), `open_value` (a wrong quote under
 `purpose: final`), `accepted_open_item`, `no_source_currency`,
 `unapproved_package`, `obligation_and_rule` and `accepted_rule` (a four-year
 term, on the type defined without its form, since the form has no hole for
