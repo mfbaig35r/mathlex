@@ -467,30 +467,40 @@ def _document(run: Run, entry: Obj) -> Obj:
     ]
     for certificate in certificates:
         if certificate["level"] == "Open":
-            first = cast(list[Obj], certificate["failures"])[0]
             goals.append(
                 _goal(
                     f"{document_id}:{certificate['claim']}",
-                    first,
+                    cast(list[Obj], certificate["failures"]),
                     claim=cast(str, certificate["claim"]),
                 )
             )
     blocking = []
     lapsed: list[Failure] = []
+    findings: dict[str, int] = {}
     for failure in failures:
         goal_id = _goal_id(document_id, failure)
         status = None if goal_id is None else accepted.get(goal_id)
         if goal_id is None:
             blocking.append(failure)
+            findings[failure.code] = findings.get(failure.code, 0) + 1
+            count = findings[failure.code]
+            finding = f"{document_id}:finding:{failure.code}"
+            goals.append(
+                _goal(
+                    finding if count == 1 else f"{finding}:{count}", [failure.to_json()]
+                )
+            )
         elif status is not None and status.in_force:
             run.relied_on[RECORD_LISTS["signoff"]].add(status.address)
         else:
+            behind = [failure.to_json()]
             if status is not None:
                 lapsed.extend(status.failures)
+                behind += [f.to_json() for f in status.failures]
             goals.append(
                 _goal(
                     goal_id,
-                    failure.to_json(),
+                    behind,
                     obligation=failure.claim
                     if failure.code == "core.schema.obligation"
                     else None,
@@ -556,15 +566,18 @@ def _goal_id(document_id: str, failure: Failure) -> str | None:
 
 def _goal(
     goal_id: str,
-    failure: Obj,
+    behind: list[Obj],
     *,
     claim: str | None = None,
     obligation: str | None = None,
 ) -> Obj:
+    """A goal whose reason names every failure ``behind`` it, once each, in order;
+    what closes it follows the first."""
+    messages = list(dict.fromkeys(cast(str, f["message"]) for f in behind))
     goal: Obj = {
         "id": goal_id,
-        "reason": failure["message"],
-        "closes_with": CLOSES_WITH[cast(str, failure["error_class"])],
+        "reason": "; ".join(messages),
+        "closes_with": CLOSES_WITH[cast(str, behind[0]["error_class"])],
     }
     if claim is not None:
         goal["claim"] = claim

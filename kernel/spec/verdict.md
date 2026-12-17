@@ -107,13 +107,22 @@ source its `value`, `copied` and `embedded` claims use (`records.md` §6),
 else `core.record.source_currency` and the cap of §3; the covering assumption
 is relied on.
 
-The **goal list** (HR-3) holds, in order: one goal per Open claim
-(`<document>:<claim>`, with `claim`, the first failure's message as the
-reason), one per missing obligation (`<document>:<claim>`, with
-`obligation`), and one per rule that does not hold
-(`<document>:rule:<rule id>`). `closes_with` is fixed by the failure's error
-class. A goal an in-force `open_item` sign-off names is left off the list and
-the sign-off relied on; the failure stays in the document's failures.
+The **goal list** (HR-3) says everything that keeps a document from a final. It
+holds one goal per Open claim (`<document>:<claim>`, with `claim`), then, in the
+order of the document's failures, one per missing obligation
+(`<document>:<claim>`, with `obligation`), one per rule that does not hold
+(`<document>:rule:<rule id>`), and one per **other document failure**, a
+finding (`<document>:finding:<code>`, numbered `:2`, `:3` and on when a code
+repeats). A goal's `reason` names **every failure behind it**, once each, in
+order and joined by `; `: all of an Open claim's certificate failures, and for
+an obligation or rule whose acceptance is not in force, that record's failures
+too. `closes_with` is fixed by the error class of the first. A goal an
+in-force `open_item` sign-off names is left off the list and the sign-off
+relied on; the failure stays in the document's failures. Only claim,
+obligation and rule goals can be accepted so; a finding closes only as its
+`closes_with` says. (Before 2026-12-16 a goal named only its first failure and
+findings had no goals, so a document could be a draft with an empty goal
+list; M4 walk-through, finding 1.)
 
 A document is **final_eligible** when it has no goal, no Open certificate,
 and no failure other than an accepted obligation or rule. Otherwise it is
