@@ -1,0 +1,37 @@
+{
+  "human_draft": "1",
+  "deal": "juniper-ridge",
+  "from": "first-producer/juniper-ridge",
+  "document": "fannie-mae-6001-nr_999000301.docx",
+  "type": "us.fannie-mae.form-6001nr.loan-and-security-agreement@0.4.0",
+  "sources": [
+    "first-producer/juniper-ridge/commitment.docx"
+  ],
+  "clean": "clean",
+  "planted": [
+    {
+      "folder": "value_changed",
+      "defect": "value_changed",
+      "error_class": "value_vs_source",
+      "where": "claim borrower_entity_type",
+      "original": "Delaware limited liability company",
+      "planted": "Delaware limited liability companx"
+    },
+    {
+      "folder": "form_text_edited",
+      "defect": "form_text_edited",
+      "error_class": "form_text",
+      "where": "fixed text",
+      "original": "Capitalized terms not otherwise defined in the body of this Loan Agreement shall have the meanings set forth in the Definitions Schedule attached as ",
+      "planted": "Capitalized terms not otherwise defined in the body of this Loan Agreement may have the meanings set forth in the Definitions Schedule attached as "
+    },
+    {
+      "folder": "font_changed",
+      "defect": "font_changed",
+      "error_class": "presentation",
+      "where": "the first sized run",
+      "original": "14pt",
+      "planted": "16pt"
+    }
+  ]
+}

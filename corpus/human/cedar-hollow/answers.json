@@ -1,0 +1,38 @@
+{
+  "human_draft": "1",
+  "deal": "cedar-hollow",
+  "from": "first-producer/cedar-hollow",
+  "document": "freddie-mac-sbl-loan-agreement_999000101.docx",
+  "type": "us.freddie-mac.sbl.loan-agreement@0.6.0",
+  "sources": [
+    "first-producer/cedar-hollow/commitment-letter.docx",
+    "first-producer/cedar-hollow/property-data.xlsx"
+  ],
+  "clean": "clean",
+  "planted": [
+    {
+      "folder": "value_changed",
+      "defect": "value_changed",
+      "error_class": "value_vs_source",
+      "where": "claim base_recourse_percent",
+      "original": "0%",
+      "planted": "1%"
+    },
+    {
+      "folder": "form_text_edited",
+      "defect": "form_text_edited",
+      "error_class": "form_text",
+      "where": "fixed text",
+      "original": "and agrees that all amounts payable under this Loan Agreement shall be payable without relief from valuation and appraisement laws.",
+      "planted": "and agrees that all amounts payable under this Loan Agreement may be payable without relief from valuation and appraisement laws."
+    },
+    {
+      "folder": "font_changed",
+      "defect": "font_changed",
+      "error_class": "presentation",
+      "where": "the first sized run",
+      "original": "10pt",
+      "planted": "12pt"
+    }
+  ]
+}
