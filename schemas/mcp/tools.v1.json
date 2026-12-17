@@ -405,16 +405,26 @@
         }
       },
       {
-        "description": "What on a matter relied on a hash (a source, a record, a package, a rule's blob, a trust root): per verdict, the documents and claims, and whether the set is affected.",
+        "description": "What on a matter relied on a hash (a source, a record, a package, a rule's blob, a trust root). By default only the current verdicts: per verdict, how many documents and claims, and whether the set is affected; then the documents, a page of 20 at a time, each with its claims or `whole: true`. Pass every_verdict=true to include replaced ones.",
         "input": {
           "properties": {
             "address": {
               "title": "Address",
               "type": "string"
             },
+            "every_verdict": {
+              "default": false,
+              "title": "Every Verdict",
+              "type": "boolean"
+            },
             "matter": {
               "title": "Matter",
               "type": "string"
+            },
+            "page": {
+              "default": 1,
+              "title": "Page",
+              "type": "integer"
             }
           },
           "required": [
