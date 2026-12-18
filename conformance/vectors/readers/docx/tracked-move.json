@@ -1,0 +1,52 @@
+{
+  "document": {
+    "reader": "docx",
+    "parts": [
+      {
+        "name": "body",
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Moved here",
+            "runs": [
+              {
+                "text": "Moved here"
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": " stays",
+            "runs": [
+              {
+                "text": " stays"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "anchors": [],
+    "sheets": [],
+    "changes": [
+      {
+        "path": [
+          "body",
+          "p",
+          0
+        ],
+        "original": "",
+        "accepted": "Moved here"
+      },
+      {
+        "path": [
+          "body",
+          "p",
+          1
+        ],
+        "original": "Moved here stays",
+        "accepted": " stays"
+      }
+    ]
+  }
+}

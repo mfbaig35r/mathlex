@@ -140,11 +140,23 @@ class Sheet:
 
 
 @dataclass(frozen=True)
+class Change:
+    """A paragraph a tracked change touched (docx.md §8, D5): its text in the
+    original and in the accepted view; equal when only its formatting changed."""
+
+    path: Path
+    original: str
+    accepted: str
+
+
+@dataclass(frozen=True)
 class Document:
     reader: str
     parts: tuple[Part, ...]
     anchors: tuple[Anchor, ...] = ()
     sheets: tuple[Sheet, ...] = ()
+    #: The tracked changes of a draft read in its accepted view, in document order.
+    changes: tuple[Change, ...] = ()
 
     def part(self, name: str) -> Part:
         for part in self.parts:
@@ -234,8 +246,9 @@ def _walk(blocks: tuple[Block, ...], prefix: Path) -> Iterator[tuple[Path, Parag
 
 
 def to_json(document: Document) -> Json:
-    """The document in the JSON form of model.md section 5."""
-    return {
+    """The document in the JSON form of model.md section 5; ``changes`` only when a
+    draft has tracked changes."""
+    out: dict[str, Json] = {
         "reader": document.reader,
         "parts": [
             {"name": part.name, "blocks": [_block_json(b) for b in part.blocks]}
@@ -254,6 +267,12 @@ def to_json(document: Document) -> Json:
             for sheet in document.sheets
         ],
     }
+    if document.changes:
+        out["changes"] = [
+            {"path": list(c.path), "original": c.original, "accepted": c.accepted}
+            for c in document.changes
+        ]
+    return out
 
 
 def _block_json(block: Block) -> dict[str, Json]:
@@ -336,6 +355,20 @@ def from_json(value: Json) -> Document:
         parts=tuple(_part(part) for part in _list(doc.get("parts"), "parts")),
         anchors=tuple(_anchor(a) for a in _list(doc.get("anchors", []), "anchors")),
         sheets=tuple(_sheet(s) for s in _list(doc.get("sheets", []), "sheets")),
+        changes=tuple(_change(c) for c in _list(doc.get("changes", []), "changes")),
+    )
+
+
+def _change(value: Json) -> Change:
+    change = _obj(value, "change")
+    path = tuple(
+        p if isinstance(p, int) and not isinstance(p, bool) else _str(p, "path element")
+        for p in _list(change.get("path"), "change path")
+    )
+    return Change(
+        path,
+        _str(change.get("original"), "change original"),
+        _str(change.get("accepted"), "change accepted"),
     )
 
 

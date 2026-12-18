@@ -1,3 +1,34 @@
 {
-  "error": "tracked_changes"
+  "document": {
+    "reader": "docx",
+    "parts": [
+      {
+        "name": "body",
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Before new after",
+            "runs": [
+              {
+                "text": "Before new after"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "anchors": [],
+    "sheets": [],
+    "changes": [
+      {
+        "path": [
+          "body",
+          "p",
+          0
+        ],
+        "original": "Before after",
+        "accepted": "Before new after"
+      }
+    ]
+  }
 }

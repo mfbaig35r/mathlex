@@ -109,7 +109,7 @@ alone (EV-1).
 
 The document's failures are the schema findings (`schema-rules.md` §2), the
 rule findings (§3), the presentation findings (`presentation.md`, M2), the term and
-cross-reference findings (`terms.md`, M3), the form deviations not accepted (§6), the type and
+cross-reference findings (`terms.md`, M3), the form deviations not accepted (§6), the tracked changes not accepted (`core.form.tracked_change`, `form_text`, one per change the reader lists, `docx.md` §8: `at` the paragraph's path, `expected` its original text, `found` its accepted text; a deviation sign-off accepts one exactly as it accepts a form deviation, D5), the type and
 package findings (§2 above) and the source-currency finding: the document
 needs an in-force `core.source_currency` assumption covering it and every
 source its `value`, `copied` and `embedded` claims use (`records.md` §6),

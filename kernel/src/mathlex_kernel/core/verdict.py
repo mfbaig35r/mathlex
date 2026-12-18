@@ -138,10 +138,11 @@ def build(verified: bundle.Verified, failures: list[Failure], readers: Readers) 
             run.sources[cast(str, source["hash"])] = document
     entries = cast(list[Obj], verified.bundle["documents"])
     for entry in entries:
+        view = cast(str | None, entry.get("view"))
         document = _read(
             run,
             cast(str, entry["file"]),
-            cast(str, entry["media_type"]),
+            cast(str, entry["media_type"]) + ("" if view is None else f"#{view}"),
             f"document {entry['id']!r}",
         )
         run.documents[cast(str, entry["id"])] = document
@@ -441,6 +442,7 @@ def _document(run: Run, entry: Obj) -> Obj:
         if document is not None:
             failures.extend(presentation.check(document, typedef.presentation))
             failures.extend(terms.check(document, typedef.terms))
+            failures.extend(_accepting(run, document_id, _tracked(document), statuses))
         if (
             typedef.form is not None
             and typedef.spec is not None
@@ -557,7 +559,23 @@ def _form(
         for c in ir_claims
         if "value" in c
     }
-    for failure in forms.check_form(document, form, spec, locations, values, keep):
+    yield from _accepting(
+        run,
+        document_id,
+        forms.check_form(document, form, spec, locations, values, keep),
+        statuses,
+    )
+
+
+def _accepting(
+    run: Run,
+    document_id: str,
+    found: Iterable[Failure],
+    statuses: dict[str, records.Status],
+) -> Iterable[Failure]:
+    """The deviations no in-force sign-off accepts (forms.md §4); an accepting
+    sign-off is relied on, and one not in force is reported beside the deviation."""
+    for failure in found:
         if failure.error_class == "presentation":
             yield failure  # no sign-off accepts a lost look (presentation.md §2)
             continue
@@ -570,6 +588,21 @@ def _form(
         yield failure
         if accepted is not None:
             yield from accepted.failures
+
+
+def _tracked(document: model.Document) -> Iterable[Failure]:
+    """Every tracked change is a form deviation (D5, docx.md §8), accepted like any
+    other at its paragraph with the accepted view's text."""
+    for change in document.changes:
+        yield Failure(
+            code="core.form.tracked_change",
+            error_class="form_text",
+            message=f"the paragraph at {list(change.path)} carries a tracked change: "
+            "resolve it in the draft or accept it with a deviation sign-off",
+            expected=change.original,
+            found=change.accepted,
+            at={"path": cast(Json, list(change.path))},
+        )
 
 
 def _goal_id(document_id: str, failure: Failure) -> str | None:

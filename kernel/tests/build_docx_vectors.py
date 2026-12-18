@@ -585,12 +585,48 @@ CASES: dict[str, tuple[Callable[[DocxBuilder], None], str | None]] = {
     "styles": (_styles, None),
     "unsupported-numbering": (_unsupported_numbering, "unsupported_numbering"),
     "tracked-insertion": (
-        _error(p("<w:ins>" + run("new") + "</w:ins>")),
-        "tracked_changes",
+        _error(p(run("Before "), "<w:ins>" + run("new ") + "</w:ins>", run("after"))),
+        None,
+    ),
+    "tracked-deletion": (
+        _error(
+            p(
+                run("Keep "),
+                "<w:del><w:r><w:delText>gone </w:delText></w:r></w:del>",
+                run("this"),
+            )
+        ),
+        None,
+    ),
+    "tracked-move": (
+        _error(
+            p("<w:moveTo>" + run("Moved here") + "</w:moveTo>")
+            + p(
+                '<w:moveFromRangeStart w:id="1" w:name="m"/>'
+                "<w:moveFrom><w:r><w:t>Moved here</w:t></w:r></w:moveFrom>"
+                '<w:moveFromRangeEnd w:id="1"/>',
+                run(" stays"),
+            )
+        ),
+        None,
     ),
     "tracked-property-change": (
-        _error(p(r(t("x"), rpr="<w:rPrChange/>"))),
-        "tracked_changes",
+        _error(p(r(t("x"), rpr="<w:rPrChange/>")) + p(run("untouched"))),
+        None,
+    ),
+    "tracked-paragraph-mark": (
+        _error(p(run("joined"), ppr="<w:rPr><w:del/></w:rPr>")),
+        "tracked_structure",
+    ),
+    "tracked-row": (
+        _error(tbl("<w:tr><w:trPr><w:ins/></w:trPr>" + tc(p(run("x"))) + "</w:tr>")),
+        "tracked_structure",
+    ),
+    "tracked-cell": (
+        _error(
+            tbl(tr("<w:tc><w:tcPr><w:cellIns/></w:tcPr>" + p(run("x")) + "</w:tc>"))
+        ),
+        "tracked_structure",
     ),
     "alt-chunk": (_error('<w:altChunk r:id="rId9"/>'), "alt_chunk"),
     "comment-in-control": (_comment_in_control, "comment_in_control"),

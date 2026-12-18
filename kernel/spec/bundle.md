@@ -64,6 +64,12 @@ Nothing raises.
    This is not a failure: what depends on an unapproved package is capped at
    Assumed (architecture §4 step 1).
 
+A document entry may name a **view** of a draft with tracked changes (D5,
+`docx.md` §8): `accepted` (the default) or `original`. The same file may be
+listed twice, once per view, as two documents with their own ids, IRs and
+records. The kernel reads the entry with the reader registered for
+`<media type>#<view>`.
+
 A source may be a **text layer** (ADR 0004, D5): text an elaborator made of a
 PDF or a scan, which the kernel never reads. Its entry carries `layer`: the
 original's hash (`of`) and the `method` that made it (engine, version,

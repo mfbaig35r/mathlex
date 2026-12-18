@@ -1,3 +1,43 @@
 {
-  "error": "tracked_changes"
+  "document": {
+    "reader": "docx",
+    "parts": [
+      {
+        "name": "body",
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "x",
+            "runs": [
+              {
+                "text": "x"
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "untouched",
+            "runs": [
+              {
+                "text": "untouched"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "anchors": [],
+    "sheets": [],
+    "changes": [
+      {
+        "path": [
+          "body",
+          "p",
+          0
+        ],
+        "original": "x",
+        "accepted": "x"
+      }
+    ]
+  }
 }

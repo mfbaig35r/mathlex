@@ -1,0 +1,34 @@
+{
+  "document": {
+    "reader": "docx",
+    "parts": [
+      {
+        "name": "body",
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Keep this",
+            "runs": [
+              {
+                "text": "Keep this"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "anchors": [],
+    "sheets": [],
+    "changes": [
+      {
+        "path": [
+          "body",
+          "p",
+          0
+        ],
+        "original": "Keep gone this",
+        "accepted": "Keep this"
+      }
+    ]
+  }
+}

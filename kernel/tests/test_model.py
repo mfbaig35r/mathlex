@@ -232,3 +232,19 @@ def test_resolved_looks_round_trip_and_an_empty_set_is_dropped() -> None:
         == model.Looks()
     )
     assert model.to_json(empty) == document({"text": "x"})
+
+
+def test_changes_round_trip_through_json() -> None:
+    document = model.Document(
+        "docx",
+        (),
+        changes=(model.Change(("body", "p", 0), "", "Inserted"),),
+    )
+    value = cast(dict[str, Any], model.to_json(document))
+    assert value["changes"] == [
+        {"path": ["body", "p", 0], "original": "", "accepted": "Inserted"}
+    ]
+    assert model.from_json(value) == document
+    assert "changes" not in cast(
+        dict[str, Any], model.to_json(model.Document("docx", ()))
+    )

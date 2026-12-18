@@ -508,3 +508,36 @@ def test_a_theme_without_a_minor_font_leaves_that_font_unknown() -> None:
     first, second = _paragraphs(document.part("body").blocks)
     assert first.runs[0].resolved is None
     assert second.runs[0].resolved == model.Looks(font="Calibri Light")
+
+
+def test_a_view_is_accepted_or_original() -> None:
+    builder = DocxBuilder()
+    builder.document(
+        p(run("Keep "), "<w:del><w:r><w:delText>gone</w:delText></w:r></w:del>")
+    )
+    data = builder.build()
+    assert docx.read(data, view="original").parts[0].blocks[0].text == "Keep gone"  # type: ignore[union-attr]
+    with pytest.raises(model.ReaderError, match="no view 'final'"):
+        docx.read(data, view="final")
+
+
+def test_a_deleted_field_is_a_field_again_in_the_original_view() -> None:
+    builder = DocxBuilder()
+    builder.document(
+        p(
+            "<w:del>"
+            '<w:r><w:fldChar w:fldCharType="begin"/></w:r>'
+            "<w:r><w:delInstrText> PAGE </w:delInstrText></w:r>"
+            '<w:r><w:fldChar w:fldCharType="separate"/></w:r>'
+            "<w:r><w:delText>3</w:delText></w:r>"
+            '<w:r><w:fldChar w:fldCharType="end"/></w:r>'
+            "</w:del>"
+        )
+    )
+    data = builder.build()
+    original = docx.read(data, view="original").parts[0].blocks[0]
+    accepted = docx.read(data).parts[0].blocks[0]
+    assert isinstance(original, model.Paragraph)
+    assert isinstance(accepted, model.Paragraph)
+    assert (original.text, len(original.fields)) == ("3", 1)
+    assert accepted.text == ""

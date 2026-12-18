@@ -55,7 +55,11 @@
         "file": { "$ref": "urn:mathlex:schemas:common:1#/$defs/hash" },
         "media_type": { "$ref": "urn:mathlex:schemas:common:1#/$defs/media_type" },
         "ir": { "$ref": "urn:mathlex:schemas:common:1#/$defs/hash" },
-        "type": { "$ref": "urn:mathlex:schemas:common:1#/$defs/type_ref" }
+        "type": { "$ref": "urn:mathlex:schemas:common:1#/$defs/type_ref" },
+        "view": {
+          "description": "For a draft with tracked changes (D5, docx.md §8): `accepted` (the default) reads it with the changes applied, each one a form deviation; `original` reads it as it was before them. The same file may be listed once per view, as two documents.",
+          "enum": ["accepted", "original"]
+        }
       }
     },
     "package": {

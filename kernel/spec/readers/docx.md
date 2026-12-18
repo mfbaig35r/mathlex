@@ -193,11 +193,35 @@ is not part of it and not part of canonical text.
 The label is not in canonical text, so spans and anchors are unchanged by
 numbering; the form check compares labels beside text (`forms.md` §3).
 
-## 8. Refusals that apply anywhere in a part
+## 8. Tracked changes, and refusals that apply anywhere in a part
+
+A draft with tracked changes (D5, decided 2026-12-17) is read in one of two
+**views**, chosen by the document entry (`bundle.md`): `accepted` (the
+default) and `original`.
+
+- **Accepted:** `w:ins` and `w:moveTo` are unwrapped (their content kept);
+  `w:del` and `w:moveFrom` are dropped with their content.
+- **Original:** the reverse. `w:ins` and `w:moveTo` are dropped; `w:del` and
+  `w:moveFrom` are unwrapped, `w:delText` read as `w:t` and `w:delInstrText`
+  as `w:instrText`.
+- **Both views:** move range marks and every `w:*Change` element (the
+  formatting before a change) are dropped; the current formatting is the
+  one read.
+
+Every paragraph a tracked change touches (one that contains any of the
+elements above) is listed, in document order, in the accepted view's
+`changes`: its path, its text in the original view and its text in the
+accepted view (equal when only its formatting changed; `model.md` §5). The
+original view lists none. Each listed change is a form deviation
+(`verdict.md` §5).
+
+Tracked changes to structure have no paragraph-for-paragraph match between
+the views and are refused:
 
 | Code | When |
 |---|---|
-| `tracked_changes` | any `w:ins`, `w:del`, `w:moveFrom`, `w:moveTo`, their range marks, `w:delText`, `w:delInstrText`, `w:cellIns`, `w:cellDel`, `w:cellMerge`, or any `w:*Change` element |
+| `tracked_structure` | an inserted or deleted paragraph mark (`w:ins` or `w:del` in a paragraph's `w:pPr` or its `w:rPr`), an inserted or deleted table row (in `w:trPr`), or `w:cellIns`, `w:cellDel`, `w:cellMerge` |
+| `view` | a view other than `accepted` or `original` |
 | `alt_chunk` | any `w:altChunk` |
 | `unsupported_element` | any element in the math namespace |
 | `comment_in_control` | a comment range mark or reference inside any `w:sdt` (comments outside controls are ignored) |

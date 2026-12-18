@@ -7,6 +7,7 @@ the readers its media types select, and the verdict names them.
 
 from __future__ import annotations
 
+from functools import partial
 from pathlib import Path
 
 from mathlex_kernel.core import verdict
@@ -18,6 +19,13 @@ READERS: verdict.Readers = {
     "text/markdown": ("text", text.read),
     OOXML + "wordprocessingml.document": ("docx", docx.read),
     OOXML + "spreadsheetml.sheet": ("xlsx", xlsx.read),
+    # A document entry with `view: original` reads its draft before tracked changes
+    # (docx.md §8, D5); the core asks for "<media type>#<view>".
+    OOXML + "wordprocessingml.document#accepted": ("docx", docx.read),
+    OOXML + "wordprocessingml.document#original": (
+        "docx",
+        partial(docx.read, view="original"),
+    ),
 }
 
 

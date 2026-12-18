@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from typing import cast
 from xml.etree import ElementTree as ET
 
 from mathlex_kernel.core.canonical import content_address
@@ -11,6 +12,7 @@ from mathlex_kernel.core.model import (
     Anchor,
     Block,
     Cell,
+    Change,
     Document,
     Looks,
     Paragraph,
@@ -21,6 +23,7 @@ from mathlex_kernel.core.model import (
     Run,
     Section,
     Table,
+    locate,
 )
 from mathlex_kernel.core.opc import Package, R, split
 from mathlex_kernel.readers.docx.numbering import Numbering
@@ -51,6 +54,14 @@ TRACKED = frozenset(
         "cellMerge",
     }
 )
+#: Tracked changes the two views cannot reconcile paragraph by paragraph: refused.
+STRUCTURAL = frozenset({"cellIns", "cellDel", "cellMerge"})
+MOVE_MARKS = frozenset(
+    {"moveFromRangeStart", "moveFromRangeEnd", "moveToRangeStart", "moveToRangeEnd"}
+)
+#: Set on a paragraph a tracked change touches, while its part is read (§8).
+CHANGED = "{urn:mathlex:docx}changed"
+VIEWS = ("accepted", "original")
 COMMENT_MARKS = frozenset({"commentRangeStart", "commentRangeEnd", "commentReference"})
 #: Elements that may appear among blocks, rows or cells and carry nothing the model keeps.
 BLOCK_IGNORE = frozenset(
@@ -142,8 +153,12 @@ class _ParagraphState:
 class Reader:
     """Reads one package into a document. One instance per document."""
 
-    def __init__(self, package: Package) -> None:
+    def __init__(self, package: Package, view: str = "accepted") -> None:
+        if view not in VIEWS:
+            raise ReaderError("view", f"no view {view!r}: accepted or original")
         self.package = package
+        self.view = view
+        self.changed: list[Path] = []
         self.anchors: list[Anchor] = []
         self.textboxes: list[Part] = []
         self.numbering = Numbering.read(package, package.main_part())
@@ -161,18 +176,27 @@ class Reader:
             for target in self.package.related(main, kind)[:1]:
                 parts.append(Part(kind, self._notes(self._part(target), kind, target)))
         parts.extend(self.textboxes)
-        return Document(NAME, tuple(parts), tuple(self.anchors))
+        document = Document(NAME, tuple(parts), tuple(self.anchors))
+        if self.view != "accepted" or not self.changed:
+            return document
+        original = Reader(self.package, "original").read()
+        changes = tuple(
+            Change(path, _text(original, path), _text(document, path))
+            for path in self.changed
+        )
+        return Document(NAME, document.parts, document.anchors, changes=changes)
 
     # -- parts ---------------------------------------------------------------
 
     def _part(self, name: str) -> ET.Element:
         root = self.package.xml(name)
+        _refuse_structural(root, name)
+        for paragraph in root.iter(W + "p"):
+            if any(_is_change(e) for e in paragraph.iter() if e is not paragraph):
+                paragraph.set(CHANGED, "1")
+        _apply_view(root, self.view)
         for element in root.iter():
             namespace, local = split(element.tag)
-            if namespace == W and (local in TRACKED or local.endswith("Change")):
-                raise ReaderError(
-                    "tracked_changes", f"{name!r} contains tracked changes"
-                )
             if namespace == W and local == "altChunk":
                 raise ReaderError("alt_chunk", f"{name!r} embeds an altChunk")
             if namespace == M:
@@ -363,6 +387,8 @@ class Reader:
         self, element: ET.Element, path: Path, part: str, table_style: str | None
     ) -> Paragraph:
         state = _ParagraphState(table_style=table_style)
+        if element.get(CHANGED):
+            self.changed.append(path)
         properties = element.find(W + "pPr")
         numbering = None
         if properties is not None:
@@ -508,6 +534,77 @@ class Reader:
 
 
 # -- helpers -------------------------------------------------------------------
+
+
+def _is_change(element: ET.Element) -> bool:
+    namespace, local = split(element.tag)
+    return namespace == W and (local in TRACKED or local.endswith("Change"))
+
+
+def _refuse_structural(root: ET.Element, name: str) -> None:
+    """A tracked change to a paragraph mark, a table row or a cell has no paragraph
+    for paragraph match between the views (§8)."""
+    for element in root.iter():
+        namespace, local = split(element.tag)
+        if namespace == W and local in STRUCTURAL:
+            raise ReaderError(
+                "tracked_structure", f"{name!r} tracks a change to a table cell"
+            )
+    marks = [
+        properties
+        for tag, inner in ((W + "p", W + "pPr"), (W + "tr", W + "trPr"))
+        for holder in root.iter(tag)
+        for properties in [holder.find(inner)]
+        if properties is not None
+    ]
+    for properties in marks:
+        candidates = [properties, *properties.findall(W + "rPr")]
+        if any(
+            c.find(W + "ins") is not None or c.find(W + "del") is not None
+            for c in candidates
+        ):
+            raise ReaderError(
+                "tracked_structure",
+                f"{name!r} tracks an inserted or deleted paragraph mark or table row",
+            )
+
+
+def _apply_view(root: ET.Element, view: str) -> None:
+    """Make the part what the view shows: the accepted view keeps insertions and
+    drops deletions, the original the reverse; formatting changes and move marks go."""
+    dropped, unwrapped = (
+        ({"del", "moveFrom"}, {"ins", "moveTo"})
+        if view == "accepted"
+        else ({"ins", "moveTo"}, {"del", "moveFrom"})
+    )
+    changed = True
+    while changed:
+        changed = False
+        for parent in list(root.iter()):
+            children: list[ET.Element] = []
+            for child in parent:
+                namespace, local = split(child.tag)
+                if namespace == W and (
+                    local in dropped or local in MOVE_MARKS or local.endswith("Change")
+                ):
+                    changed = True
+                elif namespace == W and local in unwrapped:
+                    children.extend(child)
+                    changed = True
+                else:
+                    children.append(child)
+            parent[:] = children
+    if view == "original":
+        for element in root.iter():
+            if element.tag == W + "delText":
+                element.tag = W + "t"
+            elif element.tag == W + "delInstrText":
+                element.tag = W + "instrText"
+
+
+def _text(document: Document, path: Path) -> str:
+    """The text of the paragraph at ``path``: recorded only for paragraphs."""
+    return cast(Paragraph, locate(document, path)).text
 
 
 def _tag(control: ET.Element) -> str | None:

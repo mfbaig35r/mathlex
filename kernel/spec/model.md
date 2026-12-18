@@ -122,6 +122,11 @@ The vectors, and anything that compares two kernels' readers, use this form:
 }
 ```
 
+A draft with tracked changes read in its accepted view also has `changes`
+(`docx.md` §8), present only when there are some: `[{ "path": [...],
+"original": "…", "accepted": "…" }]`, one per paragraph a change touched, in
+document order.
+
 Optional properties are present only when they have a value. Cells are
 ordered by address. Everything else keeps document order. The form is
 canonical JSON when hashed.
