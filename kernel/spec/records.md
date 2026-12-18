@@ -26,12 +26,16 @@ with any failure is not in force.
 
 ## 2. Binding
 
-A **sign-off** that covers a document (`claim`, `deviation`, `open_item`)
+A **sign-off** that covers a document (`claim`, `deviation`, `open_item`,
+`text_layer`)
 binds to that document: `bound.type`, `bound.document` (the file's address)
 and `bound.ir`, when given, must equal the bundle's; a document the bundle
 does not have is a binding failure. `bound.sources` must all be bundle
 sources and `bound.library` all listed manifests. A `package` sign-off's
-`covers.manifest` must be a listed manifest.
+`covers.manifest` must be a listed manifest. A `text_layer` sign-off (ADR 0004,
+D5) also binds to its document, and its `covers.source` must be a bundle
+source; it confirms the layer only at the `covers.locators` it names
+(`verdict.md` §3).
 
 An **assumption**'s `covers.documents` must all be bundle documents and its
 `covers.sources` all bundle sources.

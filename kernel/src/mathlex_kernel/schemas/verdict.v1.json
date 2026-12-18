@@ -296,6 +296,7 @@
               "formula_cell",
               "unapproved_package",
               "source_currency",
+              "text_layer",
               "accepted_open_item"
             ]
           }

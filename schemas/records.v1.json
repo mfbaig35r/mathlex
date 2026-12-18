@@ -178,6 +178,37 @@
               "minLength": 1
             }
           }
+        },
+        {
+          "description": "Confirms a text layer for the locators cited: the layer's text at each one is what the original shows (ADR 0004, D5).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "document",
+            "source",
+            "locators"
+          ],
+          "properties": {
+            "kind": {
+              "const": "text_layer"
+            },
+            "document": {
+              "$ref": "urn:mathlex:schemas:common:1#/$defs/document_id"
+            },
+            "source": {
+              "description": "The text layer's hash.",
+              "$ref": "urn:mathlex:schemas:common:1#/$defs/hash"
+            },
+            "locators": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "$ref": "urn:mathlex:schemas:common:1#/$defs/source_locator"
+              }
+            }
+          }
         }
       ]
     },

@@ -102,6 +102,8 @@ class Run:
     statuses: dict[str, dict[str, records.Status]] = field(default_factory=dict)
     #: Types loaded so far, by kind and reference: a set's documents share a form, read once.
     types: dict[str, TypeDef] = field(default_factory=dict)
+    #: The bundle's sources that are text layers (ADR 0004).
+    layers: frozenset[str] = frozenset()
 
 
 def check(root: Path, readers: Readers) -> Result:
@@ -114,7 +116,20 @@ def check(root: Path, readers: Readers) -> Result:
 
 def build(verified: bundle.Verified, failures: list[Failure], readers: Readers) -> Obj:
     """The verdict for a verified bundle."""
-    run = Run(verified, readers, {}, {}, {}, set(), failures)
+    run = Run(
+        verified,
+        readers,
+        {},
+        {},
+        {},
+        set(),
+        failures,
+        layers=frozenset(
+            cast(str, s["hash"])
+            for s in cast(list[Obj], verified.bundle["sources"])
+            if "layer" in s
+        ),
+    )
     for source in cast(list[Obj], verified.bundle["sources"]):
         document = _read(
             run, cast(str, source["hash"]), cast(str, source["media_type"]), "source"
@@ -461,8 +476,9 @@ def _document(run: Run, entry: Obj) -> Obj:
     accepted = records.accepted_goals(document_id, run.verified.records, statuses)
     overrides = records.overrides(document_id, run.verified.records, statuses)
     run.relied_on["signoffs"].update(overrides)
+    confirmed = records.confirmed_layers(document_id, run.verified.records, statuses)
     certificates = [
-        _certificate(run, document_id, c, o, caps, statuses, accepted)
+        _certificate(run, document_id, c, o, caps, statuses, accepted, confirmed)
         for c, o in zip(ir_claims, outcomes, strict=True)
     ]
     for certificate in certificates:
@@ -599,6 +615,7 @@ def _certificate(
     caps: dict[str, str],
     statuses: dict[str, records.Status],
     accepted: dict[str, records.Status],
+    confirmed: dict[tuple[str, bytes], records.Status],
 ) -> Obj:
     evidence = cast(Obj, claim["evidence"])
     cited: dict[str, list[str]] = {
@@ -617,10 +634,12 @@ def _certificate(
         else:
             outcome.failures.append(failure)
     sourced = caps.get("sourced") if outcome.type in SOURCED else None
+    layer = _layer_cap(run, outcome, evidence, confirmed, cited)
     reasons = (
         ("formula_cell", outcome.cap),
         ("unapproved_package", caps.get("*")),
         ("source_currency", sourced),
+        ("text_layer", layer),
     )
     capped_by = [reason for reason, cap in reasons if cap is not None]
     level = BASE_LEVEL.get(outcome.type, "Matched")
@@ -652,6 +671,29 @@ def _certificate(
     if outcome.value is not None:
         certificate["value"] = outcome.value
     return certificate
+
+
+def _layer_cap(
+    run: Run,
+    outcome: claims.Outcome,
+    evidence: Obj,
+    confirmed: dict[tuple[str, bytes], records.Status],
+    cited: dict[str, list[str]],
+) -> str | None:
+    """Assumed when a sourced claim cites a text layer no in-force sign-off confirms
+    at its locator (ADR 0004, D5); a confirmation not in force is reported."""
+    if outcome.type not in SOURCED or evidence.get("source") not in run.layers:
+        return None
+    status = confirmed.get(
+        (cast(str, evidence["source"]), canonical.dumps(evidence.get("locator")))
+    )
+    if status is not None and status.in_force:
+        cited["signoffs"].append(status.address)
+        run.relied_on[RECORD_LISTS["signoff"]].add(status.address)
+        return None
+    if status is not None:
+        outcome.failures.extend(status.failures)
+    return "Assumed"
 
 
 def _record_backing(

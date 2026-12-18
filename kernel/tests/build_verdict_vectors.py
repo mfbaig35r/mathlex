@@ -20,6 +20,7 @@ from typing import cast
 from bundle_builder import BundleBuilder
 
 from mathlex_kernel import check
+from mathlex_kernel.core import canonical
 from mathlex_kernel.core.canonical import Json
 
 VECTORS = Path(__file__).resolve().parents[2] / "conformance" / "vectors" / "verdict"
@@ -548,6 +549,101 @@ def rehearsal(p: Parts) -> Obj:
     return p.bundle(authority={"kind": "rehearsal", "id": "rehearsal"})
 
 
+#: The term sheet, declared a text layer of a (pretend) scan: ADR 0004, D5.
+SCAN = "sha256:" + "6" * 64
+LAYER: Obj = {
+    "of": SCAN,
+    "method": {"engine": "tesseract", "version": "5.5.5", "settings": "eng, psm 3"},
+}
+
+
+def _layered(p: Parts, records: dict[str, list[str]] | None = None) -> Obj:
+    return p.bundle(
+        records,
+        sources=[
+            {
+                "hash": p.term_sheet,
+                "class": "term_sheet",
+                "media_type": TEXT,
+                "layer": LAYER,
+            }
+        ],
+    )
+
+
+def _party_a_locator(p: Parts) -> Json:
+    ir = cast(Obj, canonical.loads(p.b.blobs[p.ir]))
+    claim = _claim(cast(list[Obj], ir["claims"]), "party_a")
+    return cast(Obj, claim["evidence"])["locator"]
+
+
+def text_layer_unconfirmed(p: Parts) -> Obj:
+    """Every claim citing the layer stops at Assumed (capped_by text_layer)."""
+    return _layered(p)
+
+
+def text_layer_confirmed(p: Parts) -> Obj:
+    """A sign-off confirms the layer at party_a's locator: that claim is not capped."""
+    confirmation = p.b.add_json(
+        p.signoff(
+            {
+                "kind": "text_layer",
+                "document": "nda",
+                "source": p.term_sheet,
+                "locators": [_party_a_locator(p)],
+            }
+        )
+    )
+    return _layered(p, p.with_records(signoffs=[confirmation]))
+
+
+def text_layer_lapsed_confirmation(p: Parts) -> Obj:
+    """The confirmation lapsed before the as-of date: it confirms nothing, and
+    party_a reports it, so the claim is Open (never a silent lapse)."""
+    confirmation = p.b.add_json(
+        p.signoff(
+            {
+                "kind": "text_layer",
+                "document": "nda",
+                "source": p.term_sheet,
+                "locators": [_party_a_locator(p)],
+            },
+            valid_until="2026-01-01",
+        )
+    )
+    return _layered(p, p.with_records(signoffs=[confirmation]))
+
+
+def text_layer_reconfirmed(p: Parts) -> Obj:
+    """A current confirmation and an earlier one that lapsed, for the same locator:
+    the current one counts, and the lapsed one is not reported."""
+    covers: Obj = {
+        "kind": "text_layer",
+        "document": "nda",
+        "source": p.term_sheet,
+        "locators": [_party_a_locator(p)],
+    }
+    current = p.b.add_json(p.signoff(covers))
+    lapsed = p.b.add_json(p.signoff(covers, valid_until="2026-01-01"))
+    return _layered(p, p.with_records(signoffs=[current, lapsed]))
+
+
+def text_layer_wrong_source(p: Parts) -> Obj:
+    """A confirmation of a layer the bundle does not have binds to nothing: not in
+    force, and party_a says so."""
+    confirmation = p.b.add_json(
+        p.signoff(
+            {
+                "kind": "text_layer",
+                "document": "nda",
+                "source": SCAN,
+                "locators": [_party_a_locator(p)],
+            }
+        )
+    )
+    return _layered(p, p.with_records(signoffs=[confirmation]))
+
+
 def unstated_authority(p: Parts) -> Obj:
     """A ledger that has published no statement: a rehearsal in all but name."""
     return p.bundle(authority={"kind": "ledger", "id": "ledger.example.internal"})
@@ -770,6 +866,11 @@ CASES: dict[str, Callable[[Parts], Obj]] = {
     "final_requested": final_requested,
     "rehearsal": rehearsal,
     "unstated_authority": unstated_authority,
+    "text_layer_unconfirmed": text_layer_unconfirmed,
+    "text_layer_confirmed": text_layer_confirmed,
+    "text_layer_lapsed_confirmation": text_layer_lapsed_confirmation,
+    "text_layer_reconfirmed": text_layer_reconfirmed,
+    "text_layer_wrong_source": text_layer_wrong_source,
     "open_value": open_value,
     "accepted_open_item": accepted_open_item,
     "no_source_currency": no_source_currency,

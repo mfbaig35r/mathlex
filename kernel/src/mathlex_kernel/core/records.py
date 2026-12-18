@@ -16,7 +16,7 @@ from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from typing import cast
 
-from mathlex_kernel.core import claims, model
+from mathlex_kernel.core import canonical, claims, model
 from mathlex_kernel.core.canonical import Json
 from mathlex_kernel.core.failures import Failure
 
@@ -176,6 +176,14 @@ def _signoff(address: str, record: Obj, context: Context) -> Iterable[Failure]:
             )
         else:
             yield from _bound(address, bound, info)
+    if kind == "text_layer" and covers["source"] not in context.sources:
+        yield _fail(
+            "binding",
+            "stale_source",
+            address,
+            "confirms a text layer the bundle does not have",
+            found=cast(str, covers["source"]),
+        )
     if kind == "package" and covers["manifest"] not in context.manifests:
         yield _fail(
             "binding",
@@ -486,6 +494,24 @@ def accepted_goals(
             if status.in_force or goal not in accepted:
                 accepted[goal] = status
     return accepted
+
+
+def confirmed_layers(
+    document: str, records: Mapping[str, Obj], statuses: Mapping[str, Status]
+) -> dict[tuple[str, bytes], Status]:
+    """(Text layer, canonical locator) to the sign-off confirming it for the document,
+    in force if one is (ADR 0004, D5)."""
+    confirmed: dict[tuple[str, bytes], Status] = {}
+    for address, status in statuses.items():
+        if status.kind != "signoff":
+            continue
+        covers = cast(Obj, records[address]["covers"])
+        if covers["kind"] == "text_layer" and covers["document"] == document:
+            for locator in cast(list[Json], covers["locators"]):
+                key = (cast(str, covers["source"]), canonical.dumps(locator))
+                if status.in_force or key not in confirmed:
+                    confirmed[key] = status
+    return confirmed
 
 
 def overrides(

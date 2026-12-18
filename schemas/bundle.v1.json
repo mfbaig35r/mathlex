@@ -78,7 +78,33 @@
           "description": "What kind of source this is, in the library's vocabulary (commitment_letter, rent_roll).",
           "$ref": "urn:mathlex:schemas:common:1#/$defs/dotted_name"
         },
-        "media_type": { "$ref": "urn:mathlex:schemas:common:1#/$defs/media_type" }
+        "media_type": { "$ref": "urn:mathlex:schemas:common:1#/$defs/media_type" },
+        "layer": {
+          "description": "Present when this source is a text layer an elaborator made of a PDF or a scan (ADR 0004, D5): the original's hash and the method that made the layer. The kernel never reads the original; a claim citing a layer stops at Assumed unless a sign-off confirms the layer for the locator it cites (records.md §2).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["of", "method"],
+          "properties": {
+            "of": {
+              "description": "The hash of the PDF or scan the layer was made from.",
+              "$ref": "urn:mathlex:schemas:common:1#/$defs/hash"
+            },
+            "method": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["engine", "version"],
+              "properties": {
+                "engine": { "type": "string", "minLength": 1 },
+                "version": { "type": "string", "minLength": 1 },
+                "settings": {
+                  "description": "How the engine was run: language, page segmentation, resolution.",
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        }
       }
     }
   }

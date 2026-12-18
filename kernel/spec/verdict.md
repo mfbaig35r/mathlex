@@ -72,8 +72,17 @@ root does not roster is Open with `core.verdict.record` (`stale_source`); one
 whose record does not cover it is Open with the records stage's failure.
 
 **Why a claim is capped** is stated in its certificate's `capped_by`, in this
-order: `formula_cell`, `unapproved_package`, `source_currency`, and
-`accepted_open_item` (below). It is empty when nothing capped the level.
+order: `formula_cell`, `unapproved_package`, `source_currency`, `text_layer`,
+and `accepted_open_item` (below). It is empty when nothing capped the level.
+
+**Text layers (ADR 0004, D5).** A `value`, `copied` or `embedded` claim whose
+evidence source is a text layer (a source with `layer`, `bundle.md` §2) is
+capped at Assumed (`text_layer`) unless an in-force sign-off covers `kind:
+text_layer` for the document, that layer and the claim's evidence locator
+(compared as canonical JSON); then the claim is not capped and the sign-off is
+relied on and listed. A matching sign-off that is not in force confirms
+nothing, and its failures are added to the claim's, so a lapsed or revoked
+confirmation is never silent.
 
 **Accepted open items (HR-4).** An Open claim becomes Assumed when an in-force
 sign-off covers `kind: open_item` for the document with goal `<document
@@ -172,7 +181,9 @@ plain-text mutual NDA checked against a two-package library and change one
 thing each:
 
 `clean`, `final_requested`, `rehearsal`, `unstated_authority` (a ledger with no
-statement: a rehearsal, `bundle.md` §2), `open_value` (a wrong quote under
+statement: a rehearsal, `bundle.md` §2), `text_layer_unconfirmed`,
+`text_layer_confirmed`, `text_layer_lapsed_confirmation`,
+`text_layer_reconfirmed` and `text_layer_wrong_source` (the term sheet declared a text layer, §3), `open_value` (a wrong quote under
 `purpose: final`), `accepted_open_item`, `no_source_currency`,
 `unapproved_package`, `obligation_and_rule` and `accepted_rule` (a four-year
 term, on the type defined without its form, since the form has no hole for

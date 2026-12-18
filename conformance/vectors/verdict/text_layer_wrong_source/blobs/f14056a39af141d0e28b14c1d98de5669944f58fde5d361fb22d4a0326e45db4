@@ -1,0 +1,1 @@
+{"at":"2026-12-09T15:00:00Z","bound":{"type":"example.nda@0.1.0"},"by":"reviewer@example.com","covers":{"document":"nda","kind":"text_layer","locators":[{"end":31,"path":["body","p",1],"start":9}],"source":"sha256:6666666666666666666666666666666666666666666666666666666666666666"},"role":"approver","signoff":"1"}

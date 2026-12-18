@@ -64,6 +64,13 @@ Nothing raises.
    This is not a failure: what depends on an unapproved package is capped at
    Assumed (architecture §4 step 1).
 
+A source may be a **text layer** (ADR 0004, D5): text an elaborator made of a
+PDF or a scan, which the kernel never reads. Its entry carries `layer`: the
+original's hash (`of`) and the `method` that made it (engine, version,
+settings). The kernel reads the layer like any source of its media type, and
+claims citing it are capped at Assumed unless a sign-off confirms the layer at
+their locators (`verdict.md` §3).
+
 A trust root's `authority` cites, by address, the authority's published
 **statement** of what it warrants (`authority-statement.v1.json`, ADR 0015).
 The kernel carries it into the verdict and checks nothing about its content.
