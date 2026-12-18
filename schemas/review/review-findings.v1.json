@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mathlex:schemas:review-findings:1",
+  "title": "Blind review findings",
+  "description": "What one lawyer found in the drafts of a blind review packet, written without seeing any verdict (M5 PR 5.7, HR-7). Findings are matched to the answer keys and to the kernel's verdicts afterwards, by the quoted text, so a finding needs the words it is about, not a position in a file.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["review_findings", "reviewer", "drafts"],
+  "properties": {
+    "review_findings": { "const": "1" },
+    "reviewer": {
+      "description": "The packet's reviewer label, as its README gives it (for example reviewer-1). Not a name.",
+      "type": "string",
+      "minLength": 1
+    },
+    "completed": {
+      "description": "The day the review was finished, YYYY-MM-DD.",
+      "type": ["string", "null"],
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "drafts": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/draft" }
+    }
+  },
+  "$defs": {
+    "draft": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["deal", "file", "findings"],
+      "properties": {
+        "deal": { "type": "string", "minLength": 1 },
+        "file": {
+          "description": "The draft's path inside the packet.",
+          "type": "string",
+          "minLength": 1
+        },
+        "minutes": {
+          "description": "About how long the review of this draft took.",
+          "type": ["integer", "null"],
+          "minimum": 0
+        },
+        "findings": {
+          "description": "Everything found wrong in this draft; empty when nothing was.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/finding" }
+        },
+        "notes": { "type": "string" }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["quote", "class", "what", "confidence"],
+      "properties": {
+        "quote": {
+          "description": "The words in the draft the finding is about, copied exactly, enough to find them (a phrase or a sentence).",
+          "type": "string",
+          "minLength": 1
+        },
+        "where": {
+          "description": "Where it is, as a lawyer would say: a section, a page, a defined term.",
+          "type": "string"
+        },
+        "class": {
+          "description": "value_vs_source: a value differs from the sources. form_text: the form's own wording was changed. presentation: the look differs from the form (font, size, layout). other: anything else, explained in what.",
+          "enum": ["value_vs_source", "form_text", "presentation", "other"]
+        },
+        "what": {
+          "description": "What is wrong, in a sentence.",
+          "type": "string",
+          "minLength": 1
+        },
+        "expected": {
+          "description": "What it should say or look like, when known.",
+          "type": "string"
+        },
+        "confidence": { "enum": ["certain", "likely", "unsure"] }
+      }
+    }
+  }
+}

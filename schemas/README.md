@@ -21,6 +21,12 @@ test keeps the file equal to what the servers offer; regenerate it with
 `uv run mathlex-service tool-schemas > schemas/mcp/tools.v1.json`. It sits in a
 folder of its own so the kernel's embedded copies never include it (MCP-12).
 
+The blind review's findings are published in `review/review-findings.v1.json`
+(M5, HR-7): what a lawyer found in a draft without seeing any verdict, matched
+afterwards to answer keys and verdicts by the quoted text. The kernel never reads
+them, so they too sit in a folder of their own. Its `confidence` is the reviewer's,
+never a model's.
+
 Schemas are identified by URN (`urn:mathlex:schemas:<name>:<version>`) and
 reference each other by URN, so they resolve offline from this directory.
 
