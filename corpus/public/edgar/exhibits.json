@@ -1,0 +1,61 @@
+{
+  "about": "Public credit-agreement exhibits from SEC EDGAR (Mathlex M5 PR 5.3, D-H): a fixed set chosen for variety of structure, listed by accession number. `mathlex corpus edgar` fetches each once, exactly as filed, pins its sha256 here and writes the plain-text rendering the kernel reads. Public filings; no client data.",
+  "exhibits": [
+    {
+      "accession": "0001403161-23-000072",
+      "cik": "0001403161",
+      "file": "vex10163023.htm",
+      "structure": "Amended and restated five-year revolving credit agreement: large syndicate, investment grade, two revolving tranches.",
+      "sha256": "426c704f8269e1cf4cedfa37798aee9e241ec8509cbafe511102c1036613dc4a"
+    },
+    {
+      "accession": "0000779152-23-000028",
+      "cik": "0000779152",
+      "file": "jackhenry-termloanagreemen.htm",
+      "structure": "Term loan agreement: syndicated, an administrative agent, a single term facility.",
+      "sha256": "51786560e57ced646770b2c30b999a3f47ba9f7d47d9b0e75c142066cc558f14"
+    },
+    {
+      "accession": "0001108426-24-000017",
+      "cik": "0001108426",
+      "file": "pnm04012024ex101.htm",
+      "structure": "Amendment and restatement of a credit agreement: the restated agreement in full, after eleven earlier amendments.",
+      "sha256": "6cb567dadc565149a681dfbf8734eea1ae90d6332ca65fead2e03b72b5ed9315"
+    },
+    {
+      "accession": "0000950170-23-015756",
+      "cik": "0000202947",
+      "file": "cptp-ex10_b.htm",
+      "structure": "Bilateral loan agreement with one bank: a small borrower, \"made this day of\" style.",
+      "sha256": "bef069867d305118092c2bb5412266922a247e2f60b5c1ec64aa9ae2565cb973"
+    },
+    {
+      "accession": "0000950170-23-029875",
+      "cik": "0001477246",
+      "file": "sanw-ex10_1.htm",
+      "structure": "Term loan agreement with a lender that is not a bank: one borrower, one lender.",
+      "sha256": "a1fa8e57dfab629a6c9fa76a59865bd6afa2e3601356f5e43f9a9c1f834ba316"
+    },
+    {
+      "accession": "0001628280-23-025000",
+      "cik": "0001741231",
+      "file": "exhibit101executeddiploa.htm",
+      "structure": "Debtor-in-possession loan and security agreement: senior secured, super-priority, a bank as sole lender, several borrowers. Filed as page images, each with a hidden text layer, so it renders as one paragraph per page.",
+      "sha256": "b0648a61bbddf87319f1394036b14cf4f323707d19ba5b12d07b105e970ae1ad"
+    },
+    {
+      "accession": "0001683168-23-003966",
+      "cik": "0000867840",
+      "file": "poci_ex1001.htm",
+      "structure": "Short amendment to a bilateral loan agreement: changes stated against the agreement it amends.",
+      "sha256": "1868853007d41c1f62de4a5b0683e831c5a1a9c06136284bc2e284172030dd74"
+    },
+    {
+      "accession": "0000025354-02-000007",
+      "cik": "0000025354",
+      "file": "exh1044.txt",
+      "structure": "Short amendment to a revolving credit agreement, filed in 2002 as ASCII text: lines broken at a fixed width.",
+      "sha256": "fe81bf304a1861909df40bc82c703656f94ed4a4b5ab29d6928003e09309174b"
+    }
+  ]
+}
