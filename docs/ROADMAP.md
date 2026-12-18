@@ -153,6 +153,13 @@ reading of the reports carry to M4.
 
 ## M4. Ledger, API and MCP
 
+**In progress (2026-12-18).** Every exit step held from the first host (Claude
+Code), and its findings are fixed. Still open:
+
+- the second host, a short-lived private deployment (D-B). The proposal is in
+  `docs/walkthrough/M4-host-2.md` and waits on Fahad's choices;
+- D10's open part.
+
 0. The authority's shape is decided first (ADR 0015, Fahad's questions
    answered) and its statement of what it warrants is written and schematised
    before the ledger issues a non-rehearsal root.
@@ -184,6 +191,14 @@ reading of the reports carry to M4.
   including a sign-off confirmed by a person outside the model loop.
 
 ## M5. Human drafts
+
+**In progress (2026-12-18)** (`docs/roadmap/M5.md`).
+
+- **Landed:** 5.0 to 5.3, the human drafts, text layers, tracked changes and
+  the public EDGAR agreements, with `us.lending` in the library.
+- **Ready for the supervising lawyers (D2):** 5.4's Open-rate brief and 5.7's
+  blind review packets.
+- **Waiting on 5.4:** 5.5 and 5.6.
 
 1. **Form aligner** (untrusted). It proposes claim spans in an unanchored
    draft, and the kernel checks the alignment exactly.
