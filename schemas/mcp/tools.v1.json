@@ -858,6 +858,71 @@
       {
         "annotations": {
           "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true
+        },
+        "description": "What became of a sign-off you proposed: pending, confirmed or declined, by whom and when, and once confirmed the record that was signed. The person signs exactly what was proposed, in their own name and role; read valid_until and the rest from `signed`.",
+        "input": {
+          "properties": {
+            "matter": {
+              "title": "Matter",
+              "type": "string"
+            },
+            "proposal": {
+              "title": "Proposal",
+              "type": "string"
+            }
+          },
+          "required": [
+            "matter",
+            "proposal"
+          ],
+          "title": "proposal_statusArguments",
+          "type": "object"
+        },
+        "name": "proposal_status",
+        "output": {
+          "$defs": {
+            "Json": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "items": {
+                    "$ref": "#/$defs/Json"
+                  },
+                  "type": "array"
+                },
+                {
+                  "additionalProperties": {
+                    "$ref": "#/$defs/Json"
+                  },
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/Json"
+          },
+          "title": "proposal_statusDictOutput",
+          "type": "object"
+        }
+      },
+      {
+        "annotations": {
+          "destructiveHint": false,
           "idempotentHint": false,
           "openWorldHint": false,
           "readOnlyHint": false
