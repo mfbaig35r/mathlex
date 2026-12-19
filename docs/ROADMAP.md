@@ -153,12 +153,17 @@ reading of the reports carry to M4.
 
 ## M4. Ledger, API and MCP
 
-**In progress (2026-12-18).** Every exit step held from the first host (Claude
-Code), and its findings are fixed. Still open:
-
-- the second host, a short-lived private deployment (D-B). The proposal is in
-  `docs/walkthrough/M4-host-2.md` and waits on Fahad's choices;
-- D10's open part.
+**Exit met 2026-12-18** (`docs/roadmap/M4.md`, `docs/walkthrough/M4.md`):
+- **Three hosts:** every exit step held from Claude Code (locally), Claude
+  Desktop and ChatGPT on the web. The two remote hosts reached a short-lived
+  private deployment through OAuth, with a person confirming the sign-off
+  outside the model loop. The deployment was torn down the same day.
+- **Re-checking:** changing a source re-checks exactly what depends on it, and
+  lapses are shown.
+- **Findings:** each host's findings are fixed (#96, #97, #112).
+- **D10** is decided.
+- **Carried:** the supervising lawyers (D2), the outside reading of the spec
+  review reports, the library's CI deploy key, D1's last steps.
 
 0. The authority's shape is decided first (ADR 0015, Fahad's questions
    answered) and its statement of what it warrants is written and schematised
@@ -310,7 +315,7 @@ but the call is Fahad's.
 | D8 | Production deployment | M10 | Alongside the first producer, on whatever cloud subscription the firm running it approves. |
 | D9 | Accept the kernel budgets in ADR 0001 | M0 | **Decided 2026-12-09: accepted.** **Amendment 1 accepted the same evening: core 4,000; Amendment 2 at the M1 exit review: core 4,500 (ADR 0001).** **Amendment 3 Accepted 2026-12-11 in M3 PR 3.4: core 5,500, docx 1,400, with the counts in hand (core 4,548 after terms and cross-references; docx 800 after numbering and styles).** Core 2,500; docx 900; xlsx 300; text 150; html 600, with `explain` outside the kernel, the core count reviewed at the M1 exit, and a docx raise expected by ADR at M3 when numbering and styles land. |
 | D11 | The shape of the authority (ADR 0015): who runs the first non-rehearsal one, who enrols approvers, what it keeps, whether a shared authority is a goal | before M4 | **Decided 2026-12-10: all five answers as recommended (ADR 0015 §5).** The first producer's firm runs the first authority in M4; two people enrol approvers, one enrols signers, every enrolment a record; evidence kept while any verdict relies on it; a shared authority is the named destination, a separate entity, built only when two firms want mutual recognition; the project warrants the specification's implementability and the kernel's conformance, nothing else, Apache-2.0 at D1 with a trademark notice. |
-| D10 | Which MCP hosts first? | M4 | **Decided 2026-12-09: accepted as recommended.** Claude Code and Claude Desktop through the local mode from M1; the first producer's assistant through the remote mode in M4. Confirm any other host's MCP client support and terms before M4; a host that cannot call tools receives goal lists and explanations as documents through its upload path. |
+| D10 | Which MCP hosts first? | M4 | **Decided 2026-12-09: accepted as recommended.** Claude Code and Claude Desktop through the local mode from M1; the first producer's assistant through the remote mode in M4. Confirm any other host's MCP client support and terms before M4; a host that cannot call tools receives goal lists and explanations as documents through its upload path. **Open part decided 2026-12-18 (Fahad), as recommended:** first hosts are Claude Code, Claude Desktop and claude.ai (custom connector), and ChatGPT on the web (custom MCP server with a user-defined OAuth client), all checked through the M4 walk-through; Harvey next, once a workspace admin turns on its MCP connectors; MCP forms with no OAuth client field are not supported, because a host must keep one client to be approved per matter. |
 
 ## Requirements traceability
 
