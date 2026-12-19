@@ -626,7 +626,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "The goal list of a verdict: what is still open, why, and what would close it, paged. Name a document to restrict to it. Show this list to people as the server returns it.",
+        "description": "The goal list of a verdict: what is still open, why, and what would close it, paged. Name a document to restrict to it. Show this list to people as the server returns it. group_by=\"cause\" reads goals that share a reason as one group, with a count, the documents and the recorded reason for the change behind them. expiring_within=N also lists the records the verdict relies on that stop being in force within N days of its as-of date.",
         "input": {
           "properties": {
             "document": {
@@ -640,6 +640,30 @@
               ],
               "default": null,
               "title": "Document"
+            },
+            "expiring_within": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Expiring Within"
+            },
+            "group_by": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Group By"
             },
             "matter": {
               "title": "Matter",
