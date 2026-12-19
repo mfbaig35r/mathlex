@@ -336,6 +336,7 @@ but the call is Fahad's.
 | MCP-1 | M1 |
 | MCP-2 to MCP-11 | M4 |
 | MCP-12 | M0 (guards), M1 |
+| MCP-13 to MCP-16 | M4 follow-up (`docs/roadmap/M4-followup.md`) |
 | DEP-1 to DEP-3 | M4 |
 | ERR-1 | M1 |
 | ERR-2 | M9 |
@@ -345,6 +346,7 @@ but the call is Fahad's.
 | HR-3 | M1 (goal list), M9 (views) |
 | HR-6 | M9 |
 | HR-7 | M5 |
+| HR-10 | M4 follow-up |
 | NF-1 to NF-4, NF-7 | M1 |
 | NF-5 | M4 (access), M7 (model endpoints) |
 | NF-6 | M9 |

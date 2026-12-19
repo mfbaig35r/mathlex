@@ -188,7 +188,7 @@ Mathlex is most likely to be used as tools a model calls, from a drafting system
 | MCP-2 | The MCP server has a remote mode (`mathlex-mcp --http`) over streamable HTTP, stateless per request, with OAuth 2.1 against the deployment's identity provider and access scoped by matter. It rejects GET on the MCP endpoint. | Must |
 | MCP-3 | No tool sets a check level, signs, or approves. Every proposal a tool accepts (claims, repairs, alignments, library changes) is checked by the kernel from scratch. | Must |
 | MCP-4 | Tools take content hashes, never document bytes as arguments. Blobs reach the server through a blob endpoint or declared filesystem roots, and a tool that lacks a blob returns only the missing hashes. | Must |
-| MCP-5 | Tool outputs are model-sized: goal lists, counts by check level and error class, and one certificate at a time, paged for document sets. A verdict is a resource, not a tool return. | Must |
+| MCP-5 | Tool outputs are model-sized: goal lists, counts by check level and error class, and one certificate at a time, paged for document sets. A verdict is a resource, not a tool return. Each tool output is at most 50,000 characters of JSON and pages beyond that; a test holds every tool to it on the 56-document portfolio (M4 follow-up). | Must |
 | MCP-6 | Every tool output carries the verdict hash and a resource URI for the verdict. A host that shows results to people renders the verdict or goal list from the server, not the model's paraphrase. Tool descriptions say so. | Must |
 | MCP-7 | Document text in tool outputs (quotes, deviations, spans) is wrapped and labelled as data. Tool descriptions never ask the model to act on anything found inside a document. | Must |
 | MCP-8 | A sign-off is created only by an authenticated person through a channel the authority controls. `propose_signoff` makes a pending record; the host is never trusted to say who confirmed it. | Must |
@@ -196,6 +196,10 @@ Mathlex is most likely to be used as tools a model calls, from a drafting system
 | MCP-12 | Nothing MCP-shaped enters the kernel package. The MCP SDK is a platform dependency, and the M0 kernel guards fail on it. | Must |
 | MCP-10 | Tool and resource schemas are versioned and published with the IR, bundle and verdict schemas (ADR 0012), and each tool output is reviewed for model operability: size, paging, names a model can pass back, and nothing a person would have to read as raw JSON. | Must |
 | MCP-11 | The HTTP API and the MCP server share one service layer, so a host that uses either sees the same verdicts, goal lists and records. | Should |
+| MCP-13 | A host can find a matter's sources by class without knowing a hash: each source with its media type, whether and by what it was superseded, and how many documents and claims rely on it. | Must |
+| MCP-14 | Every answer about one verdict says its standing (current, stale, or replaced and by what), the bundle it checked, and where its as-of date came from: the bundle, the day of a re-check, or set ahead by an operator. | Must |
+| MCP-15 | A host can read what became of a proposal it made: pending, confirmed or declined, and the record made. The person confirms exactly the record proposed; nothing about it changes at confirmation. | Must |
+| MCP-16 | Changes explain themselves: each revoked record names its kind, the document it covered and the change that caused it, and goals that share a cause can be read as one group with a count. | Should |
 
 ## Model-assisted validation
 
@@ -231,6 +235,7 @@ Human judgment enters the system as named, dated sign-offs and assumptions, the 
 | HR-7 | Capture reviewer findings in a structured form so they become labelled data for evaluation. | Must |
 | HR-8 | Every certificate rests on a named assumption that its sources are the current versions. A person signs it per document set, and it lapses when a source is superseded or a stated period passes. | Must |
 | HR-9 | Every certificate rests on a named trust root: which authority vouched for the sign-offs, assumptions and attestations it relied on, and for the library approvers. Authenticity of a record is the authority's responsibility, and the kernel never claims it (ADR 0013). | Must |
+| HR-10 | The ledger refuses a source-currency assumption on a source it knows is superseded, naming the replacement, and a goal opened by a supersede says to check again with the replacement. | Must |
 
 ## Non-functional requirements
 
