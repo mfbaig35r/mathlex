@@ -139,7 +139,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "A plain-English account of a checked verdict, one document, or one claim, written for the person who will sign. Quote it to people as the server's account, not your own. By default the claims that need nothing are grouped by what they rest on and only open claims, goals and findings are written out; pass full=true to list every claim.",
+        "description": "A plain-English account of a checked verdict, one document, or one claim, written for the person who will sign. Quote it to people as the server's account, not your own. By default the claims that need nothing are grouped by what they rest on and only open claims, goals and findings are written out; pass full=true to list every claim. A long account comes in pages of whole documents (`page`, `pages`); every page opens with the verdict's headline.",
         "input": {
           "properties": {
             "claim": {
@@ -170,6 +170,11 @@
               "default": false,
               "title": "Full",
               "type": "boolean"
+            },
+            "page": {
+              "default": 1,
+              "title": "Page",
+              "type": "integer"
             },
             "verdict": {
               "title": "Verdict",
@@ -522,7 +527,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "A plain-English account of a verdict, one document, or one claim, written for the person who will sign. Quote it to people as the server's account, not your own.",
+        "description": "A plain-English account of a verdict, one document, or one claim, written for the person who will sign. Quote it to people as the server's account, not your own. A long account comes in pages of whole documents (`page`, `pages`); every page opens with the verdict's headline.",
         "input": {
           "properties": {
             "claim": {
@@ -557,6 +562,11 @@
             "matter": {
               "title": "Matter",
               "type": "string"
+            },
+            "page": {
+              "default": 1,
+              "title": "Page",
+              "type": "integer"
             },
             "verdict": {
               "title": "Verdict",
