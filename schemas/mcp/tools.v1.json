@@ -774,6 +774,90 @@
       {
         "annotations": {
           "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true
+        },
+        "description": "The sources a matter's current verdicts rest on (or one verdict's), each with its class (such as commitment_letter), media type, whether and by what it was superseded, and how many documents and claims rely on it. Use it to find a source's hash by what it is, then depends_on for the detail. Filter with source_class.",
+        "input": {
+          "properties": {
+            "matter": {
+              "title": "Matter",
+              "type": "string"
+            },
+            "source_class": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Source Class"
+            },
+            "verdict": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Verdict"
+            }
+          },
+          "required": [
+            "matter"
+          ],
+          "title": "list_sourcesArguments",
+          "type": "object"
+        },
+        "name": "list_sources",
+        "output": {
+          "$defs": {
+            "Json": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "items": {
+                    "$ref": "#/$defs/Json"
+                  },
+                  "type": "array"
+                },
+                {
+                  "additionalProperties": {
+                    "$ref": "#/$defs/Json"
+                  },
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/Json"
+          },
+          "title": "list_sourcesDictOutput",
+          "type": "object"
+        }
+      },
+      {
+        "annotations": {
+          "destructiveHint": false,
           "idempotentHint": false,
           "openWorldHint": false,
           "readOnlyHint": false
