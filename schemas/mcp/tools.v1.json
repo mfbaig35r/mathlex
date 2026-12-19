@@ -452,7 +452,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "What on a matter relied on a hash (a source, a record, a package, a rule's blob, a trust root). By default only the current verdicts: per verdict, how many documents and claims, and whether the set is affected; then the documents, a page of 20 at a time, each with its claims or `whole: true`. Pass every_verdict=true to include replaced ones.",
+        "description": "What on a matter relied on a hash (a source, a record, a package, a rule's blob, a trust root). By default only the current verdicts: per verdict, how many documents and claims, and whether the set is affected; then the documents, a page of 20 at a time, each with its claims or `whole: true`. Pass every_verdict=true to include replaced ones, and group_by=\"claim\" to read each claim once with how many documents and verdicts rely on it.",
         "input": {
           "properties": {
             "address": {
@@ -463,6 +463,18 @@
               "default": false,
               "title": "Every Verdict",
               "type": "boolean"
+            },
+            "group_by": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Group By"
             },
             "matter": {
               "title": "Matter",
@@ -792,6 +804,105 @@
             "$ref": "#/$defs/Json"
           },
           "title": "library_searchDictOutput",
+          "type": "object"
+        }
+      },
+      {
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true
+        },
+        "description": "A document's claims in a verdict, one line each: level, what caps it, the source its evidence is in, and the records it rests on. Filter by level (Matched, Assumed, Attested, Open) or by a source's hash; paged.",
+        "input": {
+          "properties": {
+            "document": {
+              "title": "Document",
+              "type": "string"
+            },
+            "level": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Level"
+            },
+            "matter": {
+              "title": "Matter",
+              "type": "string"
+            },
+            "page": {
+              "default": 1,
+              "title": "Page",
+              "type": "integer"
+            },
+            "source": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Source"
+            },
+            "verdict": {
+              "title": "Verdict",
+              "type": "string"
+            }
+          },
+          "required": [
+            "matter",
+            "verdict",
+            "document"
+          ],
+          "title": "list_claimsArguments",
+          "type": "object"
+        },
+        "name": "list_claims",
+        "output": {
+          "$defs": {
+            "Json": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "items": {
+                    "$ref": "#/$defs/Json"
+                  },
+                  "type": "array"
+                },
+                {
+                  "additionalProperties": {
+                    "$ref": "#/$defs/Json"
+                  },
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/Json"
+          },
+          "title": "list_claimsDictOutput",
           "type": "object"
         }
       },
