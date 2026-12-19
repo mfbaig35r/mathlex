@@ -1,0 +1,1037 @@
+UNITED STATES
+
+SECURITIES AND EXCHANGE COMMISSION
+
+WASHINGTON, D.C. 20549
+
+FORM 10-Q
+
+☒ QUARTERLY REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934
+
+For the quarterly period ended March 31, 2023
+
+OR
+
+☐ TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934
+
+For the transition period from to
+
+Commission File Number 001-08499
+
+CAPITAL PROPERTIES, INC.
+
+(Exact name of registrant as specified in its charter)
+
+Rhode Island
+
+05-0386287
+
+(State or other jurisdiction of
+
+(IRS Employer
+
+incorporation or organization)
+
+identification No.)
+
+5 Steeple Street, Unit 303
+
+Providence, Rhode Island
+
+02903
+
+(Address of principal executive offices)
+
+(Zip Code)
+
+(401) 435-7171
+
+(Registrant’s telephone number, including area code)
+
+Securities registered pursuant to Section 12 (g) of the Act:
+
+Title of each class
+
+Trading Symbol(s)
+
+Name of each exchange on which registered
+
+Class A Common Stock, $.01 par value
+
+CPTP
+
+OTCQX
+
+Indicate by check mark whether the registrant (1) has filed all reports required to be filed by Section 13 or 15(d) of the Exchange Act of 1934 during the preceding 12 months (or for such shorter period that the registrant was required to file such reports), and (2) has been subject to such filing requirements for the past 90 days. Yes ☒ No ☐
+
+Indicate by check mark whether the registrant has submitted electronically every Interactive Data File required to be submitted pursuant to Rule 405 of Regulation S-T (Section 232.405 of this chapter) during the preceding 12 months (or for such shorter period that the registrant was required to submit such files.) Yes ☒ No ☐
+
+Indicate by check mark whether the registrant is a large accelerated filer, an accelerated filer, a non-accelerated filer, a smaller reporting company or an emerging growth company. See the definitions of the "large accelerated filer," "accelerated filer," "non-accelerated filer," "smaller reporting company" and “emerging growth company” in Rule 12b-2 of the Exchange Act.
+
+Large Accelerated Filer
+
+☐
+
+Accelerated Filer
+
+☐
+
+Non-Accelerated Filer
+
+☐
+
+Smaller reporting company
+
+☒
+
+Emerging Growth Company
+
+☐
+
+If an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to section 13(a) of the Exchange Act. ☐
+
+Indicate by check mark whether the registrant is a shell company (as defined by Rule 12b-2 of the Exchange Act). Yes ☐ No ☒
+
+As of March 31, 2023, the Company had 6,599,912 shares of Class A Common Stock outstanding.
+
+CAPITAL PROPERTIES, INC.
+
+FORM 10-Q
+
+FOR THE QUARTER ENDED MARCH 31, 2023
+
+TABLE OF CONTENTS
+
+Page
+
+PART I – FINANCIAL INFORMATION
+
+Item 1.
+
+Financial Statements
+
+3
+
+Item 2.
+
+Management’s Discussion and Analysis of Financial Condition and Results of Operations
+
+10
+
+Item 4.
+
+Controls and Procedures
+
+12
+
+PART II – OTHER INFORMATION
+
+Item 6.
+
+Exhibits
+
+13
+
+Signatures
+
+14
+
+2
+
+PART I
+
+Item 1.	Financial Statements
+
+CAPITAL PROPERTIES, INC. AND SUBSIDIARY
+
+CONDENSED CONSOLIDATED BALANCE SHEETS
+
+March 31, 2023 (Unaudited)
+
+December 31, 2022
+
+ASSETS
+
+Properties and equipment (net of accumulated depreciation)
+
+$
+
+6,563,000
+
+$
+
+6,584,000
+
+Cash and cash equivalents
+
+768,000
+
+1,476,000
+
+Investments
+
+1,000,000
+
+-
+
+Prepaid and other
+
+219,000
+
+224,000
+
+Prepaid income taxes
+
+-
+
+21,000
+
+Deferred income taxes associated with discontinued operations (Note 9)
+
+110,000
+
+110,000
+
+$
+
+8,660,000
+
+$
+
+8,415,000
+
+LIABILITIES AND SHAREHOLDERS’ EQUITY
+
+Liabilities:
+
+Property taxes
+
+$
+
+301,000
+
+$
+
+260,000
+
+Other
+
+387,000
+
+366,000
+
+Income taxes payable
+
+183,000
+
+-
+
+Deferred income taxes, net
+
+248,000
+
+271,000
+
+Liability associated with discontinued operations (Note 9)
+
+406,000
+
+406,000
+
+1,525,000
+
+1,303,000
+
+Shareholders’ equity:
+
+Class A common stock, $.01 par; authorized 10,000,000 shares;
+
+issued and outstanding 6,599,912 shares
+
+66,000
+
+66,000
+
+Capital in excess of par
+
+782,000
+
+782,000
+
+Retained earnings
+
+6,287,000
+
+6,264,000
+
+7,135,000
+
+7,112,000
+
+$
+
+8,660,000
+
+$
+
+8,415,000
+
+See notes to condensed consolidated financial statements.
+
+3
+
+CAPITAL PROPERTIES, INC. AND SUBSIDIARY
+
+CONDENSED CONSOLIDATED STATEMENTS OF INCOME AND SHAREHOLDERS’ EQUITY
+
+THREE MONTHS ENDED MARCH 31, 2023 AND 2022
+
+(Unaudited)
+
+Three Months Ended March 31,
+
+2023
+
+2022
+
+Leasing revenue
+
+$
+
+1,251,000
+
+$
+
+1,163,000
+
+Expenses:
+
+Operating
+
+225,000
+
+253,000
+
+General and administrative
+
+352,000
+
+392,000
+
+577,000
+
+645,000
+
+Income from operations before income taxes
+
+674,000
+
+518,000
+
+Income tax expense (benefit):
+
+Current
+
+212,000
+
+180,000
+
+Deferred
+
+(23,000
+
+)
+
+(32,000
+
+)
+
+189,000
+
+148,000
+
+Net income
+
+485,000
+
+370,000
+
+Retained earnings, beginning
+
+6,264,000
+
+6,325,000
+
+Dividends on common stock ($.07 per share)
+
+based upon 6,599,912 shares outstanding
+
+(462,000
+
+)
+
+(462,000
+
+)
+
+Retained earnings, ending
+
+6,287,000
+
+6,233,000
+
+Class A common stock
+
+66,000
+
+66,000
+
+Capital in excess of par
+
+782,000
+
+782,000
+
+Shareholders' equity, ending
+
+$
+
+7,135,000
+
+$
+
+7,081,000
+
+Basic income per common share based upon 6,599,912 shares outstanding
+
+$
+
+0.07
+
+$
+
+0.06
+
+See notes to condensed consolidated financial statements.
+
+4
+
+CAPITAL PROPERTIES, INC. AND SUBSIDIARY
+
+CONDENSED CONSOLIDATED STATEMENTS OF CASH FLOWS
+
+THREE MONTHS ENDED MARCH 31, 2023 AND 2022
+
+(Unaudited)
+
+Three Months Ended March 31,
+
+2023
+
+2022
+
+Cash flows from operating activities:
+
+Continuing operations:
+
+Income from continuing operations
+
+$
+
+485,000
+
+$
+
+370,000
+
+Adjustments to reconcile income from continuing operations to net cash provided by operating activities, continuing operations:
+
+Depreciation
+
+21,000
+
+21,000
+
+Deferred income taxes
+
+(23,000
+
+)
+
+(32,000
+
+)
+
+Income taxes
+
+204,000
+
+168,000
+
+Other, net changes in prepaids, property tax payable and other
+
+67,000
+
+126,000
+
+Net cash provided by operating activities, continuing operations
+
+754,000
+
+653,000
+
+Cash flows from investing activities:
+
+Purchase of investments
+
+(1,000,000
+
+)
+
+-
+
+Discontinued operations:
+
+Cash used to settle obligations
+
+-
+
+(16,000
+
+)
+
+Noncash adjustment to gain on sale of discontinued operations
+
+-
+
+4,000
+
+Net cash used in investing activities, discontinued operations
+
+-
+
+(12,000
+
+)
+
+Cash used in investing activities
+
+(1,000,000
+
+)
+
+(12,000
+
+)
+
+Cash flows used in financing activities, payment of dividends
+
+(462,000
+
+)
+
+(462,000
+
+)
+
+Increase (decrease) in cash and cash equivalents
+
+(708,000
+
+)
+
+179,000
+
+Cash and cash equivalents, beginning
+
+1,476,000
+
+1,443,000
+
+Cash and cash equivalents, ending
+
+$
+
+768,000
+
+$
+
+1,622,000
+
+Supplemental disclosure:
+
+Cash paid for income taxes
+
+$
+
+7,000
+
+$
+
+-
+
+See notes to condensed consolidated financial statements.
+
+5
+
+CAPITAL PROPERTIES, INC. AND SUBSIDIARY
+
+NOTES TO CONDENSED CONSOLIDATED FINANCIAL STATEMENTS
+
+THREE MONTHS ENDED MARCH 31, 2023 AND 2022
+
+(Unaudited)
+
+1.
+
+Description of business:
+
+The operations of Capital Properties, Inc. and its wholly-owned subsidiary, Tri-State Displays, Inc. (collectively “the Company”) consist of the long-term leasing of certain of its real estate interests in the Capital Center area in downtown Providence, Rhode Island (upon the commencement of which the tenants have been required to construct buildings thereon, with the exception of the parking garage), and the leasing of locations along interstate and primary highways in Rhode Island and Massachusetts to Lamar Outdoor Advertising, LLC (“Lamar”) which has constructed outdoor advertising boards thereon. The Company anticipates that the future development of its remaining properties in the Capital Center area will consist primarily of long-term ground leases. Pending this development, the Company leases these undeveloped parcels (other than Parcel 6C) for public parking to Metropark, Ltd.
+
+2.
+
+Basis of presentation and summary of significant accounting policies:
+
+Principles of consolidation:
+
+The accompanying condensed consolidated financial statements include the accounts and transactions of the Company. All significant intercompany accounts and transactions have been eliminated in consolidation.
+
+The accompanying condensed consolidated balance sheet as of December 31, 2022 has been derived from audited financial statements. The unaudited interim condensed consolidated financial statements have been prepared pursuant to the rules and regulations of the Securities and Exchange Commission. Certain information and note disclosures normally included in annual financial statements prepared in accordance with accounting principles generally accepted in the United States (“GAAP”) have been condensed or omitted pursuant to those rules and regulations, although the Company believes that the disclosures made are adequate to make the information not misleading. It is suggested that these condensed consolidated financial statements be read in conjunction with the consolidated financial statements and the notes thereto included in the Company’s latest Form 10-K for the year ended December 31, 2022.
+
+In the opinion of management, the accompanying condensed consolidated financial statements contain all adjustments (consisting solely of normal recurring adjustments) necessary to present fairly the financial position as of March 31, 2023 and the results of operations for the three months ended March 31, 2023 and 2022, and cash flows for the three months ended March 31, 2023 and 2022.
+
+The results of operations for interim periods are not necessarily indicative of the results to be expected for the full year.
+
+Use of estimates:
+
+The preparation of consolidated financial statements in conformity with GAAP requires management to make estimates and assumptions that affect the reported amounts of assets and liabilities and disclosure of contingent assets and liabilities at the date of the financial statements. Estimates also affect the reported amounts of income and expenses during the reporting period. Actual results could differ from those estimates.
+
+Environmental incidents:
+
+The Company accrues a liability when an environmental incident has occurred and the costs are estimable. The Company does not record a receivable for recoveries from third parties for environmental matters until it has determined that the amount of the collection is reasonably assured. The accrued liability is relieved when the Company pays the liability or a third party assumes the liability. Upon determination that collection is reasonably assured or a third party assumes the liability, the Company records the amount as a reduction of expense.
+
+Fair value of financial instruments:
+
+The Company believes that the fair values of its financial instruments, including cash and cash equivalents, investments, receivables and payables, approximate their respective book values because of their short-term nature. The fair values described herein were determined using quoted prices in an active market (Level 1) and significant other observable inputs (Level 2) as defined by GAAP.
+
+3.
+
+Investments:
+
+Investments consist of U.S. Treasury securities that bear interest at 4.6% and mature in September 2023. The Company classifies its U. S. Treasury securities as held-to-maturity in accordance with ASC 320 "Investments - Debt and Equity Securities". Held-to-maturity securities are those securities which the Company has the ability and intent to hold until maturity. Held-to-maturity treasury securities are recorded at amortized cost on the accompanying condensed consolidated balance sheet and adjusted for the amortization or accretion of premiums or discounts.
+
+6
+
+4.
+
+Properties and equipment:
+
+Properties and equipment consist of the following:
+
+March 31, 2023
+
+December 31, 2022
+
+Properties on lease or held for lease:
+
+Land and land improvements
+
+$
+
+4,439,000
+
+$
+
+4,439,000
+
+Building and improvements, Steeple Street
+
+2,582,000
+
+2,582,000
+
+7,021,000
+
+7,021,000
+
+Less accumulated depreciation:
+
+Land improvements on lease or held for lease
+
+93,000
+
+93,000
+
+Steeple Street property
+
+365,000
+
+344,000
+
+458,000
+
+437,000
+
+$
+
+6,563,000
+
+$
+
+6,584,000
+
+5.
+
+Liabilities, other:
+
+Liabilities, other consist of the following:
+
+March 31, 2023
+
+December 31, 2022
+
+Accrued professional fees
+
+$
+
+140,000
+
+$
+
+155,000
+
+Deposits and prepaid rent
+
+165,000
+
+93,000
+
+Accrued payroll and related costs
+
+29,000
+
+75,000
+
+Other
+
+53,000
+
+43,000
+
+$
+
+387,000
+
+$
+
+366,000
+
+6.
+
+Note Payable - Revolving Credit Line:
+
+In March 2021, the Company entered into a financing agreement (“Agreement”) with BankRI that provides for a revolving line-of-credit (“Line”) with a maximum borrowing capacity of $2,000,000 through March 2024. Amounts outstanding under the Agreement bear interest at the rate of the one-month LIBOR, or its replacement rate, plus 200 basis points but not less than 3.25% or, at the option of the Company, the Wall Street Journal Prime Rate. Borrowings under the Line are secured by a First Mortgage on Parcel 5 in the Capital Center District in Providence, Rhode Island (the “Property”). The Line requires the maintenance of a debt service coverage ratio of not less than 1.25 to 1.0 on the Property and 1.20 to 1.0 for the Company. The Agreement contains other restrictive covenants, including, among others, a $250,000 limitation on the purchase of its outstanding capital stock in any twelve-month period. No advances have been made under the Line.
+
+7.
+
+Description of leasing arrangements:
+
+Long-term land leases:
+
+Through March 31, 2023 the Company had entered into eight long-term land leases, all of which have completed construction of improvements thereon. The Company’s leases generally have a term of 99 years or more, are triple net and provide for periodic rent adjustments of various types depending on the particular lease, and otherwise contain terms and conditions normal for such instruments.
+
+Under the eight land leases, the tenants may negotiate tax stabilization treaties or other arrangements, appeal any changes in real property assessments, and must pay real property taxes assessed on land and improvements under these arrangements. Accordingly, real property taxes payable by the tenants are excluded from both leasing revenues and leasing expenses on the accompanying condensed consolidated statements of income and shareholders’ equity. For the three months ended March 31, 2023 and 2022, real property taxes attributable to the Company’s land leases totaled $236,000 and $174,000, respectively.
+
+Under two of the long-term land leases, the Company receives contingent rentals (based on a fixed percentage of gross revenue received by the tenants) which totaled $27,000 and $21,000 for the three months ended March 31, 2023 and 2022, respectively.
+
+7
+
+Tri-State Displays Inc. leases 23 outdoor advertising locations containing 44 billboard faces along interstate and primary highways in Rhode Island and Massachusetts to Lamar under a lease which expires in 2049. The Lamar lease provides, among other things, for the following: (1) the base rent will increase annually at the rate of 2.75% for each leased billboard location on June 1 of each year, and (2) in addition to base rent, for each 12-month period commencing each June 1 (each 12-month period a “Lease Year”), Lamar must pay to the Company within thirty days after the close of the Lease Year, 30% of the gross revenues from each standard billboard and 20% of the gross revenues from each electronic billboard for such Lease Year, reduced by the sum of (a) commissions paid to unrelated third parties and (b) base rent paid to the Company for each leased billboard location.
+
+Parking lease:
+
+The Company leases the undeveloped parcels of land in the Capital Center area (other than Parcel 6C) and, effective November 1, 2021 as a result of the lease termination, Parcel 20 for public parking purposes to Metropark under a ten-year lease (the “Parking Lease”). The Parking Lease is cancellable as to all or any portion of the leased premises at any time on thirty days’ written notice in order for the Company or any new tenant of the Company to develop all or any portion of the leased premises. The Parking Lease provides for contingent rentals (based on a fixed percentage of gross revenue in excess of the base rent). There was no contingent rent for the three months ended March 31, 2023 and 2022.
+
+The COVID-19 pandemic continues to have an adverse impact on Metropark’s parking operations as the move by many companies to a hybrid workplace model (one that mixes in-office and remote work) has resulted in lower demand for parking spaces. The Company and Metropark continue to operate under the June 30, 2020 revenue sharing agreement that provides for revenue sharing at various percentages until parking revenues received by Metropark equal or exceed $70,000 per month whereupon Metropark would be obligated to resume regularly scheduled rental payments under its lease. Upon resumption of regularly scheduled rent payments, Metropark and the Company will share fifty (50) percent of the revenue in excess of $70,000 until the arrearage has been paid in full. If prior to payment in full of the arrearage one or more of the lots is removed from the Metropark lease for development, the amount of the then unpaid arrearage in the ratio of the number of parking spaces on the removed lot to the total parking spaces on all lots prior to such lot’s removal shall be deemed paid in full.
+
+At March 31, 2023 the receivable from Metropark equaled $1,070,000 and was fully reserved. The Company continues to recognize Metropark’s rent on a cash basis and will continue to do so until the resumption of regularly scheduled rental payments under its lease. For the three months ended March 31, 2023 and 2022, cash collections totaled $97,000 and $45,000, respectively.
+
+Historically, the Company has made financial statement footnote disclosure of the excess of straight-line rentals over contractual payments and its determination of collectability of such excess. To the extent the Company determines that, with respect to any of its leases, the excess of straight-line rentals over contractual payments is not collectible, such excess is not recognized as revenue. Consistent with prior conclusions, the Company has determined that, at this time, the excess of straight-line rentals over contractual payments is not probable of collection. Accordingly, the Company has not included any part of that amount in revenue. As a matter of information only, as of March 31, 2023 the excess of straight-line rentals (calculated by excluding variable payments) over contractual payments was $90,244,000.
+
+8
+
+8.
+
+Income taxes, continuing operations:
+
+Deferred income taxes are recorded based upon differences between financial statement and tax basis amounts of assets and liabilities. The tax effects of temporary differences for continuing operations which give rise to deferred tax assets and liabilities are as follows:
+
+March 31, 2023
+
+December 31, 2022
+
+Gross deferred tax liabilities:
+
+Property having a financial statement basis in excess of tax basis
+
+$
+
+364,000
+
+$
+
+361,000
+
+Accounts receivable
+
+306,000
+
+289,000
+
+Deferred income - conversion to cash basis of accounting for tax purposes
+
+14,000
+
+19,000
+
+Insurance premiums
+
+39,000
+
+50,000
+
+723,000
+
+719,000
+
+Gross deferred tax assets:
+
+Allowance for doubtful accounts
+
+(288,000
+
+)
+
+(279,000
+
+)
+
+Prepaid rent
+
+(45,000
+
+)
+
+(25,000
+
+)
+
+Accounts payable and accrued expenses
+
+(60,000
+
+)
+
+(74,000
+
+)
+
+Accrued property taxes
+
+(82,000
+
+)
+
+(70,000
+
+)
+
+(475,000
+
+)
+
+(448,000
+
+)
+
+$
+
+248,000
+
+$
+
+271,000
+
+9.
+
+Discontinued operations:
+
+Prior to February 2017, the Company operated a petroleum storage facility (“Terminal”) through two wholly owned subsidiaries. On February 10, 2017, the Terminal was sold to Sprague Operating Resources, LLC (“Sprague”). In accordance with ASC 205-20, Presentation of Financial Statements – Discontinued Operations, the sale of the Terminal was accounted for as a discontinued operation.
+
+As part of the Terminal Sale Agreement, the Company agreed to retain and pay for the environmental remediation costs associated with a 1994 storage tank leak which allowed the escape of a small amount of fuel oil. The Company continues the remediation activities set forth in the Remediation Action Work Plan (“RAWP”) filed with the Rhode Island Department of Environmental Management (“RIDEM”). The estimated future cost associated with the remediation is $406,000 and is reported separately on the consolidated balance sheets as liability associated with discontinued operations. Any subsequent increases or decreases to the expected cost of remediation will be recorded in the Company’s condensed consolidated statements of income as income or expense from discontinued operations. The Terminal Sale Agreement also contained a cost sharing provision for the breasting dolphin whereby any construction costs incurred more than the contract cost of construction would be borne equally by Sprague and the Company subject to certain limitations, including, in the Company’s opinion, a 20% cap on the increase from the initial estimate, subject to a sharing arrangement. In November 2019, Sprague asserted that it was owed $427,000 and the Company asserted that its obligation under the Agreement cannot exceed $104,000. Mediation efforts were unsuccessful and in July 2021, Sprague commenced an action against the Company in the Rhode Island Superior Court (Superior Court) seeking monetary damages of $427,000, interest and attorney’s fees. In December 2022, the Superior Court denied Sprague’s Motion for Summary Judgment filed in September 2022 and granted in part and denied in part the Company’s Cross Motion for Summary Judgment also filed in September 2022. The Company anticipates that the matter will go to trial late in 2023 or early in 2024. The Company intends to vigorously defend against the claims being asserted by Sprague.
+
+10.
+
+Subsequent events:
+
+At its April 26, 2023 regularly scheduled quarterly Board meeting, the Board of Directors voted to declare a quarterly dividend of $.07 per share for shareholders of record on May 12, 2023, payable May 26, 2023.
+
+9
+
+Item 2.	Management’s Discussion and Analysis of Financial Condition and Results of Operations
+
+FORWARD LOOKING STATEMENTS
+
+Certain portions of this report, and particularly the Management’s Discussion and Analysis of Financial Condition and Results of Operations, contain forward-looking statements within the meaning of Sections 27A of the Securities Act of 1933, as amended, and Sections 21E of the Securities Exchange Act of 1934, as amended, which represent the Company’s expectations or beliefs concerning future events. The Company cautions that these statements are further qualified by important factors that could cause actual results to differ materially from those in the forward-looking statements, including, without limitation, the following: the ability of the Company to generate adequate amounts of cash; the collectability of the excess of straight-line over contractual rents when due over the terms of the long-term leases; tenant default under one or more of the leases; the commencement of additional long-term land leases; changes in economic conditions that may affect either the current or future development on the Company’s parcels; the impact of the COVID-19 pandemic on the economy, parking operations, and the Company’s financial performance and exposure to remediation and other costs associated with its former operation of the petroleum storage facility. The Company does not undertake the obligation to update forward-looking statements in response to new information, future events or otherwise.
+
+1.
+
+Overview:
+
+Critical accounting policies:
+
+The Company believes that its revenue recognition policy for long-term leases with scheduled rent increases meets the definition of a critical accounting policy which is discussed in the Company’s Form 10-K for the year ended December 31, 2022. There have been no changes to the application of this accounting policy since December 31, 2022.
+
+2.
+
+Liquidity and capital resources:
+
+Historically, the Company has had adequate liquidity to fund its operations.
+
+Cash and cash commitments:
+
+At March 31, 2023, the Company had cash and cash equivalents of $768,000 inclusive of $200,000 of U.S. Treasury Bills that bear interest at 4.39% and mature on June 8, 2023. The Company and its subsidiary each maintain checking accounts and a money market account in one bank, all of which are insured by the Federal Deposit Insurance Corporation to a maximum of $250,000. The Company periodically evaluates the financial stability of the financial institutions at which the Company’s funds are held. Investments consist of $1,000,000 of U. S. Treasury Bills that bear interest at 4.6% with a maturity date of September 7, 2023.
+
+To date, all tenants have paid their monthly rent in accordance with their lease agreements except for Metropark, the tenant that operates public parking on the Company's undeveloped parcels other than Parcel 6C. The Company continues to report revenue from Metropark on a cash basis as the move by many companies to a hybrid workplace model has reduced demand for parking spaces. At March 31, 2023 its total rent arrearage is $1,070,000 and has been fully reserved. The Company does not know when or if Metropark’s operations will return to normal. The Company will continue to recognize revenue from Metropark on a cash basis for the foreseeable future.
+
+For the three months ended March 31, 2023 and 2022, cash collections from Metropark totaled $97,000 and $45,000, respectively.
+
+The Terminal Sale Agreement and related documentation provides that the Company is required to secure an approved remediation plan and to remediate contamination caused by a leak in 1994 from a storage tank at the Terminal. At March 31, 2023, the Company’s accrual for the remaining cost of remediation was $406,000 of which $132,000 is expected to be incurred in 2023. Any subsequent increases or decreases to the expected cost of remediation will be recorded in gain (loss) on sale of discontinued operations, net of taxes.
+
+10
+
+The Terminal Sale Agreement also contained a cost sharing provision for a breasting dolphin whereby any construction costs in excess of the contract cost of construction would be borne equally by Sprague and the Company subject to certain limitations, including, in the Company’s opinion, a 20% cap on the increase from the initial estimate subject to the sharing arrangement. In November 2019, Sprague asserted that it was owed $427,000 and the Company asserted that its obligation under the Agreement could not exceed $104,000. Mediation efforts were unsuccessful and in July 2021, Sprague commenced an action against the Company in the Rhode Island Superior Court (Superior Court) seeking monetary damages of $427,000, plus interest and attorney’s fees. In December 2022, the Superior Court denied Sprague’s Motion for Summary Judgment filed in September 2022 and granted in part and denied in part the Company’s Cross Motion for Summary Judgment also filed in September 2022. The Company anticipates that the matter will go to trial late in 2023 or early in 2024. The Company intends to vigorously defend against the claims being asserted by Sprague.
+
+The declaration of future dividends will depend on future earnings and financial performance.
+
+3.
+
+Results of operations:
+
+Three months ended March 31, 2023 compared to three months ended March 31, 2022:
+
+Leasing revenue increased $88,000 from 2022 and consists of increased cash collections from Metropark ($52,000), scheduled rent increases ($22,000) and a net increase in other sources of revenue ($14,000).
+
+Operating expenses decreased $28,000 due principally to reduction in expenses associated with the ongoing operations of the Steeple Street building.
+
+General and administrative expense decreased $40,000 due principally to a reduction in legal costs associated with the Company’s litigation with Sprague and general corporate matters ($25,000), a decrease in payroll related costs ($27,000) and a net increase in various other expenses ($12,000).
+
+For the three months ended March 31, 2023 and 2022, the Company’s effective income tax rate is approximately 28% of income before income taxes.
+
+11
+
+Item 4.	Controls and Procedures
+
+As required by Rule 13a-15 under the Securities Exchange Act of 1934, as amended (the "Exchange Act"), the Company carried out an evaluation of the effectiveness of the design and operation of the Company's disclosure controls and procedures as of the end of the period covered by this report. This evaluation was carried out under the supervision and with the participation of the Company's management, including the Company's principal executive officer and the Company's principal financial officer. Based upon that evaluation, the principal executive officer and the principal financial officer concluded that the Company's disclosure controls and procedures are effective to ensure that information required to be disclosed by the Company in reports that it files or submits under the Exchange Act is recorded, processed, summarized and reported within the time periods specified in the Securities and Exchange Commission rules and forms.
+
+There was no significant change in the Company's internal control over financial reporting that occurred during the Company's most recent fiscal quarter that has materially affected, or is reasonably likely to affect, the Company's internal control over financial reporting.
+
+12
+
+PART II – OTHER INFORMATION
+
+Item 6.	Exhibits
+
+(b)	Exhibits:
+
+3.1
+
+Restated Articles of Incorporation (incorporated by reference to Exhibit 3.1 to the registrant’s report on Form 8-K filed on April 24, 2013)
+
+3.2
+
+By-laws, as amended, October 25, 2017 (incorporated by reference to Exhibit 3.2 to the registrant’s report on Form 8-K filed October 25, 2017)
+
+10
+
+Material contracts:
+
+(a)
+
+Lease between Metropark, Ltd. and Company:
+
+(i) Dated January 1, 2017 (incorporated by reference to Exhibit 10 to the registrant’s annual report on Form 10-K for the year ended December 31, 2017)
+
+(ii) Letter agreement dated July 31, 2020 between the Company and Metropark, LTD modifying the rental obligations of Metropark.
+
+(b)
+
+Loan Agreement between Bank Rhode Island and Company dated March 30, 2021.
+
+31.1
+
+Rule 13a-14(a) Certification of Chairman and Principal Executive Officer
+
+31.2
+
+Rule 13a-14(a) Certification of Treasurer and Principal Financial Officer
+
+32.1
+
+Certification of Chairman and Principal Executive Officer pursuant to 18 U.S.C. Section 1350 as adopted pursuant to Section 906 of the Sarbanes-Oxley Act of 2002
+
+32.2
+
+Certification of Treasurer and Principal Financial Officer pursuant to 18 U.S.C. Section 1350 as adopted pursuant to Section 906 of the Sarbanes-Oxley Act of 2002
+
+101
+
+The following financial information from the Company’s Quarterly Report on Form 10-Q for the Quarter ended March 31, 2023, filed with the Securities and Exchange Commission on October 28, 2022 formatted in iXBRL(“Inline eXtensible Business Reporting Language”):
+
+(i)
+
+Condensed Consolidated Balance Sheets as of March 31, 2023 and December 31, 2022
+
+(ii)
+
+Condensed Consolidated Statements of Income and Shareholders’ Equity for the Three Months ended March 31, 2023 and 2022
+
+(iii)
+
+Condensed Consolidated Statements of Cash Flows for the Three Months ended March 31, 2023 and 2022
+
+(iv)
+
+Notes to Condensed Consolidated Financial Statements.
+
+104
+
+Cover Page Interactive Data File (formatted as Inline XBRL and contained in Exhibit 101)
+
+13
+
+SIGNATURES
+
+In accordance with the requirements of the Exchange Act, the Issuer caused this report to be signed on its behalf by the undersigned, thereunto duly authorized.
+
+CAPITAL PROPERTIES, INC.
+
+By
+
+/s/ Robert H. Eder
+
+Robert H. Eder
+
+Chairman and Principal Executive Officer
+
+By
+
+/s/ Susan R. Johnson
+
+Susan R. Johnson
+
+Treasurer and Principal Financial Officer
+
+DATED: April 28, 2023
+
+14

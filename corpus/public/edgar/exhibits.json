@@ -6,56 +6,96 @@
       "cik": "0001403161",
       "file": "vex10163023.htm",
       "structure": "Amended and restated five-year revolving credit agreement: large syndicate, investment grade, two revolving tranches.",
-      "sha256": "426c704f8269e1cf4cedfa37798aee9e241ec8509cbafe511102c1036613dc4a"
+      "sha256": "426c704f8269e1cf4cedfa37798aee9e241ec8509cbafe511102c1036613dc4a",
+      "report": {
+        "file": "v-20230630.htm",
+        "form": "10-Q",
+        "sha256": "8835b3023ee13cebf93d1f486d1c9becea6c9862a092e7cb26ea5f634a0da435"
+      }
     },
     {
       "accession": "0000779152-23-000028",
       "cik": "0000779152",
       "file": "jackhenry-termloanagreemen.htm",
       "structure": "Term loan agreement: syndicated, an administrative agent, a single term facility.",
-      "sha256": "51786560e57ced646770b2c30b999a3f47ba9f7d47d9b0e75c142066cc558f14"
+      "sha256": "51786560e57ced646770b2c30b999a3f47ba9f7d47d9b0e75c142066cc558f14",
+      "report": {
+        "file": "jkhy-20230516.htm",
+        "form": "8-K",
+        "sha256": "ab256a9b61064021c22d6d441d970ff9ee1bad507de193056d088b83fb816e7b"
+      }
     },
     {
       "accession": "0001108426-24-000017",
       "cik": "0001108426",
       "file": "pnm04012024ex101.htm",
       "structure": "Amendment and restatement of a credit agreement: the restated agreement in full, after eleven earlier amendments.",
-      "sha256": "6cb567dadc565149a681dfbf8734eea1ae90d6332ca65fead2e03b72b5ed9315"
+      "sha256": "6cb567dadc565149a681dfbf8734eea1ae90d6332ca65fead2e03b72b5ed9315",
+      "report": {
+        "file": "pnm-20240401.htm",
+        "form": "8-K",
+        "sha256": "c53f123f2c934d6a2706a69fcaa732c4040c67bb41ac336b3242d23b962ddcf2"
+      }
     },
     {
       "accession": "0000950170-23-015756",
       "cik": "0000202947",
       "file": "cptp-ex10_b.htm",
       "structure": "Bilateral loan agreement with one bank: a small borrower, \"made this day of\" style.",
-      "sha256": "bef069867d305118092c2bb5412266922a247e2f60b5c1ec64aa9ae2565cb973"
+      "sha256": "bef069867d305118092c2bb5412266922a247e2f60b5c1ec64aa9ae2565cb973",
+      "report": {
+        "file": "cptp-20230331.htm",
+        "form": "10-Q",
+        "sha256": "45617f11d2b1546fa244b905b6ca76a823eb5cd797eb962626b3d245845b8041"
+      }
     },
     {
       "accession": "0000950170-23-029875",
       "cik": "0001477246",
       "file": "sanw-ex10_1.htm",
       "structure": "Term loan agreement with a lender that is not a bank: one borrower, one lender.",
-      "sha256": "a1fa8e57dfab629a6c9fa76a59865bd6afa2e3601356f5e43f9a9c1f834ba316"
+      "sha256": "a1fa8e57dfab629a6c9fa76a59865bd6afa2e3601356f5e43f9a9c1f834ba316",
+      "report": {
+        "file": "sanw-20230620.htm",
+        "form": "8-K",
+        "sha256": "345484776460fcfc124a828fda62651c8c5d3d567b85093f0f4d97582bb4f2ab"
+      }
     },
     {
       "accession": "0001628280-23-025000",
       "cik": "0001741231",
       "file": "exhibit101executeddiploa.htm",
       "structure": "Debtor-in-possession loan and security agreement: senior secured, super-priority, a bank as sole lender, several borrowers. Filed as page images, each with a hidden text layer, so it renders as one paragraph per page.",
-      "sha256": "b0648a61bbddf87319f1394036b14cf4f323707d19ba5b12d07b105e970ae1ad"
+      "sha256": "b0648a61bbddf87319f1394036b14cf4f323707d19ba5b12d07b105e970ae1ad",
+      "report": {
+        "file": "ttcf-20230711.htm",
+        "form": "8-K",
+        "sha256": "d145b54912ae45389247103c16bb494a71337fa77cf0f82eb2f1d0a5a66a51dd"
+      }
     },
     {
       "accession": "0001683168-23-003966",
       "cik": "0000867840",
       "file": "poci_ex1001.htm",
       "structure": "Short amendment to a bilateral loan agreement: changes stated against the agreement it amends.",
-      "sha256": "1868853007d41c1f62de4a5b0683e831c5a1a9c06136284bc2e284172030dd74"
+      "sha256": "1868853007d41c1f62de4a5b0683e831c5a1a9c06136284bc2e284172030dd74",
+      "report": {
+        "file": "poci_8k.htm",
+        "form": "8-K",
+        "sha256": "fbcea5ceed9b838c5de610505b218a4c515808e4575176e735a65d50e49a6ac5"
+      }
     },
     {
       "accession": "0000025354-02-000007",
       "cik": "0000025354",
       "file": "exh1044.txt",
       "structure": "Short amendment to a revolving credit agreement, filed in 2002 as ASCII text: lines broken at a fixed width.",
-      "sha256": "fe81bf304a1861909df40bc82c703656f94ed4a4b5ab29d6928003e09309174b"
+      "sha256": "fe81bf304a1861909df40bc82c703656f94ed4a4b5ab29d6928003e09309174b",
+      "report": {
+        "file": "cpify200110k.txt",
+        "form": "10-K",
+        "sha256": "92c298c9622501d70a69182572cf95e09bcfefd6ebd3eaf89bb2533a6ff7a372"
+      }
     }
   ]
 }
