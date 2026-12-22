@@ -227,6 +227,10 @@ drafts, agreed with the supervising lawyers.
 
 ## M6. Universality
 
+**Planned (`docs/roadmap/M6.md`, agreed 2026-12-19).** D-I to D-M are decided as
+recommended. The Twenty CLM adapter waits on D1's split (D-K), and the third
+producer is M5's human-draft elaborator (D-I), so M6's exit follows M5's.
+
 1. Kernel: the **html reader**.
 2. **Bespoke documents without a form**: a playbook package whose positions
    are propositions over claims, such as "confidentiality term at most 3
