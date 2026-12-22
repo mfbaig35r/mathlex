@@ -265,6 +265,69 @@ def test_a_lost_look_is_a_presentation_failure_no_sign_off_accepts() -> None:
     assert run.relied_on["signoffs"] == set()
 
 
+def test_a_tracked_change_is_a_form_deviation_a_signoff_on_its_accepted_text_accepts() -> (
+    None
+):
+    # D5 and docx.md §8: every tracked change is a deviation at its paragraph, the original
+    # text expected and the accepted view's found; a deviation sign-off on that text accepts it.
+    draft: Obj = {
+        "reader": "docx",
+        "parts": [
+            {
+                "name": "body",
+                "blocks": [
+                    {
+                        "kind": "p",
+                        "text": "Notice within 36 hours.",
+                        "runs": [{"text": "Notice within 36 hours."}],
+                    }
+                ],
+            }
+        ],
+        "changes": [
+            {
+                "path": ["body", "p", 0],
+                "original": "Notice within 48 hours.",
+                "accepted": "Notice within 36 hours.",
+            }
+        ],
+    }
+    document = model.from_json(draft)
+    [change] = list(verdict._tracked(document))
+    assert (
+        change.code,
+        change.error_class,
+        change.expected,
+        change.found,
+        change.at,
+    ) == (
+        "core.form.tracked_change",
+        "form_text",
+        "Notice within 48 hours.",
+        "Notice within 36 hours.",
+        {"path": ["body", "p", 0]},
+    )
+
+    address = "sha256:" + "2" * 64
+    acceptance: Obj = {
+        "signoff": "1",
+        "covers": {
+            "kind": "deviation",
+            "document": "nda",
+            "at": {"path": ["body", "p", 0]},
+            "text": "Notice within 36 hours.",
+        },
+    }
+    verified = bundle.Verified("", {}, {}, {}, {address: acceptance}, (), {}, {}, {})
+    run = verdict.Run(verified, {}, {}, {}, {}, set(), [])
+    statuses = {address: records.Status(address, "signoff", ())}
+    assert (
+        list(verdict._accepting(run, "nda", verdict._tracked(document), statuses)) == []
+    )
+    assert run.relied_on["signoffs"] == {address}
+    assert list(verdict._tracked(model.from_json(draft | {"changes": []}))) == []
+
+
 def test_form_deviation_and_its_acceptance() -> None:
     deviating = _document("form_deviation")
     assert _codes(cast(list[Obj], deviating["failures"])) == ["core.form.deviation"]
