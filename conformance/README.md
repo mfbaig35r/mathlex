@@ -20,6 +20,7 @@ conformance/
     canonical/                canonical JSON and content addresses          kernel/spec/canonical-json.md
     model/                    the abstract document model and its JSON form  kernel/spec/model.md
     readers/text/             the text reader                                kernel/spec/readers/text.md
+    readers/html/             the html reader                                kernel/spec/readers/html.md
     readers/docx/             the docx reader: .docx inputs, .json outputs    kernel/spec/readers/docx.md
     readers/xlsx/             the xlsx reader: .xlsx inputs, .json outputs    kernel/spec/readers/xlsx.md
     prelude/                  every derivation operation                     kernel/spec/prelude.md

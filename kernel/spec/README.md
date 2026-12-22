@@ -20,6 +20,7 @@ is a bug. The specification changes in the same PR as the code.
 | [presentation.md](presentation.md) | presentation invariants: run properties per paragraph style, text-only places | `conformance/vectors/presentation/` |
 | [opc.md](opc.md) | the shared zip-and-XML container of docx and xlsx: limits, DTD refusal, relationships | (exercised by both readers' vectors) |
 | [readers/text.md](readers/text.md) | the text reader: UTF-8 plain text and Markdown | `conformance/vectors/readers/text/` |
+| [readers/html.md](readers/html.md) | the html reader: visible text in blocks, tables, `id`s as anchors | `conformance/vectors/readers/html/` |
 | [readers/docx.md](readers/docx.md) | the docx reader: parts, blocks, controls as anchors, fields, pictures, text boxes, refusals | `conformance/vectors/readers/docx/` |
 | [readers/xlsx.md](readers/xlsx.md) | the xlsx reader: raw cells, formulas and cached values, shared strings, defined names | `conformance/vectors/readers/xlsx/` |
 

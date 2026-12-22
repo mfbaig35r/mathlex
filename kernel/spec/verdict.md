@@ -13,8 +13,8 @@ text of a failure as the earlier stages produced it.
 ## 1. Reading
 
 Every source and every document is read by the reader its `media_type`
-names: `text/plain` and `text/markdown` by the text reader, the Word and
-Excel OOXML types by the docx and xlsx readers. A media type without a reader,
+names: `text/plain` and `text/markdown` by the text reader, `text/html` by the
+html reader, the Word and Excel OOXML types by the docx and xlsx readers. A media type without a reader,
 or a reader refusal, is `core.verdict.reader` (`bundle`) in the verdict's
 top-level failures. An unreadable source is simply absent, so every claim
 citing it fails at the claim stage. An unreadable document has every claim

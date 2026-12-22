@@ -11,12 +11,13 @@ from functools import partial
 from pathlib import Path
 
 from mathlex_kernel.core import verdict
-from mathlex_kernel.readers import docx, text, xlsx
+from mathlex_kernel.readers import docx, html, text, xlsx
 
 OOXML = "application/vnd.openxmlformats-officedocument."
 READERS: verdict.Readers = {
     "text/plain": ("text", text.read),
     "text/markdown": ("text", text.read),
+    "text/html": ("html", html.read),
     OOXML + "wordprocessingml.document": ("docx", docx.read),
     OOXML + "spreadsheetml.sheet": ("xlsx", xlsx.read),
     # A document entry with `view: original` reads its draft before tracked changes

@@ -1,0 +1,2266 @@
+{
+  "spec": "readers/html.md",
+  "cases": [
+    {
+      "name": "empty input",
+      "input": "",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": []
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "byte-order mark removed",
+      "input_hex": "efbbbf3c703e783c2f703e",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "x",
+                "runs": [
+                  {
+                    "text": "x"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "not UTF-8",
+      "input_hex": "3c703ee93c2f703e",
+      "error": "encoding"
+    },
+    {
+      "name": "CRLF and CR are line feeds",
+      "input": "<pre>a\r\nb\rc</pre>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "a\nb\nc",
+                "runs": [
+                  {
+                    "text": "a\nb\nc"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "a control character is refused",
+      "input": "<p>a\u0001b</p>",
+      "error": "control_character"
+    },
+    {
+      "name": "the object mark is refused",
+      "input": "<p>a￼</p>",
+      "error": "control_character"
+    },
+    {
+      "name": "character references decoded",
+      "input": "<p>&amp; &lt;&gt; &#8220;x&#x201D; &copy; &copy legacy, &#150; as 1252</p>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "& <> “x” © © legacy, – as 1252",
+                "runs": [
+                  {
+                    "text": "& <> “x” © © legacy, – as 1252"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "a reference to a control character decodes to nothing",
+      "input": "<p>a&#1;b&#x7F;c&#xFFFF;d</p>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "abcd",
+                "runs": [
+                  {
+                    "text": "abcd"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "a reference to nul or beyond Unicode decodes to U+FFFD",
+      "input": "<p>a&#0;b&#x110000;c&#xD800;d</p>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "a�b�c�d",
+                "runs": [
+                  {
+                    "text": "a�b�c�d"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "a reference to a form feed is a space",
+      "input": "<p>a&#12;b</p>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "a b",
+                "runs": [
+                  {
+                    "text": "a b"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "a reference to a carriage return is refused",
+      "input": "<p>a&#13;b</p>",
+      "error": "control_character"
+    },
+    {
+      "name": "a reference to the object mark is refused",
+      "input": "<p>a&#xFFFC;b</p>",
+      "error": "control_character"
+    },
+    {
+      "name": "tags read in any case",
+      "input": "<P>One<BR>two</P><DIV>three</DIV>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "One\ntwo",
+                "runs": [
+                  {
+                    "text": "One\ntwo"
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "three",
+                "runs": [
+                  {
+                    "text": "three"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "comments and doctype are not text",
+      "input": "<!DOCTYPE html><!-- note --><p>a<!-- b -->c</p>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "ac",
+                "runs": [
+                  {
+                    "text": "ac"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "head, script, style, template, noscript skipped",
+      "input": "<head><title>T</title></head><style>p{}</style><script>x()</script><template><p>t</p></template><noscript>n</noscript><p>shown</p>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "shown",
+                "runs": [
+                  {
+                    "text": "shown"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "display none in any case and spacing is skipped",
+      "input": "<div style='color:red; DISPLAY :  None'>gone</div><p style='display:none!important'>gone</p><p>kept</p>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "kept",
+                "runs": [
+                  {
+                    "text": "kept"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "the hidden attribute is skipped",
+      "input": "<p hidden>gone</p><span hidden>gone</span>kept",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "kept",
+                "runs": [
+                  {
+                    "text": "kept"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "an id in hidden content is not read",
+      "input": "<div hidden><p id=a>x</p></div><p id=a>y</p>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "section",
+                "anchor": "id:a",
+                "blocks": [
+                  {
+                    "kind": "p",
+                    "text": "y",
+                    "runs": [
+                      {
+                        "text": "y"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [
+          {
+            "name": "id:a",
+            "path": [
+              "body",
+              "section",
+              0
+            ]
+          }
+        ],
+        "sheets": []
+      }
+    },
+    {
+      "name": "an image is not text",
+      "input": "<p>before <img src='x.png' alt='logo'> after</p>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "before after",
+                "runs": [
+                  {
+                    "text": "before after"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "an iframe is refused",
+      "input": "<p>a</p><iframe src='x'></iframe>",
+      "error": "unsupported_element"
+    },
+    {
+      "name": "an svg is refused",
+      "input": "<svg><text>1</text></svg>",
+      "error": "unsupported_element"
+    },
+    {
+      "name": "a form control is refused",
+      "input": "<p>Name <input value='x'></p>",
+      "error": "unsupported_element"
+    },
+    {
+      "name": "a refused element in a table is refused",
+      "input": "<table><object></object><tr><td>a</td></tr></table>",
+      "error": "unsupported_element"
+    },
+    {
+      "name": "white text is refused",
+      "input": "<p>a <font style='COLOR : #FFF'>b</font></p>",
+      "error": "invisible_text"
+    },
+    {
+      "name": "white text by rgb is refused",
+      "input": "<div style='color: rgb(255, 255, 255)'><p>x</p></div>",
+      "error": "invisible_text"
+    },
+    {
+      "name": "tiny text is refused",
+      "input": "<span style='font-size:1pt'>layer</span>",
+      "error": "invisible_text"
+    },
+    {
+      "name": "tiny text without a unit is refused",
+      "input": "<span style='font-size: .5'>layer</span>",
+      "error": "invisible_text"
+    },
+    {
+      "name": "a hidden text layer over page images is refused",
+      "input": "<img src='p1.jpg'><div><font size=1 style='font-size:1pt;color:white'>AGREEMENT</font></div>",
+      "error": "invisible_text"
+    },
+    {
+      "name": "invisible styles with no text are allowed",
+      "input": "<div style='border-top: 1pt solid; font-size: 1pt'>&nbsp;</div><p style='color:white'> </p><p>x</p>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "x",
+                "runs": [
+                  {
+                    "text": "x"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "other colours and sizes are read",
+      "input": "<p style='color:#fffffe; background-color:white; font-size:2pt'>a</p><p style='font-size:1em'>b</p>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "a",
+                "runs": [
+                  {
+                    "text": "a"
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "b",
+                "runs": [
+                  {
+                    "text": "b"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "block elements make paragraphs",
+      "input": "<p>one</p><div>two</div><blockquote>three</blockquote><center>four</center>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "one",
+                "runs": [
+                  {
+                    "text": "one"
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "two",
+                "runs": [
+                  {
+                    "text": "two"
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "three",
+                "runs": [
+                  {
+                    "text": "three"
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "four",
+                "runs": [
+                  {
+                    "text": "four"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "inline text joins one paragraph",
+      "input": "lead <b>bold</b> <i>it</i><font size=2>alic</font> tail",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "lead bold italic tail",
+                "runs": [
+                  {
+                    "text": "lead bold italic tail"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "a paragraph of spaces and no-break spaces is not a block",
+      "input": "<p> </p><p>&nbsp;&nbsp;</p><div>\n\t</div><p>x</p>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "x",
+                "runs": [
+                  {
+                    "text": "x"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "no-break spaces are kept",
+      "input": "<p>Section&nbsp;1.05</p>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Section 1.05",
+                "runs": [
+                  {
+                    "text": "Section 1.05"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "headings carry their style",
+      "input": "<h1>One</h1><h3>Three</h3><h6>Six</h6>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "One",
+                "runs": [
+                  {
+                    "text": "One"
+                  }
+                ],
+                "style": "h1"
+              },
+              {
+                "kind": "p",
+                "text": "Three",
+                "runs": [
+                  {
+                    "text": "Three"
+                  }
+                ],
+                "style": "h3"
+              },
+              {
+                "kind": "p",
+                "text": "Six",
+                "runs": [
+                  {
+                    "text": "Six"
+                  }
+                ],
+                "style": "h6"
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "lists",
+      "input": "<ul><li>a</li><li>b<ol><li>c</li></ol></li></ul><dl><dt>t</dt><dd>d</dd></dl>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "a",
+                "runs": [
+                  {
+                    "text": "a"
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "b",
+                "runs": [
+                  {
+                    "text": "b"
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "c",
+                "runs": [
+                  {
+                    "text": "c"
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "t",
+                "runs": [
+                  {
+                    "text": "t"
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "d",
+                "runs": [
+                  {
+                    "text": "d"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "a table and its cells",
+      "input": "<table><tr><th>Term</th><td>Amount</td></tr><tr><td>Loan</td><td>$1</td></tr></table>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "table",
+                "rows": [
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "Term",
+                            "runs": [
+                              {
+                                "text": "Term"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "Amount",
+                            "runs": [
+                              {
+                                "text": "Amount"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "Loan",
+                            "runs": [
+                              {
+                                "text": "Loan"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "$1",
+                            "runs": [
+                              {
+                                "text": "$1"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "cells hold paragraphs and nested tables",
+      "input": "<table><tr><td><p>a</p><p>b</p></td><td><table><tr><td>in</td></tr></table></td></tr></table>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "table",
+                "rows": [
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "a",
+                            "runs": [
+                              {
+                                "text": "a"
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "p",
+                            "text": "b",
+                            "runs": [
+                              {
+                                "text": "b"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "blocks": [
+                          {
+                            "kind": "table",
+                            "rows": [
+                              {
+                                "cells": [
+                                  {
+                                    "blocks": [
+                                      {
+                                        "kind": "p",
+                                        "text": "in",
+                                        "runs": [
+                                          {
+                                            "text": "in"
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "table groups are transparent, col ignored, caption before",
+      "input": "<table><caption>Fees</caption><colgroup><col></colgroup><thead><tr><th>h</th></tr></thead><tbody><tr><td>b</td></tr></tbody><tfoot><tr><td>f</td></tr></tfoot></table>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Fees",
+                "runs": [
+                  {
+                    "text": "Fees"
+                  }
+                ]
+              },
+              {
+                "kind": "table",
+                "rows": [
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "h",
+                            "runs": [
+                              {
+                                "text": "h"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "b",
+                            "runs": [
+                              {
+                                "text": "b"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "f",
+                            "runs": [
+                              {
+                                "text": "f"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "rowspan and colspan are not applied",
+      "input": "<table><tr><td rowspan=2 colspan=2>a</td><td>b</td></tr><tr><td>c</td></tr></table>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "table",
+                "rows": [
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "a",
+                            "runs": [
+                              {
+                                "text": "a"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "b",
+                            "runs": [
+                              {
+                                "text": "b"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "c",
+                            "runs": [
+                              {
+                                "text": "c"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "an empty cell is a cell with no blocks",
+      "input": "<table><tr><td></td><td>&nbsp;</td><td>x</td></tr></table>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "table",
+                "rows": [
+                  {
+                    "cells": [
+                      {
+                        "blocks": []
+                      },
+                      {
+                        "blocks": []
+                      },
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "x",
+                            "runs": [
+                              {
+                                "text": "x"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "text outside a cell is refused",
+      "input": "<table>loose<tr><td>a</td></tr></table>",
+      "error": "table_text"
+    },
+    {
+      "name": "no-break spaces outside a cell are allowed",
+      "input": "<table>&nbsp;<tr>&nbsp;<td>a</td></tr><span>&nbsp;</span></table>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "table",
+                "rows": [
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "a",
+                            "runs": [
+                              {
+                                "text": "a"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "text outside a cell in a row is refused",
+      "input": "<table><tr>loose<td>a</td></tr></table>",
+      "error": "table_text"
+    },
+    {
+      "name": "an element showing text outside a cell is refused",
+      "input": "<table><tr><td>a</td></tr><span>loose</span></table>",
+      "error": "table_text"
+    },
+    {
+      "name": "hidden or empty elements outside cells are allowed",
+      "input": "<table><span hidden>x</span><div style='display:none'>y</div><b></b><tr><td>a</td><td hidden>b</td></tr></table>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "table",
+                "rows": [
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "a",
+                            "runs": [
+                              {
+                                "text": "a"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "a block element with an id is a section",
+      "input": "<div id=art-1><h2>Article 1</h2><p>Text.</p></div><p>after</p>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "section",
+                "anchor": "id:art-1",
+                "blocks": [
+                  {
+                    "kind": "p",
+                    "text": "Article 1",
+                    "runs": [
+                      {
+                        "text": "Article 1"
+                      }
+                    ],
+                    "style": "h2"
+                  },
+                  {
+                    "kind": "p",
+                    "text": "Text.",
+                    "runs": [
+                      {
+                        "text": "Text."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "after",
+                "runs": [
+                  {
+                    "text": "after"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [
+          {
+            "name": "id:art-1",
+            "path": [
+              "body",
+              "section",
+              0
+            ]
+          }
+        ],
+        "sheets": []
+      }
+    },
+    {
+      "name": "sections nest",
+      "input": "<div id=a><div id=b><p>x</p></div><p>y</p></div>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "section",
+                "anchor": "id:a",
+                "blocks": [
+                  {
+                    "kind": "section",
+                    "anchor": "id:b",
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "x",
+                        "runs": [
+                          {
+                            "text": "x"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "p",
+                    "text": "y",
+                    "runs": [
+                      {
+                        "text": "y"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [
+          {
+            "name": "id:a",
+            "path": [
+              "body",
+              "section",
+              0
+            ]
+          },
+          {
+            "name": "id:b",
+            "path": [
+              "body",
+              "section",
+              0,
+              "section",
+              0
+            ]
+          }
+        ],
+        "sheets": []
+      }
+    },
+    {
+      "name": "a table with an id is a section",
+      "input": "<table id=fees><tr><td>a</td></tr></table>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "section",
+                "anchor": "id:fees",
+                "blocks": [
+                  {
+                    "kind": "table",
+                    "rows": [
+                      {
+                        "cells": [
+                          {
+                            "blocks": [
+                              {
+                                "kind": "p",
+                                "text": "a",
+                                "runs": [
+                                  {
+                                    "text": "a"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [
+          {
+            "name": "id:fees",
+            "path": [
+              "body",
+              "section",
+              0
+            ]
+          }
+        ],
+        "sheets": []
+      }
+    },
+    {
+      "name": "an empty section",
+      "input": "<div id=empty></div><p>x</p>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "section",
+                "anchor": "id:empty",
+                "blocks": []
+              },
+              {
+                "kind": "p",
+                "text": "x",
+                "runs": [
+                  {
+                    "text": "x"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [
+          {
+            "name": "id:empty",
+            "path": [
+              "body",
+              "section",
+              0
+            ]
+          }
+        ],
+        "sheets": []
+      }
+    },
+    {
+      "name": "omitted end tags",
+      "input": "<p>a<p>b<div>c</div><ul><li>x<li>y</ul><dl><dt>t<dd>d<dt>u</dl><table><tr><td>1<td>2<tr><td>3</table>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "a",
+                "runs": [
+                  {
+                    "text": "a"
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "b",
+                "runs": [
+                  {
+                    "text": "b"
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "c",
+                "runs": [
+                  {
+                    "text": "c"
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "x",
+                "runs": [
+                  {
+                    "text": "x"
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "y",
+                "runs": [
+                  {
+                    "text": "y"
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "t",
+                "runs": [
+                  {
+                    "text": "t"
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "d",
+                "runs": [
+                  {
+                    "text": "d"
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "u",
+                "runs": [
+                  {
+                    "text": "u"
+                  }
+                ]
+              },
+              {
+                "kind": "table",
+                "rows": [
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "1",
+                            "runs": [
+                              {
+                                "text": "1"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "2",
+                            "runs": [
+                              {
+                                "text": "2"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "3",
+                            "runs": [
+                              {
+                                "text": "3"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "a stray end tag is ignored",
+      "input": "<p>a</span></div>b</p>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "ab",
+                "runs": [
+                  {
+                    "text": "ab"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "a p does not end across a table cell",
+      "input": "<p>out<table><tr><td><p>in</p></td></tr></table>tail",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "out",
+                "runs": [
+                  {
+                    "text": "out"
+                  }
+                ]
+              },
+              {
+                "kind": "table",
+                "rows": [
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "p",
+                            "text": "in",
+                            "runs": [
+                              {
+                                "text": "in"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "tail",
+                "runs": [
+                  {
+                    "text": "tail"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "self-closing syntax",
+      "input": "<p>a<br/>b</p><div/>c<hr/>d",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "a\nb",
+                "runs": [
+                  {
+                    "text": "a\nb"
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "c",
+                "runs": [
+                  {
+                    "text": "c"
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "d",
+                "runs": [
+                  {
+                    "text": "d"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "spaces collapse and trim",
+      "input": "<p>  a \n\t b   <b> c </b>  </p>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "a b c",
+                "runs": [
+                  {
+                    "text": "a b c"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "a form feed is a space",
+      "input": "<p>a\fb</p><pre>c\fd</pre>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "a b",
+                "runs": [
+                  {
+                    "text": "a b"
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "c d",
+                "runs": [
+                  {
+                    "text": "c d"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "line breaks and the spaces beside them",
+      "input": "<p>a <br> b<br><br>c</p>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "a\nb\n\nc",
+                "runs": [
+                  {
+                    "text": "a\nb\n\nc"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "pre keeps text, without its first line feed",
+      "input": "<pre>\n  keep   this\n\tand this  </pre>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "  keep   this\n\tand this  ",
+                "runs": [
+                  {
+                    "text": "  keep   this\n\tand this  "
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "pre keeps its inline elements' text",
+      "input": "<pre>a  <b> b </b>\nc</pre>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "a   b \nc",
+                "runs": [
+                  {
+                    "text": "a   b \nc"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "pre of only spaces is not a block",
+      "input": "<pre>\n   \n</pre><p>x</p>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "x",
+                "runs": [
+                  {
+                    "text": "x"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "an inline id is a span",
+      "input": "<p>The <span id=amt>$1,250,000</span> loan.</p>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "The $1,250,000 loan.",
+                "runs": [
+                  {
+                    "text": "The $1,250,000 loan."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [
+          {
+            "name": "id:amt",
+            "path": [
+              "body",
+              "p",
+              0
+            ],
+            "start": 4,
+            "end": 14
+          }
+        ],
+        "sheets": []
+      }
+    },
+    {
+      "name": "a span skips spaces and line breaks at its ends",
+      "input": "<p>a<span id=s> b <br></span>c</p>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "a b\nc",
+                "runs": [
+                  {
+                    "text": "a b\nc"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [
+          {
+            "name": "id:s",
+            "path": [
+              "body",
+              "p",
+              0
+            ],
+            "start": 2,
+            "end": 3
+          }
+        ],
+        "sheets": []
+      }
+    },
+    {
+      "name": "nested spans, outer first",
+      "input": "<p><b id=outer>x <i id=inner>y</i></b> z</p>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "x y z",
+                "runs": [
+                  {
+                    "text": "x y z"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [
+          {
+            "name": "id:outer",
+            "path": [
+              "body",
+              "p",
+              0
+            ],
+            "start": 0,
+            "end": 3
+          },
+          {
+            "name": "id:inner",
+            "path": [
+              "body",
+              "p",
+              0
+            ],
+            "start": 2,
+            "end": 3
+          }
+        ],
+        "sheets": []
+      }
+    },
+    {
+      "name": "a bookmark is an empty span",
+      "input": "<p>Section 1<a id=s1></a> text</p>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Section 1 text",
+                "runs": [
+                  {
+                    "text": "Section 1 text"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [
+          {
+            "name": "id:s1",
+            "path": [
+              "body",
+              "p",
+              0
+            ],
+            "start": 9,
+            "end": 9
+          }
+        ],
+        "sheets": []
+      }
+    },
+    {
+      "name": "a bookmark in nothing names nothing",
+      "input": "<p><a id=lost></a></p><p>x</p>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "x",
+                "runs": [
+                  {
+                    "text": "x"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "a bookmark in nothing still counts for duplicates",
+      "input": "<p><a id=d></a></p><p><a id=d>x</a></p>",
+      "error": "duplicate_anchor"
+    },
+    {
+      "name": "an inline id holding a block is a section",
+      "input": "<span id=wrap><p>one</p><p>two</p></span>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "section",
+                "anchor": "id:wrap",
+                "blocks": [
+                  {
+                    "kind": "p",
+                    "text": "one",
+                    "runs": [
+                      {
+                        "text": "one"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "p",
+                    "text": "two",
+                    "runs": [
+                      {
+                        "text": "two"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [
+          {
+            "name": "id:wrap",
+            "path": [
+              "body",
+              "section",
+              0
+            ]
+          }
+        ],
+        "sheets": []
+      }
+    },
+    {
+      "name": "an inline id holding a table is a section",
+      "input": "<font id=f><table><tr><td>a</td></tr></table></font>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "section",
+                "anchor": "id:f",
+                "blocks": [
+                  {
+                    "kind": "table",
+                    "rows": [
+                      {
+                        "cells": [
+                          {
+                            "blocks": [
+                              {
+                                "kind": "p",
+                                "text": "a",
+                                "runs": [
+                                  {
+                                    "text": "a"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [
+          {
+            "name": "id:f",
+            "path": [
+              "body",
+              "section",
+              0
+            ]
+          }
+        ],
+        "sheets": []
+      }
+    },
+    {
+      "name": "an id in a cell",
+      "input": "<table><tr><td><p id=c>a <b id=d>b</b></p></td></tr></table>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "table",
+                "rows": [
+                  {
+                    "cells": [
+                      {
+                        "blocks": [
+                          {
+                            "kind": "section",
+                            "anchor": "id:c",
+                            "blocks": [
+                              {
+                                "kind": "p",
+                                "text": "a b",
+                                "runs": [
+                                  {
+                                    "text": "a b"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [
+          {
+            "name": "id:c",
+            "path": [
+              "body",
+              "table",
+              0,
+              "row",
+              0,
+              "cell",
+              0,
+              "section",
+              0
+            ]
+          },
+          {
+            "name": "id:d",
+            "path": [
+              "body",
+              "table",
+              0,
+              "row",
+              0,
+              "cell",
+              0,
+              "section",
+              0,
+              "p",
+              0
+            ],
+            "start": 2,
+            "end": 3
+          }
+        ],
+        "sheets": []
+      }
+    },
+    {
+      "name": "a duplicate id is refused",
+      "input": "<b id=a>1</b><i id=a>2</i>",
+      "error": "duplicate_anchor"
+    },
+    {
+      "name": "an id on body counts but is no anchor",
+      "input": "<body id=top><p>x</p></body>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "x",
+                "runs": [
+                  {
+                    "text": "x"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "an id on body and again is refused",
+      "input": "<body id=top><p id=top>x</p></body>",
+      "error": "duplicate_anchor"
+    },
+    {
+      "name": "an EDGAR wrapper is read as unknown elements",
+      "input": "<DOCUMENT>\n<TYPE>EX-10.1\n<FILENAME>ex101.htm\n<TEXT>\n<html><body><p>Credit Agreement</p></body></html>\n</TEXT>\n</DOCUMENT>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "EX-10.1 ex101.htm",
+                "runs": [
+                  {
+                    "text": "EX-10.1 ex101.htm"
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "Credit Agreement",
+                "runs": [
+                  {
+                    "text": "Credit Agreement"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "inline XBRL's header is hidden",
+      "input": "<div style='display:none'><ix:header><ix:hidden>fact</ix:hidden></ix:header></div><p>Amount: <ix:nonfraction name='x'>1,250,000</ix:nonfraction></p>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Amount: 1,250,000",
+                "runs": [
+                  {
+                    "text": "Amount: 1,250,000"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    }
+  ]
+}
