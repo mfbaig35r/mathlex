@@ -622,6 +622,81 @@
       }
     },
     {
+      "name": "zero-width spaces are removed, written or referenced",
+      "input": "<p>Sec​tion&#8203; 1.05&#xFEFF;﻿</p>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Section 1.05",
+                "runs": [
+                  {
+                    "text": "Section 1.05"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "a tiny spacer of zero-width spaces is not text",
+      "input": "<div style='font-size:1pt'>&#8203;</div><p style='font-size: 0pt'>​</p><p>x</p>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "x",
+                "runs": [
+                  {
+                    "text": "x"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
+      "name": "zero-width joiners are kept",
+      "input": "<p>a‌b‍c</p>",
+      "document": {
+        "reader": "html",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "a‌b‍c",
+                "runs": [
+                  {
+                    "text": "a‌b‍c"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      }
+    },
+    {
       "name": "headings carry their style",
       "input": "<h1>One</h1><h3>Three</h3><h6>Six</h6>",
       "document": {

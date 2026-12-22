@@ -111,6 +111,17 @@ CASES: list[tuple[str, str | bytes]] = [
         "<p> </p><p>&nbsp;&nbsp;</p><div>\n\t</div><p>x</p>",
     ),
     ("no-break spaces are kept", "<p>Section&nbsp;1.05</p>"),
+    (
+        "zero-width spaces are removed, written or referenced",
+        "<p>Sec" + chr(0x200B) + "tion&#8203; 1.05&#xFEFF;" + chr(0xFEFF) + "</p>",
+    ),
+    (
+        "a tiny spacer of zero-width spaces is not text",
+        "<div style='font-size:1pt'>&#8203;</div><p style='font-size: 0pt'>"
+        + chr(0x200B)
+        + "</p><p>x</p>",
+    ),
+    ("zero-width joiners are kept", "<p>a" + chr(0x200C) + "b" + chr(0x200D) + "c</p>"),
     ("headings carry their style", "<h1>One</h1><h3>Three</h3><h6>Six</h6>"),
     (
         "lists",

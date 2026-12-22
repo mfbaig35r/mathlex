@@ -33,6 +33,8 @@ NAME = "html"
 MAX_BYTES = 16 * 1024 * 1024
 NBSP = chr(0xA0)
 BOM = chr(0xFEFF)
+#: Removed from text, written or referenced (section 4): they show nothing and mean nothing.
+ZERO_WIDTH = {0x200B: None, 0xFEFF: None}
 HEADINGS = frozenset({"h1", "h2", "h3", "h4", "h5", "h6"})
 BLOCKS = HEADINGS | {
     "p", "div", "li", "dt", "dd", "pre", "blockquote", "address", "center",
@@ -114,7 +116,7 @@ class _Tree(HTMLParser):
                 return
 
     def handle_data(self, data: str) -> None:
-        self.stack[-1].children.append(data)
+        self.stack[-1].children.append(data.translate(ZERO_WIDTH))
 
 
 @dataclass

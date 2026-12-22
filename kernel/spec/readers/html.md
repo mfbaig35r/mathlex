@@ -1,6 +1,7 @@
 # The html reader
 
-Status: specified 2026-12-19 (M6 PR 6.1, ADR 0004). Budget: 600 lines (ADR 0001).
+Status: specified 2026-12-19 (M6 PR 6.1, ADR 0004); zero-width spaces removed
+2026-12-22 (§4). Budget: 600 lines (ADR 0001).
 Reference implementation: `mathlex_kernel.readers.html`. Vectors:
 `conformance/vectors/readers/html/vectors.json`.
 
@@ -48,7 +49,9 @@ publisher: a filing's wrapper tags are read as any unknown element is.
   text layer over page images. What the page shows is the images, so the
   document belongs on the text-layer path (D5), not here.
 - **Shows text** means holds, where it is read, a character that is not a
-  space, tab, line feed, form feed or no-break space.
+  space, tab, line feed, form feed or no-break space. Zero-width spaces are
+  removed before this is asked (§4), so a typesetter's spacer, a tiny element
+  holding only `&#8203;`, shows no text and is not refused.
 
 ## 3. Blocks
 
@@ -89,6 +92,12 @@ publisher: a filing's wrapper tags are read as any unknown element is.
   line breaks.
 - No-break spaces (U+00A0) are kept as they are (`model.md` §2: text is not
   normalized; declared normalizations may treat them later).
+- Zero-width spaces (U+200B) and zero-width no-break spaces (U+FEFF), written
+  or referenced, are removed wherever they are: they show nothing and mean
+  nothing, and leaving them would put invisible characters into text that a
+  Word or plain-text copy of the same words does not have. The zero-width
+  non-joiner (U+200C) and joiner (U+200D) are kept: they change how some
+  scripts are drawn.
 
 ## 5. Anchors
 
