@@ -541,3 +541,22 @@ def test_a_deleted_field_is_a_field_again_in_the_original_view() -> None:
     assert isinstance(accepted, model.Paragraph)
     assert (original.text, len(original.fields)) == ("3", 1)
     assert accepted.text == ""
+
+
+#: The openly licensed standard agreements (M6 PR 6.0, D-L), as their publishers ship them.
+FORMS = REPO / "corpus" / "public"
+
+
+@pytest.mark.parametrize(
+    "path",
+    sorted(
+        p
+        for publisher in ("common-paper", "bonterms")
+        for p in (FORMS / publisher).glob("*/*.docx")
+    ),
+    ids=lambda p: f"{p.parent.parent.name}/{p.parent.name}/{p.name}",
+)
+def test_every_licensed_form_in_word_reads(path: Path) -> None:
+    document = docx.read(path.read_bytes())
+    assert document.parts[0].blocks
+    assert model.from_json(model.to_json(document)) == document

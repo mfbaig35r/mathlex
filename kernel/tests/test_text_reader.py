@@ -61,3 +61,22 @@ def test_reader_name_and_no_sheets() -> None:
     assert document.reader == text.NAME == "text"
     assert document.sheets == ()
     assert [a.name for a in document.anchors] == ["h:A"]
+
+
+#: The openly licensed standard agreements (M6 PR 6.0, D-L), in their publishers' Markdown.
+FORMS = Path(__file__).resolve().parents[2] / "corpus" / "public"
+
+
+@pytest.mark.parametrize(
+    "path",
+    sorted(
+        p
+        for publisher in ("common-paper", "bonterms")
+        for p in (FORMS / publisher).glob("*/*.md")
+    ),
+    ids=lambda p: f"{p.parent.parent.name}/{p.parent.name}/{p.name}",
+)
+def test_every_licensed_form_in_markdown_reads(path: Path) -> None:
+    document = text.read(path.read_bytes())
+    assert document.parts[0].blocks
+    assert model.from_json(model.to_json(document)) == document

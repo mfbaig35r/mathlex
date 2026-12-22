@@ -6,11 +6,11 @@
       "cik": "0001403161",
       "file": "vex10163023.htm",
       "structure": "Amended and restated five-year revolving credit agreement: large syndicate, investment grade, two revolving tranches.",
-      "sha256": "426c704f8269e1cf4cedfa37798aee9e241ec8509cbafe511102c1036613dc4a",
+      "sha256": "62883a4034d94532f1d2d8fb5163395ae5d995bb1fffb81881e69cba2d24d904",
       "report": {
         "file": "v-20230630.htm",
         "form": "10-Q",
-        "sha256": "8835b3023ee13cebf93d1f486d1c9becea6c9862a092e7cb26ea5f634a0da435"
+        "sha256": "b67bcba33bb1c06ec6ca5fc639813d9ecb8e9f78c1d05ba49547eebf3679ba95"
       }
     },
     {
@@ -18,11 +18,11 @@
       "cik": "0000779152",
       "file": "jackhenry-termloanagreemen.htm",
       "structure": "Term loan agreement: syndicated, an administrative agent, a single term facility.",
-      "sha256": "51786560e57ced646770b2c30b999a3f47ba9f7d47d9b0e75c142066cc558f14",
+      "sha256": "c6c5ce9beb64b4696693e187b1cd99a1682b33aa0ef6e0a841ceb6d675b9abda",
       "report": {
         "file": "jkhy-20230516.htm",
         "form": "8-K",
-        "sha256": "ab256a9b61064021c22d6d441d970ff9ee1bad507de193056d088b83fb816e7b"
+        "sha256": "2a16caa3c3923989acd4aced306a3bbdaa43bd1cdb87917af19ba12f9d6d320c"
       }
     },
     {
@@ -30,11 +30,11 @@
       "cik": "0001108426",
       "file": "pnm04012024ex101.htm",
       "structure": "Amendment and restatement of a credit agreement: the restated agreement in full, after eleven earlier amendments.",
-      "sha256": "6cb567dadc565149a681dfbf8734eea1ae90d6332ca65fead2e03b72b5ed9315",
+      "sha256": "e21ea369b0689abd0e057fee5905d11424588dfe9363e79f2b77bf40f6ec658a",
       "report": {
         "file": "pnm-20240401.htm",
         "form": "8-K",
-        "sha256": "c53f123f2c934d6a2706a69fcaa732c4040c67bb41ac336b3242d23b962ddcf2"
+        "sha256": "f3cba54430d1c9477fe86d565adfc9317144e5dbd107e2810d3c84f613262f03"
       }
     },
     {
@@ -42,11 +42,11 @@
       "cik": "0000202947",
       "file": "cptp-ex10_b.htm",
       "structure": "Bilateral loan agreement with one bank: a small borrower, \"made this day of\" style.",
-      "sha256": "bef069867d305118092c2bb5412266922a247e2f60b5c1ec64aa9ae2565cb973",
+      "sha256": "9d6d068e0a7bfbfd3826db85a31cf145616be47c91c92107ba1c541dacc55d83",
       "report": {
         "file": "cptp-20230331.htm",
         "form": "10-Q",
-        "sha256": "45617f11d2b1546fa244b905b6ca76a823eb5cd797eb962626b3d245845b8041"
+        "sha256": "e48c2b2ca7862f81792b395df46db1f364fe0041f77bc590368585ac4d582714"
       }
     },
     {
@@ -54,11 +54,11 @@
       "cik": "0001477246",
       "file": "sanw-ex10_1.htm",
       "structure": "Term loan agreement with a lender that is not a bank: one borrower, one lender.",
-      "sha256": "a1fa8e57dfab629a6c9fa76a59865bd6afa2e3601356f5e43f9a9c1f834ba316",
+      "sha256": "b69b0302b37b321a85c8a883a6706998d62ac4549ba67897b65da670e48e2720",
       "report": {
         "file": "sanw-20230620.htm",
         "form": "8-K",
-        "sha256": "345484776460fcfc124a828fda62651c8c5d3d567b85093f0f4d97582bb4f2ab"
+        "sha256": "5ca03cc934823d41fad7f3e34ec40c53500960c60da39d1f6e49754cd1752eb5"
       }
     },
     {
@@ -66,11 +66,11 @@
       "cik": "0001741231",
       "file": "exhibit101executeddiploa.htm",
       "structure": "Debtor-in-possession loan and security agreement: senior secured, super-priority, a bank as sole lender, several borrowers. Filed as page images, each with a hidden text layer, so it renders as one paragraph per page.",
-      "sha256": "b0648a61bbddf87319f1394036b14cf4f323707d19ba5b12d07b105e970ae1ad",
+      "sha256": "5eb54bbbd309f8bef7ece6043253fe4341858db869705fe1b1ed6a86b8b3c049",
       "report": {
         "file": "ttcf-20230711.htm",
         "form": "8-K",
-        "sha256": "d145b54912ae45389247103c16bb494a71337fa77cf0f82eb2f1d0a5a66a51dd"
+        "sha256": "a62b9cd56217679aeb6ca3583a2761155915e995225c1900c42e9e554c220b44"
       }
     },
     {
@@ -78,11 +78,11 @@
       "cik": "0000867840",
       "file": "poci_ex1001.htm",
       "structure": "Short amendment to a bilateral loan agreement: changes stated against the agreement it amends.",
-      "sha256": "1868853007d41c1f62de4a5b0683e831c5a1a9c06136284bc2e284172030dd74",
+      "sha256": "95d283fb1ace74527377cffde3497929344ae5e1a4fa4562ac266ff05c874dd5",
       "report": {
         "file": "poci_8k.htm",
         "form": "8-K",
-        "sha256": "fbcea5ceed9b838c5de610505b218a4c515808e4575176e735a65d50e49a6ac5"
+        "sha256": "f10695ce3de8a70d353cf55cfeea5757dfb87d1fdaac2de076a35a3b4a4976cb"
       }
     },
     {

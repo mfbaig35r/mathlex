@@ -16,6 +16,7 @@ from mathlex_kernel.readers import html
 
 CASES: list[dict[str, Any]] = json.loads(OUT.read_text("utf-8"))["cases"]
 EDGAR = Path(__file__).resolve().parents[2] / "corpus" / "public" / "edgar" / "filed"
+COMMERCIAL = EDGAR.parents[1] / "edgar-commercial" / "filed"
 
 
 def _input(case: dict[str, Any]) -> bytes:
@@ -58,12 +59,21 @@ def test_the_media_type() -> None:
 #: Filed as page images, each with a hidden text layer: refused, not misread. It
 #: stays on the text-layer path (M6 plan, 6.1).
 PAGE_IMAGES = "exhibit101executeddiploa.htm"
+#: A 10-Q whose horizontal rule is a 1pt paragraph holding a full stop: tiny text that
+#: shows a character, so it is refused as the rule says (M6 PR 6.0). Its exhibit reads;
+#: the report's words are in its text rendering.
+TINY_RULE = "plug-20260630x10q.htm"
 
 
 def test_every_public_filing_reads_and_its_documents_hold() -> None:
-    """The public EDGAR exhibits and reports, as filed (M6 PR 6.1): each reads, and
+    """The public EDGAR exhibits and reports, as filed (M6 PRs 6.1 and 6.0): each reads, and
     each read document survives the model's own JSON round trip."""
-    files = sorted(p for p in EDGAR.glob("*/*.htm") if p.name != PAGE_IMAGES)
+    files = sorted(
+        p
+        for root in (EDGAR, COMMERCIAL)
+        for p in root.glob("*/*.htm")
+        if p.name not in {PAGE_IMAGES, TINY_RULE}
+    )
     assert len(files) >= 10
     for path in files:
         document = html.read(path.read_bytes())
@@ -71,8 +81,15 @@ def test_every_public_filing_reads_and_its_documents_hold() -> None:
         assert model.from_json(model.to_json(document)) == document, path.name
 
 
-def test_the_filing_made_of_page_images_is_refused() -> None:
-    [path] = EDGAR.glob(f"*/{PAGE_IMAGES}")
+@pytest.mark.parametrize(
+    ("root", "name"),
+    [(EDGAR, PAGE_IMAGES), (COMMERCIAL, TINY_RULE)],
+    ids=["images", "rule"],
+)
+def test_the_filings_that_show_tiny_or_hidden_text_are_refused(
+    root: Path, name: str
+) -> None:
+    [path] = root.glob(f"*/{name}")
     with pytest.raises(model.ReaderError) as info:
         html.read(path.read_bytes())
     assert info.value.code == "invisible_text"
