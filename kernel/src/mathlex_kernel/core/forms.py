@@ -467,6 +467,15 @@ def _compare(
             return
         if want.kind in ("p", "row"):
             if _norm(want.text, spec) != _norm(got.text, spec):
+                step = (
+                    _realign(part, expected, found, i, j, spec)
+                    if want.kind == "p"
+                    else None
+                )
+                if step is not None:
+                    i, j, set_aside = step
+                    failures.extend(set_aside)
+                    continue
                 failures.append(
                     _deviation(want, got, "the document's text differs from the form")
                 )
@@ -514,6 +523,65 @@ def _compare(
                     at=_location(got.path),
                 )
             )
+
+
+def _realign(
+    part: str,
+    expected: list[Unit],
+    found: list[Unit],
+    i: int,
+    j: int,
+    spec: FormSpec,
+) -> tuple[int, int, list[Failure]] | None:
+    """Where the two walks agree again after an inserted or a missing paragraph (forms.md §3).
+
+    Looking ahead through paragraphs only: the form's paragraph found later in the document
+    sets the document's paragraphs before it aside as text the form lacks; the document's
+    paragraph found later in the form sets the form's paragraphs before it aside as text the
+    document lacks. The fewer set aside wins, the document's on a tie. Neither found: None."""
+    extra = _ahead(found, j, _norm(expected[i].text, spec), spec)
+    missing = _ahead(expected, i, _norm(found[j].text, spec), spec)
+    if extra is None and missing is None:
+        return None
+    if missing is None or (extra is not None and extra - j <= missing - i):
+        return (
+            i,
+            cast(int, extra),
+            [
+                _fail(
+                    "deviation",
+                    "the document has text the form does not",
+                    found=_show(u.text),
+                    at=_location(u.path),
+                )
+                for u in found[j : cast(int, extra)]
+                if not _is_marking(u, part, spec)
+            ],
+        )
+    return (
+        missing,
+        j,
+        [
+            _fail(
+                "deviation",
+                "the document lacks text the form has",
+                expected=_show(u.text),
+                at=_location(u.path),
+            )
+            for u in expected[i:missing]
+        ],
+    )
+
+
+def _ahead(units: list[Unit], start: int, key: str, spec: FormSpec) -> int | None:
+    """The first later paragraph whose text is ``key``, without passing anything but
+    paragraphs."""
+    for k in range(start + 1, len(units)):
+        if units[k].kind != "p":
+            return None
+        if _norm(units[k].text, spec) == key:
+            return k
+    return None
 
 
 def _match_repeats(

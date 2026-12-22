@@ -3863,6 +3863,888 @@
           ]
         }
       ]
+    },
+    {
+      "name": "an inserted paragraph among paragraphs is one deviation, and the walk continues in step",
+      "form": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "1. Scope.",
+                "runs": [
+                  {
+                    "text": "1. Scope."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "2. Term.",
+                "runs": [
+                  {
+                    "text": "2. Term."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "3. Law.",
+                "runs": [
+                  {
+                    "text": "3. Law."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "4. Notices.",
+                "runs": [
+                  {
+                    "text": "4. Notices."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "spec": {},
+      "document": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "1. Scope.",
+                "runs": [
+                  {
+                    "text": "1. Scope."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "2A. Audit.",
+                "runs": [
+                  {
+                    "text": "2A. Audit."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "2. Term.",
+                "runs": [
+                  {
+                    "text": "2. Term."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "3. Law.",
+                "runs": [
+                  {
+                    "text": "3. Law."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "4. Notice.",
+                "runs": [
+                  {
+                    "text": "4. Notice."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "locations": {},
+      "values": {},
+      "expected": [
+        {
+          "code": "core.form.deviation",
+          "expected": null,
+          "found": "2A. Audit.",
+          "path": [
+            "body",
+            "p",
+            1
+          ]
+        },
+        {
+          "code": "core.form.deviation",
+          "expected": "4. Notices.",
+          "found": "4. Notice.",
+          "path": [
+            "body",
+            "p",
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a missing paragraph among paragraphs is one deviation, and the walk continues in step",
+      "form": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "1. Scope.",
+                "runs": [
+                  {
+                    "text": "1. Scope."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "2. Term.",
+                "runs": [
+                  {
+                    "text": "2. Term."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "3. Law.",
+                "runs": [
+                  {
+                    "text": "3. Law."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "4. Notices.",
+                "runs": [
+                  {
+                    "text": "4. Notices."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "spec": {},
+      "document": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "1. Scope.",
+                "runs": [
+                  {
+                    "text": "1. Scope."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "3. Law.",
+                "runs": [
+                  {
+                    "text": "3. Law."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "4. Notices.",
+                "runs": [
+                  {
+                    "text": "4. Notices."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "locations": {},
+      "values": {},
+      "expected": [
+        {
+          "code": "core.form.deviation",
+          "expected": "2. Term.",
+          "found": null,
+          "path": [
+            "body",
+            "p",
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "an inserted paragraph beside a changed one costs one mispairing, not a cascade",
+      "form": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "1. Scope.",
+                "runs": [
+                  {
+                    "text": "1. Scope."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "2. Term.",
+                "runs": [
+                  {
+                    "text": "2. Term."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "3. Law.",
+                "runs": [
+                  {
+                    "text": "3. Law."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "4. Notices.",
+                "runs": [
+                  {
+                    "text": "4. Notices."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "spec": {},
+      "document": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "1. Scope.",
+                "runs": [
+                  {
+                    "text": "1. Scope."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "2A. Audit.",
+                "runs": [
+                  {
+                    "text": "2A. Audit."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "2. Term, renewed.",
+                "runs": [
+                  {
+                    "text": "2. Term, renewed."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "3. Law.",
+                "runs": [
+                  {
+                    "text": "3. Law."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "4. Notices.",
+                "runs": [
+                  {
+                    "text": "4. Notices."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "locations": {},
+      "values": {},
+      "expected": [
+        {
+          "code": "core.form.deviation",
+          "expected": "2. Term.",
+          "found": "2A. Audit.",
+          "path": [
+            "body",
+            "p",
+            1
+          ]
+        },
+        {
+          "code": "core.form.deviation",
+          "expected": null,
+          "found": "2. Term, renewed.",
+          "path": [
+            "body",
+            "p",
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a moved paragraph: on a tie the document's paragraph is set aside, then the form's",
+      "form": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "1. Scope.",
+                "runs": [
+                  {
+                    "text": "1. Scope."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "2. Term.",
+                "runs": [
+                  {
+                    "text": "2. Term."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "3. Law.",
+                "runs": [
+                  {
+                    "text": "3. Law."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "4. Notices.",
+                "runs": [
+                  {
+                    "text": "4. Notices."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "spec": {},
+      "document": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "1. Scope.",
+                "runs": [
+                  {
+                    "text": "1. Scope."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "3. Law.",
+                "runs": [
+                  {
+                    "text": "3. Law."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "2. Term.",
+                "runs": [
+                  {
+                    "text": "2. Term."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "4. Notices.",
+                "runs": [
+                  {
+                    "text": "4. Notices."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "locations": {},
+      "values": {},
+      "expected": [
+        {
+          "code": "core.form.deviation",
+          "expected": null,
+          "found": "3. Law.",
+          "path": [
+            "body",
+            "p",
+            1
+          ]
+        },
+        {
+          "code": "core.form.deviation",
+          "expected": "3. Law.",
+          "found": null,
+          "path": [
+            "body",
+            "p",
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "name": "the fewer set aside wins: the form's two paragraphs rather than the document's three",
+      "form": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "1. Scope.",
+                "runs": [
+                  {
+                    "text": "1. Scope."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "2. Term.",
+                "runs": [
+                  {
+                    "text": "2. Term."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "3. Law.",
+                "runs": [
+                  {
+                    "text": "3. Law."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "4. Notices.",
+                "runs": [
+                  {
+                    "text": "4. Notices."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "spec": {},
+      "document": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "1. Scope.",
+                "runs": [
+                  {
+                    "text": "1. Scope."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "4. Notices.",
+                "runs": [
+                  {
+                    "text": "4. Notices."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "5. Costs.",
+                "runs": [
+                  {
+                    "text": "5. Costs."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "6. Waiver.",
+                "runs": [
+                  {
+                    "text": "6. Waiver."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "2. Term.",
+                "runs": [
+                  {
+                    "text": "2. Term."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "locations": {},
+      "values": {},
+      "expected": [
+        {
+          "code": "core.form.deviation",
+          "expected": "2. Term.",
+          "found": null,
+          "path": [
+            "body",
+            "p",
+            1
+          ]
+        },
+        {
+          "code": "core.form.deviation",
+          "expected": "3. Law.",
+          "found": null,
+          "path": [
+            "body",
+            "p",
+            2
+          ]
+        },
+        {
+          "code": "core.form.deviation",
+          "expected": null,
+          "found": "5. Costs.",
+          "path": [
+            "body",
+            "p",
+            2
+          ]
+        },
+        {
+          "code": "core.form.deviation",
+          "expected": null,
+          "found": "6. Waiver.",
+          "path": [
+            "body",
+            "p",
+            3
+          ]
+        },
+        {
+          "code": "core.form.deviation",
+          "expected": null,
+          "found": "2. Term.",
+          "path": [
+            "body",
+            "p",
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "name": "the look-ahead never passes a table: a paragraph before one is compared in place",
+      "form": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "1. Scope.",
+                "runs": [
+                  {
+                    "text": "1. Scope."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "2. Term.",
+                "runs": [
+                  {
+                    "text": "2. Term."
+                  }
+                ]
+              },
+              {
+                "kind": "table",
+                "rows": []
+              },
+              {
+                "kind": "p",
+                "text": "3. Law.",
+                "runs": [
+                  {
+                    "text": "3. Law."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "spec": {},
+      "document": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "1. Scope.",
+                "runs": [
+                  {
+                    "text": "1. Scope."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "2A. Audit.",
+                "runs": [
+                  {
+                    "text": "2A. Audit."
+                  }
+                ]
+              },
+              {
+                "kind": "table",
+                "rows": []
+              },
+              {
+                "kind": "p",
+                "text": "3. Law.",
+                "runs": [
+                  {
+                    "text": "3. Law."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "locations": {},
+      "values": {},
+      "expected": [
+        {
+          "code": "core.form.deviation",
+          "expected": "2. Term.",
+          "found": "2A. Audit.",
+          "path": [
+            "body",
+            "p",
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a draft marking among the paragraphs set aside is not a deviation",
+      "form": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "1. Scope.",
+                "runs": [
+                  {
+                    "text": "1. Scope."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "2. Term.",
+                "runs": [
+                  {
+                    "text": "2. Term."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "3. Law.",
+                "runs": [
+                  {
+                    "text": "3. Law."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "spec": {
+        "draft_marking": [
+          {
+            "text": "DRAFT"
+          }
+        ]
+      },
+      "document": {
+        "reader": "text",
+        "parts": [
+          {
+            "name": "body",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "1. Scope.",
+                "runs": [
+                  {
+                    "text": "1. Scope."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "2A. Audit.",
+                "runs": [
+                  {
+                    "text": "2A. Audit."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "DRAFT",
+                "runs": [
+                  {
+                    "text": "DRAFT"
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "2. Term.",
+                "runs": [
+                  {
+                    "text": "2. Term."
+                  }
+                ]
+              },
+              {
+                "kind": "p",
+                "text": "3. Law.",
+                "runs": [
+                  {
+                    "text": "3. Law."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "anchors": [],
+        "sheets": []
+      },
+      "locations": {},
+      "values": {},
+      "expected": [
+        {
+          "code": "core.form.deviation",
+          "expected": null,
+          "found": "2A. Audit.",
+          "path": [
+            "body",
+            "p",
+            1
+          ]
+        }
+      ]
     }
   ]
 }

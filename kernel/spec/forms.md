@@ -1,6 +1,7 @@
 # The form-text check
 
-Status: specified 2026-12-09 (M1 PR 1.9). Implements architecture §6 and
+Status: specified 2026-12-09 (M1 PR 1.9); realignment after an inserted or a
+missing paragraph added 2026-12-21. Implements architecture §6 and
 ADR 0007. Reference implementation: `mathlex_kernel.core.forms`. Vectors:
 `conformance/vectors/forms/cases.json`.
 
@@ -94,6 +95,22 @@ Per pair, the two unit lists are walked together:
   walk stops there to avoid a cascade;
 - `p` and `row` units must have equal normalized texts, else a deviation with
   the form's text expected, the document's text found, and the document path;
+- when two `p` units differ, the walk first looks for where it agrees again,
+  so that an inserted or a missing paragraph is one deviation rather than one
+  for every paragraph after it. Looking ahead through `p` units only, never
+  past a unit of another kind: if the form's paragraph equals a later document
+  paragraph, the document's paragraphs before that one are set aside; if the
+  document's paragraph equals a later form paragraph, the form's paragraphs
+  before that one are set aside. Equal means equal normalized texts, holes
+  masked. When both are possible the fewer set aside wins, the document's on a
+  tie. Each document paragraph set aside, other than a draft marking, is a
+  deviation, the document has text the form does not, with its text found and
+  the document path; each form paragraph set aside is a deviation, the
+  document lacks text the form has, with its text expected and the form path.
+  The walk then resumes at the paragraphs that agree. When neither is
+  possible the two units are compared in place as above. Only exact agreement
+  realigns, so a paragraph inserted beside a changed one can still be paired
+  with it once before the walk is back in step;
 - a `p` unit's computed numbering label (`model.md` §1; `readers/docx.md` §7)
   must equal the form's, else `core.form.label` with the form's label
   expected, the document's found (either null when only that side is
