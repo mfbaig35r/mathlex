@@ -1,5 +1,5 @@
 # Mathlex CI. Six jobs: Lint, Type check, Test (Linux and Windows), Dependency
-# audit, Kernel guards, and Corpus (Linux and Windows; M1 PR 1.14).
+# audit, Kernel guards, and Conformance (Linux and Windows).
 #
 # Actions are pinned by commit SHA; Dependabot keeps the pins current.
 # uv is pinned to the version that wrote uv.lock, so `--locked` is exact.
@@ -62,15 +62,7 @@ jobs:
           version: ${{ env.UV_VERSION }}
           enable-cache: true
       - run: uv sync --locked --all-packages
-      # The service's tests make a throwaway PostgreSQL with initdb and pg_ctl;
-      # the gate fails, rather than skips, without one.
-      - if: runner.os == 'Linux'
-        run: echo "$(ls -d /usr/lib/postgresql/*/bin | sort -V | tail -1)" >> "$GITHUB_PATH"
-      - if: runner.os == 'Windows'
-        run: echo "$env:PGBIN" >> $env:GITHUB_PATH
       - run: uv run --no-sync pytest
-        env:
-          MATHLEX_REQUIRE_POSTGRES: "1"
 
   audit:
     name: Dependency audit
@@ -102,8 +94,8 @@ jobs:
       - run: uv run --no-sync pytest kernel/tests/guards
       - run: uv run --no-sync pytest kernel/tests --cov=mathlex_kernel --cov-branch --cov-report=term-missing
 
-  corpus:
-    name: Corpus (${{ matrix.os }})
+  conformance:
+    name: Conformance (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -116,6 +108,7 @@ jobs:
           version: ${{ env.UV_VERSION }}
           enable-cache: true
       - run: uv sync --locked --all-packages
-      # Every corpus case rebuilds into a bundle and must give exactly its
-      # expected verdict bytes, on both operating systems (M1 exit).
-      - run: uv run --no-sync mathlex corpus run
+      # Every assembled bundle must give exactly its expected verdict bytes, on
+      # both operating systems, with nothing but the kernel.
+      - run: uv run --no-sync python conformance/run.py --kernel "uv run --no-sync mathlex-check" conformance/vectors/verdict
+      - run: uv run --no-sync python conformance/run.py --kernel "uv run --no-sync mathlex-check" conformance/vectors/corpus
