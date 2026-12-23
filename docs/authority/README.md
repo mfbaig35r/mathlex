@@ -29,6 +29,41 @@ that anyone was right.
 | `does_not_warrant` | in plain words, everything above it does not promise |
 
 The development statement a Mathlex instance runs under before a firm
-configures it is `platform/tests/fixtures/authority-statement/development.json`:
-a `rehearsal` authority that warrants nothing, so every root it issues is a
-rehearsal and can never make a real final (M4, D-A).
+configures it is a `rehearsal` authority that warrants nothing, so every root
+it issues is a rehearsal and can never make a real final (M4, D-A):
+
+```json
+{
+  "statement": "1",
+  "authority": {
+    "kind": "rehearsal",
+    "id": "mathlex-development",
+    "name": "A Mathlex ledger instance in development (M4)"
+  },
+  "version": "0.1.0",
+  "issued_at": "2026-12-15T00:00:00Z",
+  "identity": {
+    "provider": "none: development tokens issued by the instance itself",
+    "how": "A development token names a test account. Nobody is identified: anyone holding a token is whoever it names."
+  },
+  "roles": {
+    "approvers": "Granted in configuration by whoever runs the instance; the two-person rule is exercised but proves nothing without an identity provider.",
+    "signers": "Any test account the instance is configured with.",
+    "withdrawal": "By configuration, recorded in the audit log."
+  },
+  "roster": "Records made through the instance's API or confirm view by a test account, and the library's approval files it imports.",
+  "disputes": "None: there is nothing real to dispute.",
+  "evidence": {
+    "kept": "The record, the account that made it, the time and the channel, in a hash-chained audit log.",
+    "retention": "Until the development database is reset."
+  },
+  "liability": {
+    "for": "Nothing.",
+    "not_for": "Anything: this instance is for building and testing Mathlex on synthetic documents."
+  },
+  "does_not_warrant": [
+    "That any person is who a token says.",
+    "Anything about a document or a package: every root it issues is a rehearsal and can never make a real final."
+  ]
+}
+```
