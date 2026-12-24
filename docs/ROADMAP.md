@@ -228,8 +228,10 @@ drafts, agreed with the supervising lawyers.
 ## M6. Universality
 
 **Planned (`docs/roadmap/M6.md`, agreed 2026-12-19).** D-I to D-M are decided as
-recommended. The Twenty CLM adapter waits on D1's split (D-K), and the third
-producer is M5's human-draft elaborator (D-I), so M6's exit follows M5's.
+recommended. The Twenty CLM adapter waited on D1's split (D-K), done
+2026-12-23. The third producer is M5's human-draft elaborator (D-I), so M6's
+exit follows M5's. **Landed:** 6.0, the openly licensed forms and EDGAR
+commercial contracts, and 6.1, the html reader.
 
 1. Kernel: the **html reader**.
 2. **Bespoke documents without a form**: a playbook package whose positions
@@ -309,7 +311,7 @@ but the call is Fahad's.
 
 | | Decision | When | Recommendation |
 |---|---|---|---|
-| D1 | Open-source the kernel, specifications and shared library? | after the M2 exit (moved from M8 at the M1 exit) | **Decided 2026-12-10: yes, published when the M2 gate passes.** The standard (kernel and specifications, schemas, conformance suite, synthetic corpus, `core` and public-form packages, charter, requirements, architecture, ADRs) goes to a public `mfbaig35r/mathlex` under Apache-2.0 with a trademark notice; this repository becomes `mathlex-platform` and stays private with the platform and library governance; firm packages are never published. Plan kept with the platform (ADR 0012 Amendment 1). **Publication PR landed 2026-12-10**; the split, rename and first tag are Fahad's. |
+| D1 | Open-source the kernel, specifications and shared library? | after the M2 exit (moved from M8 at the M1 exit) | **Decided 2026-12-10: yes, published when the M2 gate passes.** The standard (kernel and specifications, schemas, conformance suite, synthetic corpus, `core` and public-form packages, charter, requirements, architecture, ADRs) goes to a public `mfbaig35r/mathlex` under Apache-2.0 with a trademark notice; the platform and library governance stay private in `mathlex-platform`; firm packages are never published. Plan kept with the platform (ADR 0012 Amendment 1). **Published 2026-12-23 as `v0.2.0`.** |
 | D2 | Who approves shared library packages, and who are the supervising lawyers for the gates? | M2 exit / M3 | **Decided 2026-12-10: two named lawyers per namespace**, enrolled under D11's two-person rule and accountable for an approval as a signing partner is for a signature; `core` and the public-form packages need both. The people are named in M3 when the library repository exists; until then Fahad approves synthetic and public packages as rehearsal, which cannot make a real final (ADR 0011 Amendment 1). **M3 closed 2026-12-15 without them, on rehearsal approvals with the gap named; carried to M4.** |
 | D3 | Does the first producer require a Final-eligible verdict before making a final? | M2 exit | **Decided 2026-12-10: yes, once the M2 gate passes on its three exported deals**, with one escape that is never silent: a final made without a final-eligible verdict needs a `final_without_verdict` sign-off by an approver naming the reason, rostered like any sign-off and shown in the verdict and the gate report. Until the gate passes, finals stay ungated with the verdict shown beside them (ADR 0009 Amendment 1). |
 | D4 | Where do review views live: Mathlex's own web app, or the first producer's? | M9 | Mathlex's own small app, because Mathlex serves more than one producer. |
