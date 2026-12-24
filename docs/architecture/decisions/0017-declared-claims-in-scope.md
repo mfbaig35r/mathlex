@@ -1,7 +1,8 @@
 # 0017. A declared claim no document has is an empty list to `*:id`
 
-Status: Proposed (2026-12-23), for M6 PR 6.2. It changes what a scope
-holds (`claims.md` §4); no operation, schema or bundle format changes.
+Status: Accepted (2026-12-23, Fahad Baig), as drafted, for M6 PR 6.2. It
+changes what a scope holds (`claims.md` §4); no operation, schema or bundle
+format changes.
 
 ## Context
 
