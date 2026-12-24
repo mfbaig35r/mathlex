@@ -1,0 +1,175 @@
+{
+  "claims": {
+    "counterparty_name": {
+      "kind": "core.party.name",
+      "required": true
+    },
+    "effective_date": {
+      "kind": "core.date",
+      "required": true
+    },
+    "end_date": {
+      "kind": "core.date"
+    },
+    "notice_period_days": {
+      "kind": "core.integer"
+    },
+    "governing_law": {
+      "kind": "core.text",
+      "required": true
+    },
+    "value": {
+      "kind": "core.money.usd"
+    }
+  },
+  "rules": [
+    {
+      "id": "example.clm-contract.governed-by-delaware-law",
+      "tier": "preferred",
+      "holds": {
+        "op": "core.eq",
+        "args": [
+          {
+            "claim": "governing_law"
+          },
+          {
+            "text": "Delaware"
+          }
+        ]
+      },
+      "explain": "The contract is governed by Delaware law."
+    },
+    {
+      "id": "example.clm-contract.governed-by-delaware-new-york-or-california-law",
+      "tier": "acceptable",
+      "holds": {
+        "op": "core.or",
+        "args": [
+          {
+            "op": "core.eq",
+            "args": [
+              {
+                "claim": "governing_law"
+              },
+              {
+                "text": "Delaware"
+              }
+            ]
+          },
+          {
+            "op": "core.eq",
+            "args": [
+              {
+                "claim": "governing_law"
+              },
+              {
+                "text": "New York"
+              }
+            ]
+          },
+          {
+            "op": "core.eq",
+            "args": [
+              {
+                "claim": "governing_law"
+              },
+              {
+                "text": "California"
+              }
+            ]
+          }
+        ]
+      },
+      "explain": "The contract is governed by the law of Delaware, New York or California."
+    },
+    {
+      "id": "example.clm-contract.notice-at-least-60-days",
+      "tier": "preferred",
+      "holds": {
+        "op": "core.le",
+        "args": [
+          {
+            "op": "core.mul",
+            "args": [
+              {
+                "number": "60"
+              },
+              {
+                "op": "core.count",
+                "args": [
+                  {
+                    "claim": "*:notice_period_days"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "core.sum",
+            "args": [
+              {
+                "claim": "*:notice_period_days"
+              }
+            ]
+          }
+        ]
+      },
+      "explain": "Where the contract gives a notice period in days, it is at least 60 days."
+    },
+    {
+      "id": "example.clm-contract.notice-at-least-30-days",
+      "tier": "acceptable",
+      "holds": {
+        "op": "core.le",
+        "args": [
+          {
+            "op": "core.mul",
+            "args": [
+              {
+                "number": "30"
+              },
+              {
+                "op": "core.count",
+                "args": [
+                  {
+                    "claim": "*:notice_period_days"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "core.sum",
+            "args": [
+              {
+                "claim": "*:notice_period_days"
+              }
+            ]
+          }
+        ]
+      },
+      "explain": "Where the contract gives a notice period in days, it is at least 30 days."
+    },
+    {
+      "id": "example.clm-contract.value-at-most-1000000",
+      "tier": "walk-away",
+      "holds": {
+        "op": "core.le",
+        "args": [
+          {
+            "op": "core.sum",
+            "args": [
+              {
+                "claim": "*:value"
+              }
+            ]
+          },
+          {
+            "number": "1000000.00"
+          }
+        ]
+      },
+      "explain": "Where the contract states its value, it is at most $1,000,000.00."
+    }
+  ]
+}
