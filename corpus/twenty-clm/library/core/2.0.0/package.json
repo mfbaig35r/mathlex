@@ -1,0 +1,11 @@
+{
+  "package": "core",
+  "version": "2.0.0",
+  "imports": [],
+  "jurisdiction": [
+    "US"
+  ],
+  "derivations": "derivations.json",
+  "data": "data.json",
+  "kinds": "kinds.json"
+}

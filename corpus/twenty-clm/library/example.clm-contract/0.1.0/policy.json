@@ -1,0 +1,22 @@
+{
+  "signoff_roles": {
+    "claim": [
+      "approver"
+    ],
+    "open_item": [
+      "approver"
+    ],
+    "deviation": [
+      "approver"
+    ],
+    "final_without_verdict": [
+      "approver"
+    ]
+  },
+  "assumption_roles": {
+    "core.source_currency": [
+      "associate",
+      "approver"
+    ]
+  }
+}

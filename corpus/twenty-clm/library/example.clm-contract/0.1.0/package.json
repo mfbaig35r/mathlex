@@ -1,0 +1,17 @@
+{
+  "package": "example.clm-contract",
+  "version": "0.1.0",
+  "imports": [
+    {
+      "package": "core",
+      "version": "2.0.0"
+    }
+  ],
+  "policy": "policy.json",
+  "types": [
+    {
+      "name": "example.clm-contract.contract",
+      "definition": "types/contract/definition.json"
+    }
+  ]
+}
