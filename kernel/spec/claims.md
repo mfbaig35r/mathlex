@@ -119,7 +119,9 @@ that paragraph, so a tagged block around a picture is a valid location. Else
 A derivation sees every claim value in the bundle as a typed value (text as
 text, a flag as a bool, an integer as a number): its own document's claims by
 id, every document's claims as `doc:id`, and `*:id` as the list of that id's
-values across the set, in document order (blanks, §3, are not among them).
+values across the set, in document order (blanks, §3, are not among them);
+`*:id` is also the empty list for a non-repeating claim the document's type
+declares and no document has (ADR 0017; for a set, `schema-rules.md` §3).
 Values are the IR's declared values, each read as its kind's type when the
 expression's package or an import defines the kind (§1), and as written when
 none does or the value does not read; each is checked on its own, so no

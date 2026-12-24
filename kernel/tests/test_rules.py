@@ -30,7 +30,7 @@ def _run(case: dict[str, Any]) -> list[dict[str, Any]]:
         irs[name] = {"claims": others}
     schema = rules.TypeSchema.from_json(case["schema"])
     failures = rules.check_schema(ir, schema) + rules.check_rules(
-        schema.rules, claims.scope_values(irs, "doc")
+        schema.rules, claims.scope_values(irs, "doc", declared=schema.claims)
     )
     return [
         {

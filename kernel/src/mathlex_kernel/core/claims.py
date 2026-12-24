@@ -13,7 +13,7 @@ job.
 from __future__ import annotations
 
 import re
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import cast
@@ -88,13 +88,19 @@ def normalize(text: str, ids: list[str]) -> str:
 
 
 def scope_values(
-    irs: Mapping[str, Obj], document_id: str, names: Names | None = None
+    irs: Mapping[str, Obj],
+    document_id: str,
+    names: Names | None = None,
+    declared: Iterable[str] = (),
 ) -> dict[str, Value]:
     """Every value a derivation in ``document_id`` may refer to: own, ``doc:id`` and
     ``*:id``, each read as its kind's type when ``names`` defines the kind (ADR 0016)
-    and as written otherwise, or when it does not read."""
+    and as written otherwise, or when it does not read. ``*:id`` is the empty list for
+    each non-repeating id in ``declared`` that no document has (ADR 0017)."""
     values: dict[str, Value] = {}
-    across: dict[str, list[Value]] = {}
+    across: dict[str, list[Value]] = {
+        claim_id: [] for claim_id in declared if "[" not in claim_id
+    }
     for other_id, ir in irs.items():
         for claim in cast(list[Obj], ir["claims"]):
             if claim.get("value") is None:

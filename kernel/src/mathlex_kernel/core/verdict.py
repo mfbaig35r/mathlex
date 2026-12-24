@@ -386,7 +386,10 @@ def _document(run: Run, entry: Obj) -> Obj:
         typedef.package if typedef else "",
     )
     scope = claims.scope_values(
-        run.verified.irs, document_id, None if typedef is None else typedef.names
+        run.verified.irs,
+        document_id,
+        None if typedef is None else typedef.names,
+        () if typedef is None else typedef.schema.claims,
     )
 
     if document is None:
@@ -782,15 +785,19 @@ def _set(run: Run, set_type: str, document_statuses: list[str]) -> Obj:
     failures: list[Failure] = []
     setdef = _type_def(run, set_type, failures, "sets")
     if setdef is not None:
-        types = [
-            cast(str, d["type"]).split("@")[0]
-            for d in cast(list[Obj], run.verified.bundle["documents"])
+        documents = cast(list[Obj], run.verified.bundle["documents"])
+        types = [cast(str, d["type"]).split("@")[0] for d in documents]
+        declared = [
+            claim_id
+            for d in documents
+            if (typedef := run.types.get(f"types:{d['type']}")) is not None
+            for claim_id in typedef.schema.claims
         ]
         failures.extend(rules.check_members(setdef.schema.members, types))
         failures.extend(
             rules.check_rules(
                 setdef.schema.rules,
-                claims.scope_values(run.verified.irs, "", setdef.names),
+                claims.scope_values(run.verified.irs, "", setdef.names, declared),
                 setdef.names,
             )
         )

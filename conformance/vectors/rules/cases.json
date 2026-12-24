@@ -112,6 +112,30 @@
       "others": { "note": [ { "id": "party_a", "value": "x" } ] },
       "schema": { "claims": { "party_a": { "kind": "core.text" } }, "rules": [ { "id": "example.list", "holds": { "claim": "*:party_a" } } ] },
       "expected": [ { "code": "core.rule.false", "claim": null, "rule": "example.list", "expected": "true", "found": "a list" } ]
+    },
+    {
+      "name": "an optional claim no document has is an empty list to *:id",
+      "claims": [],
+      "schema": { "claims": { "term_years": { "kind": "core.integer" } }, "rules": [ { "id": "example.term-at-most-2-years", "holds": { "op": "core.le", "args": [ { "op": "core.sum", "args": [ { "claim": "*:term_years" } ] }, { "number": "2" } ] } } ] },
+      "expected": []
+    },
+    {
+      "name": "an optional claim that is present is in *:id",
+      "claims": [ { "id": "term_years", "kind": "core.integer", "value": 3 } ],
+      "schema": { "claims": { "term_years": { "kind": "core.integer" } }, "rules": [ { "id": "example.term-at-most-2-years", "holds": { "op": "core.le", "args": [ { "op": "core.sum", "args": [ { "claim": "*:term_years" } ] }, { "number": "2" } ] } } ] },
+      "expected": [ { "code": "core.rule.false", "claim": null, "rule": "example.term-at-most-2-years", "expected": "true", "found": "false" } ]
+    },
+    {
+      "name": "an absent optional claim read directly does not run",
+      "claims": [],
+      "schema": { "claims": { "term_years": { "kind": "core.integer" } }, "rules": [ { "id": "example.term-direct", "holds": { "op": "core.le", "args": [ { "claim": "term_years" }, { "number": "2" } ] } } ] },
+      "expected": [ { "code": "core.rule.invalid", "claim": null, "rule": "example.term-direct", "expected": null, "found": null } ]
+    },
+    {
+      "name": "a repeating claim's declaration adds no *:id",
+      "claims": [],
+      "schema": { "claims": { "unit[].rent": { "kind": "core.money.usd" } }, "rules": [ { "id": "example.rents", "holds": { "op": "core.sum", "args": [ { "claim": "*:unit[].rent" } ] } } ] },
+      "expected": [ { "code": "core.rule.invalid", "claim": null, "rule": "example.rents", "expected": null, "found": null } ]
     }
   ]
 }
