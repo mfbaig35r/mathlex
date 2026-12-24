@@ -19,7 +19,7 @@ from build_verdict_vectors import NDA as NDA_TEXT
 from build_verdict_vectors import TERM_SHEET as TERM_SHEET_TEXT
 
 from mathlex_kernel import check
-from mathlex_kernel.core import bundle, canonical, forms, model, records, verdict
+from mathlex_kernel.core import bundle, canonical, forms, model, records, rules, verdict
 from mathlex_kernel.core.canonical import Json
 from mathlex_kernel.core.failures import ERROR_CLASSES, Failure
 
@@ -363,6 +363,48 @@ def test_set_membership() -> None:
     assert [d["status"] for d in cast(list[Obj], whole["documents"])] == [
         "final_eligible"
     ] * 3
+
+
+def test_a_set_rule_sees_what_its_documents_types_declare() -> None:
+    """ADR 0017: a claim a document's type declares and no document has is the empty
+    list to a set rule's ``*:id``; a document whose type did not load adds nothing."""
+    member = rules.TypeSchema.from_json(
+        {"claims": {"term_years": {"kind": "core.integer"}}}
+    )
+    pair = rules.TypeSchema.from_json(
+        {
+            "rules": [
+                {
+                    "id": "example.no-term-stated",
+                    "holds": {
+                        "op": "core.eq",
+                        "args": [
+                            {"op": "core.count", "args": [{"claim": "*:term_years"}]},
+                            {"number": "0"},
+                        ],
+                    },
+                }
+            ]
+        }
+    )
+    documents: list[Json] = [
+        {"id": "a", "type": "example.nda@0.1.0"},
+        {"id": "b", "type": "example.unloaded@0.1.0"},
+    ]
+    irs: dict[str, Obj] = {"a": {"claims": []}, "b": {"claims": []}}
+    verified = bundle.Verified(
+        "", {"documents": documents}, {}, irs, {}, (), {}, {}, {}
+    )
+    run = verdict.Run(verified, {}, {}, {}, {}, set(), [])
+    run.types["types:example.nda@0.1.0"] = verdict.TypeDef(
+        "example", member, records.Policy()
+    )
+    run.types["sets:example.pair@0.1.0"] = verdict.TypeDef(
+        "example", pair, records.Policy()
+    )
+    whole = verdict._set(run, "example.pair@0.1.0", ["final_eligible"] * 2)
+    assert whole["failures"] == []
+    assert whole["status"] == "final_eligible"
 
 
 def test_unknown_set_type() -> None:

@@ -55,6 +55,12 @@ A rule's `holds` runs with no quote and the document's scope (`claims.md`
 §4): its own claims, `doc:id` and `*:id`. A set rule runs with a scope that
 has no own claims, only `doc:id` and `*:id`.
 
+In that scope, `*:id` is the empty list for every non-repeating claim id
+that the type declares (for a set rule, that the type of any document in the
+set declares) and no document has (ADR 0017). A rule says what an absent
+optional claim means through it: `core.count` and `core.sum` of the empty
+list are 0. Reading an absent claim directly still does not run.
+
 | Finding | Code | Class |
 |---|---|---|
 | the expression does not check or evaluate | `core.rule.invalid` | `spec_or_mapping`, with the derivation error |
@@ -95,4 +101,5 @@ commitment's borrower, are set rules over `*:id` and `doc:id` (§3).
 `conformance/vectors/rules/cases.json`: each case has `claims` (IR claims, minimal: id,
 kind, value), optional `others` (other documents' claims), a `schema`, and
 `expected` failures as `{code, claim, rule, expected, found}` with absent
-fields null, in order. A kernel passes when the failures match exactly.
+fields null, in order. The rules run with the schema's claims declared (§3).
+A kernel passes when the failures match exactly.
