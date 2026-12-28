@@ -72,7 +72,7 @@ rounding, with overflow, invalid operation and division by zero as errors
 | `core.mul` | 2 or more numbers | their exact product |
 | `core.div` | 2 numbers; `opts.scale` integer ≥ 0, `opts.mode` `half_even` (default) or `half_up` | the quotient computed to 34 significant digits, then rounded to `scale` decimal places by `mode` |
 | `core.round` | 1 number; `opts.place` integer (negative rounds to tens, hundreds), `opts.mode` as above | the number rounded to `place` decimal places |
-| `core.min`, `core.max` | 1 or more numbers, or one `list:number` | the least / greatest; an empty list is `empty` |
+| `core.min`, `core.max` | 1 or more numbers or dates, and lists of them, all of one type (ADR 0018) | the least / greatest of every value given, each list's items counted one by one; nothing at all is `empty` |
 | `core.sum` | 1 or more numbers, or one `list:number` | their sum; an empty list is `0` |
 
 Results keep the scale arithmetic gives them: `1.5 + 1.5` is `3.0`,

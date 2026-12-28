@@ -173,6 +173,15 @@ def _numbers_or_list(types: list[str], opts: Opts, path: str) -> str:
     return _all("number", "number")(types, opts, path)
 
 
+def _min_max(types: list[str], _: Opts, path: str) -> str:
+    """Numbers or dates, single or in lists, all of one type (ADR 0018)."""
+    kinds = {t.removeprefix("list:") for t in types} - {"any"}
+    if len(kinds) > 1 or not kinds <= {"number", "date"}:
+        found = ", ".join(types)
+        raise DeriveError("type", f"arguments are {found}, not numbers or dates", path)
+    return kinds.pop() if kinds else "number"
+
+
 def _mode(opts: Opts, path: str) -> str:
     mode = opts.get("mode", "half_even")
     if not isinstance(mode, str) or mode not in MODES:
@@ -516,10 +525,10 @@ def _round(values: list[Value], opts: Opts, path: str) -> Value:
 
 
 def _extreme(values: list[Value], path: str, *, largest: bool) -> Value:
-    numbers = _numbers(values)
-    if not numbers:
+    items = [x for v in values for x in (v if isinstance(v, list) else [v])]
+    if not items:
         raise DeriveError("empty", f"{'max' if largest else 'min'} of nothing", path)
-    return max(numbers) if largest else min(numbers)
+    return max(items) if largest else min(items)
 
 
 def _eq(left: Value, right: Value) -> bool:
@@ -764,10 +773,10 @@ OPERATIONS: dict[str, Operation] = {
     "core.div": Operation((2, 2), _rounded("scale", 0), _div),
     "core.round": Operation((1, 1), _rounded("place", None), _round),
     "core.min": Operation(
-        (1, None), _numbers_or_list, lambda v, o, p: _extreme(v, p, largest=False)
+        (1, None), _min_max, lambda v, o, p: _extreme(v, p, largest=False)
     ),
     "core.max": Operation(
-        (1, None), _numbers_or_list, lambda v, o, p: _extreme(v, p, largest=True)
+        (1, None), _min_max, lambda v, o, p: _extreme(v, p, largest=True)
     ),
     "core.sum": Operation(
         (1, None), _numbers_or_list, lambda v, o, p: sum(_numbers(v), Decimal(0))
