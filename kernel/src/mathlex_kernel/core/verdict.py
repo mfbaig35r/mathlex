@@ -556,7 +556,7 @@ def _form(
     statuses: dict[str, records.Status],
     keep: Sequence[str] = (),
 ) -> Iterable[Failure]:
-    locations = {cast(str, c["id"]): cast(Obj, c["at"]) for c in ir_claims}
+    locations = {cast(str, c["id"]): cast(Obj | None, c["at"]) for c in ir_claims}
     values = {
         cast(str, c["id"]): cast(claims.Scalar, c["value"])
         for c in ir_claims
