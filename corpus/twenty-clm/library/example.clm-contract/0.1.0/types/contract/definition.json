@@ -26,17 +26,49 @@
       "id": "example.clm-contract.governed-by-delaware-law",
       "tier": "preferred",
       "holds": {
-        "op": "core.eq",
+        "op": "core.or",
         "args": [
           {
-            "claim": "governing_law"
+            "op": "core.eq",
+            "args": [
+              {
+                "op": "core.join",
+                "args": [
+                  {
+                    "claim": "*:governing_law"
+                  }
+                ],
+                "opts": {
+                  "sep": "; "
+                }
+              },
+              {
+                "text": ""
+              }
+            ]
           },
           {
-            "text": "Delaware"
+            "op": "core.eq",
+            "args": [
+              {
+                "op": "core.join",
+                "args": [
+                  {
+                    "claim": "*:governing_law"
+                  }
+                ],
+                "opts": {
+                  "sep": "; "
+                }
+              },
+              {
+                "text": "Delaware"
+              }
+            ]
           }
         ]
       },
-      "explain": "The contract is governed by Delaware law."
+      "explain": "Where the contract states its governing law, it is Delaware law."
     },
     {
       "id": "example.clm-contract.governed-by-delaware-new-york-or-california-law",
@@ -48,7 +80,34 @@
             "op": "core.eq",
             "args": [
               {
-                "claim": "governing_law"
+                "op": "core.join",
+                "args": [
+                  {
+                    "claim": "*:governing_law"
+                  }
+                ],
+                "opts": {
+                  "sep": "; "
+                }
+              },
+              {
+                "text": ""
+              }
+            ]
+          },
+          {
+            "op": "core.eq",
+            "args": [
+              {
+                "op": "core.join",
+                "args": [
+                  {
+                    "claim": "*:governing_law"
+                  }
+                ],
+                "opts": {
+                  "sep": "; "
+                }
               },
               {
                 "text": "Delaware"
@@ -59,7 +118,15 @@
             "op": "core.eq",
             "args": [
               {
-                "claim": "governing_law"
+                "op": "core.join",
+                "args": [
+                  {
+                    "claim": "*:governing_law"
+                  }
+                ],
+                "opts": {
+                  "sep": "; "
+                }
               },
               {
                 "text": "New York"
@@ -70,7 +137,15 @@
             "op": "core.eq",
             "args": [
               {
-                "claim": "governing_law"
+                "op": "core.join",
+                "args": [
+                  {
+                    "claim": "*:governing_law"
+                  }
+                ],
+                "opts": {
+                  "sep": "; "
+                }
               },
               {
                 "text": "California"
@@ -79,7 +154,7 @@
           }
         ]
       },
-      "explain": "The contract is governed by the law of Delaware, New York or California."
+      "explain": "Where the contract states its governing law, it is the law of Delaware, New York or California."
     },
     {
       "id": "example.clm-contract.notice-at-least-60-days",
