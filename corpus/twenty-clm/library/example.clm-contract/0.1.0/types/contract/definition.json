@@ -1,8 +1,7 @@
 {
   "claims": {
     "counterparty_name": {
-      "kind": "core.party.name",
-      "required": true
+      "kind": "core.party.name"
     },
     "effective_date": {
       "kind": "core.date",
