@@ -1,0 +1,208 @@
+{
+  "usd": {
+    "params": [
+      "value"
+    ],
+    "body": {
+      "op": "core.money",
+      "args": [
+        {
+          "param": "value"
+        }
+      ]
+    }
+  },
+  "percent": {
+    "params": [
+      "value"
+    ],
+    "body": {
+      "op": "core.percent",
+      "args": [
+        {
+          "param": "value"
+        }
+      ],
+      "opts": {
+        "places": 2
+      }
+    }
+  },
+  "long-date": {
+    "params": [
+      "value"
+    ],
+    "body": {
+      "op": "core.date_format",
+      "args": [
+        {
+          "param": "value"
+        }
+      ],
+      "opts": {
+        "pattern": "long"
+      }
+    }
+  },
+  "legal-date": {
+    "params": [
+      "date"
+    ],
+    "body": {
+      "op": "core.date_format",
+      "args": [
+        {
+          "param": "date"
+        }
+      ],
+      "opts": {
+        "pattern": "legal"
+      }
+    }
+  },
+  "money-in-words": {
+    "params": [
+      "amount"
+    ],
+    "body": {
+      "op": "core.money_words",
+      "args": [
+        {
+          "param": "amount"
+        }
+      ]
+    }
+  },
+  "business-days-after": {
+    "params": [
+      "from",
+      "days"
+    ],
+    "body": {
+      "op": "core.add_business_days",
+      "args": [
+        {
+          "param": "from"
+        },
+        {
+          "param": "days"
+        }
+      ],
+      "opts": {
+        "calendar": {
+          "data": {
+            "package": "core",
+            "name": "us-federal-holidays"
+          }
+        }
+      }
+    }
+  },
+  "within-business-days": {
+    "params": [
+      "from",
+      "to",
+      "days"
+    ],
+    "body": {
+      "op": "core.le",
+      "args": [
+        {
+          "param": "to"
+        },
+        {
+          "use": {
+            "package": "core",
+            "name": "business-days-after"
+          },
+          "args": {
+            "from": {
+              "param": "from"
+            },
+            "days": {
+              "param": "days"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "not-before": {
+    "params": [
+      "date",
+      "earliest"
+    ],
+    "body": {
+      "op": "core.le",
+      "args": [
+        {
+          "param": "earliest"
+        },
+        {
+          "param": "date"
+        }
+      ]
+    }
+  },
+  "two-add-up": {
+    "params": [
+      "first",
+      "second",
+      "total"
+    ],
+    "body": {
+      "op": "core.eq",
+      "args": [
+        {
+          "op": "core.add",
+          "args": [
+            {
+              "param": "first"
+            },
+            {
+              "param": "second"
+            }
+          ]
+        },
+        {
+          "param": "total"
+        }
+      ]
+    }
+  },
+  "adds-up": {
+    "params": [
+      "parts",
+      "total"
+    ],
+    "body": {
+      "op": "core.eq",
+      "args": [
+        {
+          "op": "core.sum",
+          "args": [
+            {
+              "param": "parts"
+            }
+          ]
+        },
+        {
+          "param": "total"
+        }
+      ]
+    }
+  },
+  "same-in-every-document": {
+    "params": [
+      "values"
+    ],
+    "body": {
+      "op": "core.all_equal",
+      "args": [
+        {
+          "param": "values"
+        }
+      ]
+    }
+  }
+}
