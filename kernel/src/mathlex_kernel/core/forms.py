@@ -112,7 +112,7 @@ def check_form(
     document: model.Document,
     form: model.Document,
     spec: FormSpec,
-    locations: Mapping[str, Obj],
+    locations: Mapping[str, Obj | None],
     values: Mapping[str, claims.Scalar],
     keep: Sequence[str] = (),
 ) -> list[Failure]:
@@ -283,7 +283,7 @@ def _document_masks(
     document: model.Document,
     form: model.Document,
     spec: FormSpec,
-    locations: Mapping[str, Obj],
+    locations: Mapping[str, Obj | None],
     form_masks: Mapping[model.Path, Mask],
     failures: list[Failure],
 ) -> dict[model.Path, Mask]:
@@ -292,7 +292,8 @@ def _document_masks(
     for anchor_name, claim_id in spec.holes.items():
         if _under(form, anchor_name, skipped):
             continue  # A hole inside a skipped section or row is expected on neither side.
-        if locations.get(claim_id) is None:
+        at = locations.get(claim_id)
+        if at is None:
             failures.append(
                 _fail(
                     "hole",
@@ -302,7 +303,7 @@ def _document_masks(
             )
             continue
         try:
-            _, start, end = claims.locate(document, locations[claim_id])
+            _, start, end = claims.locate(document, at)
         except LookupError as missing:
             failures.append(
                 _fail(
@@ -312,7 +313,7 @@ def _document_masks(
                 )
             )
             continue
-        _add_mask(masks, _path_of(document, locations[claim_id]), "hole", start, end)
+        _add_mask(masks, _path_of(document, at), "hole", start, end)
     for anchor_name in spec.repeated_rows:
         _mark_repeat_instances(document, form, anchor_name, masks)
     return masks
