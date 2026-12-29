@@ -33,7 +33,9 @@ defines neither.
   `repeat` gives `min` (default 0) and optional `max`, and applies only to
   repeating claims.
 - `rules` is a list of `{id, holds, explain}`. `holds` is an expression of
-  type bool; `explain` is the sentence a person sees when it fails.
+  type bool; `explain` is the sentence a person sees when it fails. Any other
+  key on a rule is library metadata (a playbook position's `tier`, for one):
+  the kernel ignores it.
 
 A malformed schema is a `ValueError` when read; library CI keeps that from
 reaching the kernel.

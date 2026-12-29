@@ -77,7 +77,9 @@ Any failure leaves the claim Open; the verdict says so.
 
 Every document needs an in-force assumption named `core.source_currency`
 that covers it (its `covers.documents` lists it or is absent) and, when the
-assumption lists sources, lists every source the document's claims use.
+assumption lists sources, lists every source the document's claims use. This
+holds whether or not the document's claims cite any source: the assumption also
+says the document's file is the current one.
 Without one, `core.record.source_currency` (`stale_source`) is reported for
 the document and every claim resting on a source is capped at Assumed; the
 verdict applies the cap and makes the document Draft.
